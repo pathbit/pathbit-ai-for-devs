@@ -1,4 +1,4 @@
-**Português (Brasil)** · [English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/article/POST_LINKEDIN.es.md)
 
 Poucas coisas são tão frustrantes quanto estar no meio de uma refatoração crítica no terminal e receber:
 `HTTP Error 429: Too Many Requests (Rate limit exceeded)`
@@ -11,6 +11,7 @@ No artigo 0003 da série Pathbit AI for Devs, mapeamos nove fontes de modelos e 
 
 🔄 Como funciona a Malha de Resiliência:
 Você cria um "Combo" no 9Router ordenando seus modelos preferidos. Por exemplo:
+
 1. Google AI Studio (Gemini 2.5 Flash gratuito)
 2. Groq Cloud (Llama 3.3 70B com inferência a 300+ tokens/s)
 3. OpenRouter (modelos gratuitos da comunidade)
@@ -19,6 +20,7 @@ Você cria um "Combo" no 9Router ordenando seus modelos preferidos. Por exemplo:
 Se o provedor 1 bater no rate limit temporário por minuto, o gateway intercepta o erro 429 e comuta instantaneamente para o provedor 2. Sua sessão no Claude Code continua rodando sem interrupção, sem erro no terminal e sem perda de contexto!
 
 💎 O que abordamos neste guia:
+
 - Configuração passo a passo de chaves gratuitas (Google AI Studio, Groq, OpenRouter, Mistral).
 - Integração de modelos 100% locais via Ollama (`qwen2.5-coder`, `llama3.1`).
 - Criação e teste de Combos de Fallback no painel do 9Router.
@@ -32,4 +34,4 @@ O código da stack, exemplos de configuração e o guia completo já estão disp
 
 #ClaudeCode #OpenSource #Ollama #Groq #Gemini #Docker #DevOps #IA #Pathbit
 
-![Diagrama da cascata de fallback de modelos no 9Router](../assets/17_diagrama_cascata_fallback.png)
+![Diagrama da cascata de fallback de modelos no 9Router](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0003_fallback_modelos_gratuitos_9router/assets/17_diagrama_cascata_fallback.png)

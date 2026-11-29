@@ -1,4 +1,4 @@
-**Português (Brasil)** · [English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0002_claude_gravity_utilizando_9router/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0002_claude_gravity_utilizando_9router/article/POST_LINKEDIN.es.md)
 
 E se você pudesse usar a melhor interface de desenvolvimento em terminal do mundo (Claude Code CLI) alimentada pela infraestrutura massiva do Google Antigravity (Gemini 3.8 Flash com 1M de tokens) - sem pagar nenhum centavo a mais por tokens de API?
 
@@ -29,4 +29,4 @@ Toda a infraestrutura é documentada em detalhes, com manifesto Docker Compose, 
 
 #ClaudeCode #GoogleAntigravity #Gemini #Docker #DevOps #IA #EngenhariaDeSoftware #Pathbit
 
-![Diagrama da arquitetura de integração do Claude Code com o 9Router](../assets/01_diagrama_arquitetura_claudegravity.png)
+![Diagrama da arquitetura de integração do Claude Code com o 9Router](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0002_claude_gravity_utilizando_9router/assets/01_diagrama_arquitetura_claudegravity.png)

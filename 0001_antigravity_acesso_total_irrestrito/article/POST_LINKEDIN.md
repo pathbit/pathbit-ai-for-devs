@@ -1,4 +1,4 @@
-**Português (Brasil)** · [English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/article/POST_LINKEDIN.es.md)
 
 Você já tentou usar um agente de IA no terminal para refatorar um projeto e teve que apertar "Y" ou "Confirm" 80 vezes seguidas para cada arquivo lido ou comando executado?
 
@@ -26,4 +26,4 @@ O artigo completo, scripts de apoio e exemplos de configuração estão disponí
 
 #GoogleAntigravity #AgentAI #PairProgramming #DesenvolvimentoDeSoftware #DevOps #Produtividade #Pathbit
 
-![Imagem de capa do artigo sobre permissões do Antigravity](../assets/cover_linkedin.png)
+![Imagem de capa do artigo sobre permissões do Antigravity](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0001_antigravity_acesso_total_irrestrito/assets/cover_linkedin.png)

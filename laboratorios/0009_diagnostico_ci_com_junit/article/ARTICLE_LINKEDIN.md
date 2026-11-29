@@ -1,14 +1,14 @@
 # Como ler a evidência de um CI vermelho
 
-**Português (Brasil)** · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0009_diagnostico_ci_com_junit/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0009_diagnostico_ci_com_junit/article/ARTICLE_LINKEDIN.es.md)
 
-![Relatórios JUnit resultam em aprovação, falha ou evidência insuficiente](../assets/00_cover_ci_junit.png)
+![Relatórios JUnit resultam em aprovação, falha ou evidência insuficiente](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/laboratorios/0009_diagnostico_ci_com_junit/assets/00_cover_ci_junit.png)
 
 Um job registrou uma asserção falha e outro ficou sem XML. O que cada um precisa para voltar a avançar?
 
 ## Pré-requisitos
 
-Python. Consulte os [pré-requisitos e downloads](../README.md#pré-requisitos).
+Python. Consulte os [pré-requisitos e downloads](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0009_diagnostico_ci_com_junit/README.md#pr%C3%A9-requisitos).
 
 O resumo do artigo 0009 começa pela lista de jobs obrigatórios. Lê os XMLs locais, conta os casos e registra o resultado de cada job. O código 0 exige evidência de aprovação em todos. Falha observada retorna 1. Evidência insuficiente sem falha registrada retorna 2.
 
@@ -22,13 +22,13 @@ Anexe a constatação ao commit e ao identificador da execução. Em uma revisã
 
 ### Opção 1. Confira o guia de execução
 
-[Guia de execução](../README.md)
+[Guia de execução](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0009_diagnostico_ci_com_junit/README.md)
 
 ### Opção 2. Reproduza no cenário isolado
 
-[Exemplo prático](../examples/README.md)
+[Exemplo prático](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0009_diagnostico_ci_com_junit/examples/README.md)
 
-[Artigo completo](ARTICLE.md)
+[Artigo completo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0009_diagnostico_ci_com_junit/article/ARTICLE.md)
 
 ### Como conferir o resultado
 

@@ -1,6 +1,6 @@
 # Post LinkedIn - Do Vibe Coding à Engenharia Determinística usando Spec-Driven Development (SDD) no Claude Code
 
-**Português (Brasil)** · [English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/article/POST_LINKEDIN.es.md)
 
 O seu agente de IA não erra o problema por incapacidade técnica. Ele simplesmente acerta outro problema, o único que estava subentendido no seu pedido vago.
 
@@ -27,4 +27,4 @@ O artigo completo e o repositório com todos os templates e códigos estão no l
 
 #InteligenciaArtificial #ClaudeCode #SDD #SpecDrivenDevelopment #EngenhariaDeSoftware #VibeCoding #SoftwareArchitecture #Pathbit
 
-![Diagrama das etapas do ciclo de desenvolvimento orientado por especificações](../assets/05_diagrama_ciclo_sdd.png)
+![Diagrama das etapas do ciclo de desenvolvimento orientado por especificações](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/assets/05_diagrama_ciclo_sdd.png)

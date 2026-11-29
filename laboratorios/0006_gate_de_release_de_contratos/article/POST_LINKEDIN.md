@@ -1,6 +1,6 @@
 # Post LinkedIn sobre critérios de aceite executáveis
 
-**Português (Brasil)** · [English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/POST_LINKEDIN.es.md)
 
 O servidor devolveu HTTP 200 duas vezes. O segundo pedido importou alguma notícia em duplicidade?
 
@@ -12,6 +12,6 @@ No artigo 0006 da série Pathbit AI for Devs, usamos o Agregador de Notícias do
 
 O gate cobre nove contratos, incluindo busca, resumo e favoritos. Alteramos uma cópia descartável da aplicação para ignorar o filtro de favoritos. Oito contratos passaram e a entrega ficou bloqueada pelo único que falhou.
 
-O [laboratório completo](./ARTICLE.md) inclui o código e o passo a passo para gerar a evidência em JSON. Que critério de aceite seu pipeline já consegue comprovar com a aplicação rodando?
+O [laboratório completo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/ARTICLE.md) inclui o código e o passo a passo para gerar a evidência em JSON. Que critério de aceite seu pipeline já consegue comprovar com a aplicação rodando?
 
 #EngenhariaDeSoftware #SpecDrivenDevelopment #TestesDeSoftware #IntegraçãoContínua #Pathbit

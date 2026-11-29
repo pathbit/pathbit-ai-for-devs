@@ -149,36 +149,50 @@ Uma boa especificação para agentes de inteligência artificial não é um manu
 Uma especificação sólida no SDD estrutura-se em sete blocos fundamentais:
 
 ### 1. O Quê (Definição do Incremento)
+
 A descrição concisa e objetiva do incremento que será construído. Deve responder sem rodeios: o que é essa entrega em termos de funcionalidade concreta?
+
 - Exemplo: "Construção de um agregador de feeds RSS com persistência relacional em SQLite e dashboard web responsivo."
 
 ### 2. Por Quê (Problema de Negócio & Valor Entregue)
+
 O propósito econômico do incremento e quem é o usuário beneficiado, sintetizados em duas ou três linhas diretas. Esta seção ancora a intenção do incremento e impede que o agente resolva uma tarefa sem contexto de negócio.
+
 - Exemplo: "Permitir que desenvolvedores centralizem atualizações tecnológicas de múltiplos portais sem distração de anúncios, viabilizando leitura offline e busca rápida."
 
 ### 3. Requisitos Funcionais
+
 Comportamentos observáveis descritos em frases diretas no formato de ação e resultado. Cada requisito deve ocupar uma linha própria, evitando conjunções aditivas ("e") que agrupem duas ações diferentes na mesma sentença.
+
 - O usuário pode filtrar transações por categoria com correspondência exata.
 - O usuário pode definir uma data inicial e uma data final para delimitar o período.
 - O sistema combina múltiplos filtros ativos por meio de conjunção lógica (AND).
 
 ### 4. Requisitos Não-Funcionais
+
 Restrições de performance, segurança, durabilidade e concorrência expressas numericamente. Sempre que uma qualidade for desejada, ela deve ser quantificada objetivamente.
+
 - A rota de listagem deve responder em menos de 300 ms com uma massa de 10.000 registros no banco.
 - Todas as credenciais de provedores externos devem ser consumidas estritamente via variáveis de ambiente, sem nenhuma chave exposta no código.
 - O estado das transações deve sobreviver ao reinício da aplicação por meio de persistência durável no SQLite com modo WAL.
 
 ### 5. Escopo e Fora de Escopo
+
 Duas listas complementares que delimitam rigidamente o que faz e o que não faz parte daquele ciclo de trabalho. A lista de itens fora de escopo é frequentemente mais valiosa do que a de escopo, pois ela atua como um escudo protetor contra o crescimento descontrolado da tarefa (*scope creep*).
+
 - Sem uma seção explícita de fora de escopo, o agente identifica uma lacuna adjacente e decide resolvê-la por iniciativa própria, implementando paginação complexa, autenticação JWT ou busca textual quando a meta era apenas uma listagem básica em memória.
 
 ### 6. Restrições Técnicas Fundamentais
+
 Decisões de engenharia que já foram tomadas por motivos de infraestrutura e governança do time, acompanhadas da respectiva justificativa:
+
 - Node.js versão 20+ utilizando módulos ESM nativos para manter conformidade com os demais serviços da Pathbit.
 - Persistência em SQLite via biblioteca `better-sqlite3` operando em modo WAL (`journal_mode = WAL`) para permitir execução local determinística sem dependências de containers externos nos testes de CI.
 
 ### 7. Critérios de Aceite Binários (O Núcleo de Verificação)
+
 O componente mais importante de toda a especificação. Um critério de aceite é uma afirmação que qualquer pessoa ou subagente consegue testar e responder com sim ou não, sem margem para subjetividade.
+
 - Se dois revisores independentes puderem discordar sobre se um critério foi atendido, ele não é um critério de aceite válido, mas uma opinião disfarçada de requisito.
 - Exemplo correto: "POST /transacoes com valor menor ou igual a zero retorna status HTTP 422 com mensagem detalhando o campo inválido."
 - Exemplo incorreto: "A validação da API deve ser robusta e tratar erros adequadamente."
@@ -285,27 +299,34 @@ O fluxo de cada incremento atravessa seis fases encadeadas:
 <a id="fase-0---princípios-globais-a-constituição-viva-claudemd-e-agentsmd"></a>
 
 ### Fase 0 - Princípios globais - A Constituição Viva (`CLAUDE.md` e `AGENTS.md`)
+
 Definição dos padrões duradouros do repositório que se aplicam a todos os incrementos futuros: convenções de formatação, suítes de teste, políticas de branches, stack tecnológica e regras inegociáveis de governança.
 
 No ecossistema moderno de agentes de código, essa constituição se materializa em dois padrões complementares:
+
 - **`AGENTS.md` (Padrão Aberto da Indústria):** Documento agnóstico adotado pela comunidade para instruir qualquer agente de inteligência artificial que opere no repositório - seja o Claude Code, Codex, Devin, Cursor, Windsurf, Copilot, Cline ou Antigravity.
 - **`CLAUDE.md` (Harness Nativo do Claude Code):** Arquivo lido prioritariamente pela CLI do Claude Code na inicialização de cada sessão. Quando ambos os arquivos coexistem, o Claude Code carrega o `CLAUDE.md`, que pode apontar para o `AGENTS.md` e reforçar as regras locais imediatas.
 
 > **Regra Inegociável de Governança (Autoria Humana Sempre):** Tanto no `CLAUDE.md` quanto no `AGENTS.md`, uma das regras mais críticas é a proibição absoluta de assinaturas sintéticas de IA em mensagens de commit (como `Co-Authored-By: Claude...` ou `🤖 Generated with...`). Essa diretriz é vital porque plataformas como o GitHub montam a lista pública de *Contributors* a partir desses metadados de commit, podendo incluir contas de bots como colaboradoras oficiais do projeto e corromper o índice histórico. No SDD da Pathbit, todo commit carrega estritamente a identidade humana do engenheiro responsável.
 
 ### Fase 1 - Especificar
+
 Redação da especificação do próximo incremento atômico de funcionalidade, versionada no diretório `specs/` (por exemplo, `specs/01-feed-artigos.md`). O desenvolvedor documenta apenas o próximo bloco de entrega, nunca a aplicação inteira de uma vez.
 
 ### Fase 2 - Planejar
+
 O agente de inteligência artificial inspeciona a árvore de arquivos existente, lê a especificação do incremento e gera uma proposta técnica detalhada em modo somente leitura (plan mode). O engenheiro revisa a rota proposta, aponta ajustes arquiteturais e alinha decisões antes que qualquer modificação seja gravada no disco.
 
 ### Fase 3 - Tarefas
+
 O plano técnico aprovado é quebrado em uma sequência ordenada de tarefas atômicas e rastreáveis, funcionando como um checklist executável para a sessão de trabalho.
 
 ### Fase 4 - Implementar
+
 Com o plano e os critérios blindados, o agente escreve o código-fonte, atualiza migrações e conecta os componentes necessários.
 
 ### Fase 5 - Verificar
+
 A entrega é submetida a uma bateria rigorosa de validação contra cada um dos critérios de aceite previamente estabelecidos na especificação.
 
 ### A mecânica do laço de retorno consciente (loopback)
@@ -416,9 +437,11 @@ A adoção sustentável do SDD depende da remoção de atritos na rotina diária
 > **Figura 8.** O mapeamento das ferramentas nativas do Claude Code sobre as fases do ciclo de Spec Driven Development.
 
 ### 1. `CLAUDE.md` como memória permanente do projeto
+
 Localizado na raiz do repositório, o arquivo `CLAUDE.md` é lido automaticamente na inicialização de cada sessão de trabalho. Ele funciona como o registro versionado e revisável dos princípios do projeto: comandos de compilação, scripts de teste, políticas de banco de dados e convenções de estilo. Informações transitórias de um único incremento nunca devem poluir esse arquivo, pertencendo exclusivamente à especificação daquela tarefa.
 
 ### 2. Slash commands e o ritual automatizado do ciclo
+
 No Claude Code, definimos comandos reutilizáveis na pasta `.claude/commands/` para transformar o fluxo de SDD em rotina instantânea.
 
 O primeiro comando é o `.claude/commands/spec.md`, acionado via `/spec <descrição>`:
@@ -464,6 +487,7 @@ Leia a spec em: $ARGUMENTS
 Com esse comando configurado, a instrução diária no terminal se resume a uma única linha enxuta: `/implementar-spec specs/01-feed-artigos.md`. Essa prática consolida uma regra de ouro: **os prompts no chat devem ser propositalmente magros**. O peso do conhecimento reside nas especificações versionadas e no `CLAUDE.md`. Se você sentir necessidade de digitar parágrafos explicativos no chat da CLI, não faça isso no prompt: atualize a especificação.
 
 ### 3. Plan Mode para pensar antes de tocar no disco
+
 Selecionado na CLI com `claude --permission-mode plan` ou pelo ciclo de modos em `Shift+Tab`, o **Plan Mode** restringe ações no projeto durante a investigação. Um prompt Markdown que pede planejamento não troca sozinho o modo de permissão; confirme o indicador e a transição para escrita na interface.
 
 O agente analisa a árvore de arquivos, inspeciona os esquemas existentes em `src/db/`, lê os contratos de rotas e propõe uma estratégia técnica passo a passo dividida pelas disciplinas de engenharia. O desenvolvedor valida o plano antes que qualquer linha seja modificada no repositório.
@@ -471,6 +495,7 @@ O agente analisa a árvore de arquivos, inspeciona os esquemas existentes em `sr
 Essa disciplina reflete uma verdade econômica crucial: **descartar texto custa segundos; descartar código implementado custa horas**. Mudar de ideia durante a leitura de um plano técnico consome zero linhas de diff no Git; refatorar cinquenta arquivos modificados precipitadamente por um agente impulsivo consome tardes inteiras de depuração.
 
 ### 4. Orquestração de Subagentes e Equipes de IA para Validação Cruzada (Cross-Validation)
+
 Pedir para o mesmo agente que implementou o código auditar a sua própria entrega é um dos erros conceituais mais graves na engenharia com inteligência artificial. O agente principal carrega o **viés de confirmação** de toda a sessão: ele tende a justificar as próprias premissas e a ignorar lacunas no código que ele mesmo gerou.
 
 No Spec-Driven Development maduro, reduzimos pontos cegos através de uma **Equipe de Agentes com Papéis Especializados**:
@@ -509,6 +534,7 @@ Para extrair o nível máximo de confiabilidade dos agentes e transformar a entr
 <a id="prompt-1-prova-com-evidências-visuais-em-navegador-real-auditoria-de-wireframes"></a>
 
 #### Prompt 1 - Prova com Evidências Visuais em Navegador Real (Auditoria de Wireframes)
+
 O maior risco no desenvolvimento de frontend com IA é a "alucinação de interface": o agente declara que a tela está pronta e bonita apenas porque gerou classes CSS plausíveis, mas a página real apresenta elementos sobrepostos, contraste quebrado ou responsividade arruinada.
 
 Para blindar o visual da aplicação contra qualquer suposição, utilizamos este prompt de auditoria estrita:
@@ -519,6 +545,7 @@ PROVE COM EVIDENCIAS VISUAIS EM NAVEGADOR REAL VALIDANDO DE FORMA RESTRITA TODO 
 ```
 
 **Por que este prompt é revolucionário:**
+
 1. **Navegador Real em Ação:** Obriga o agente a subir o servidor web local (ex: porta `3005`) e utilizar ferramentas de automação de browser (como o subagente de navegação web, Playwright ou Puppeteer) para carregar a página real.
 2. **Validação Restrita contra Wireframe:** O agente inspeciona visualmente cada componente contra o wireframe canônico em `./docs/design/wireframes/v1/*` (grid, header, barra de busca, cards, badges de fontes, estados vazios e modais).
 3. **Governança de Evidências em `tmp/`:** Todas as capturas de tela em alta resolução e o relatório comparativo são gravados exclusivamente em `./tmp/evidencias/specs/<spec>/`, preservando a árvore de código-fonte limpa e auditável.
@@ -526,6 +553,7 @@ PROVE COM EVIDENCIAS VISUAIS EM NAVEGADOR REAL VALIDANDO DE FORMA RESTRITA TODO 
 <a id="prompt-2-validação-cruzada-de-critérios-binários-de-aceite-auditoria-de-spec--zero-viés"></a>
 
 #### Prompt 2 - Validação Cruzada de Critérios Binários de Aceite (Auditoria de Spec & Zero Viés)
+
 Quando a implementação é finalizada, usamos um prompt para acionar uma sessão independente de revisão:
 
 ```text
@@ -538,6 +566,7 @@ INICIE UMA SESSÃO ISOLADA DE AUDITORIA (SEM VIÉS COGNITIVO DA SESSÃO PRINCIPA
 <a id="prompt-3-auditoria-cruzada-multidisciplinar-das-6-camadas"></a>
 
 #### Prompt 3 - Auditoria Cruzada Multidisciplinar das 6 Camadas
+
 Para garantir que nenhuma disciplina foi esquecida ou tratada de forma superficial:
 
 ```text
@@ -554,6 +583,7 @@ SALVE O LAUDO DE CONFORMIDADE EM ./tmp/evidencias/specs/<spec>/relatorio_multidi
 <a id="prompt-4-blindagem-de-governança-e-autoria-humana-no-git"></a>
 
 #### Prompt 4 - Blindagem de Governança e Autoria Humana no Git
+
 Para assegurar a integridade do repositório antes de qualquer push:
 
 ```text
@@ -563,6 +593,7 @@ INSPECIONE O HISTÓRICO DO GIT (git log -n 5) E AUDITE SE TODOS OS COMMITS POSSU
 <a id="6-memória-viva-do-repositório-a-arquitetura-em-três-níveis-claudemd-agentsmd-e-docs"></a>
 
 ### 6. Memória Viva do Repositório - A Arquitetura em Três Níveis (`CLAUDE.md`, `AGENTS.md` e `docs/`)
+
 Para evitar que o modelo sofra de "amnésia arquitetural" ao longo de semanas de desenvolvimento, o repositório adota uma arquitetura modular de memória viva:
 
 1. **`CLAUDE.md` Ultra-Enxuto (Harness do Claude Code):** Em vez de inchar o arquivo principal com centenas de linhas, o `CLAUDE.md` pode ser tão direto quanto importar `@AGENTS.md` ou declarar atalhos operacionais imediatos (`npm start`, `npm test`) e slash commands.
@@ -571,6 +602,7 @@ Para evitar que o modelo sofra de "amnésia arquitetural" ao longo de semanas de
 4. **`specs/roadmap.md` e o comando `/status-sdd`:** Matriz de governança que rastreia os incrementos entregues (`CONCLUÍDO`) e pendentes (`BACKLOG`), impedindo que o agente gaste tokens revalidando código antigo em ciclos desnecessários.
 
 ### 7. Controle de versão com a disciplina dos dois commits
+
 O fluxo de versionamento do SDD estabelece a separação explícita entre intenção e implementação através de dois commits por incremento:
 
 ```bash
@@ -665,7 +697,7 @@ make test-app
 
 ---
 
-Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-ai-for-devs no módulo 0005_sdd_do_vibe_coding_a_engenharia_deterministica.
+Repositório oficial no GitHub no endereço <https://github.com/pathbit/pathbit-ai-for-devs> no módulo 0005_sdd_do_vibe_coding_a_engenharia_deterministica.
 
 #InteligenciaArtificial #SpecDrivenDevelopment #SDD #ClaudeCode #EngenhariaDeSoftware #VibeCoding #SoftwareArchitecture #Pathbit
 

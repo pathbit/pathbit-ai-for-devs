@@ -13,6 +13,6 @@ A parte que mais ajuda na revisão é saber qual evidência procurar. O OpenSpec
 
 Deixei o roteiro com Claude Code e a alternativa reproduzível por patches. [Artigo completo no GitHub](https://github.com/pathbit/pathbit-ai-for-devs/tree/master/0006_openspec_claude_code)
 
-![O endpoint real retorna o anexo e o verificador confirma os cenários](../assets/03_http_terminal.png)
+![O endpoint real retorna o anexo e o verificador confirma os cenários](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0006_openspec_claude_code/assets/03_http_terminal.png)
 
 #OpenSpec #ClaudeCode #SDD #DesenvolvimentoDeSoftware

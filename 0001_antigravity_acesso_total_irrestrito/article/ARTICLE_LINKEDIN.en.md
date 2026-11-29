@@ -1,12 +1,12 @@
 # Review Google Antigravity permissions by project
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · **English** · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/article/ARTICLE_LINKEDIN.md) · **English** · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/article/ARTICLE_LINKEDIN.es.md)
 
 An agent can make a documentation change in a few seconds. Its permission boundary determines which other actions need your approval. Start with a small disposable workspace and inspect the first diff.
 
 ## Prerequisites
 
-See the official installation links in the [module guide](../README.en.md).
+See the official installation links in the [module guide](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/README.en.md).
 
 ## Choose the permission preset for the task
 
@@ -18,13 +18,13 @@ Review the path and action before approval. A one-line edit in a sample file is 
 
 ### Option 1. Follow the module guide
 
-[module guide](../README.en.md)
+[module guide](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/README.en.md)
 
 ### Option 2. Try the isolated example
 
-[practical example](../examples/README.en.md)
+[practical example](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/examples/README.en.md)
 
-[Full article](ARTICLE.en.md)
+[Full article](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/article/ARTICLE.en.md)
 
 ### How to verify the result
 

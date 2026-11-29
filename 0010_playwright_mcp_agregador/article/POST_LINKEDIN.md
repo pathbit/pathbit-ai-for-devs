@@ -9,7 +9,7 @@ Um clique no botão de favoritos pode atualizar a estrela antes de você saber s
 
 O laboratório conecta Claude Code ao Playwright MCP, usa o dashboard original e começa com três notícias em uma base SQLite descartável. A figura mostra o resultado esperado depois da recarga. O artigo explica como obter esse resultado e conferir a lista de favoritos na API.
 
-![Exemplo da grade filtrada de favoritos após a recarga](../assets/05_apos_recarregar.png)
+![Exemplo da grade filtrada de favoritos após a recarga](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0010_playwright_mcp_agregador/assets/05_apos_recarregar.png)
 
 Se você tivesse de escolher uma ação do seu produto para verificar desse jeito, qual precisaria sobreviver a uma recarga?
 

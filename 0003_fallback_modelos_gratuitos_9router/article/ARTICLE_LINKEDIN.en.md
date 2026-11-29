@@ -1,12 +1,12 @@
 # Test a fallback policy before trusting a second model
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · **English** · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/article/ARTICLE_LINKEDIN.md) · **English** · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/article/ARTICLE_LINKEDIN.es.md)
 
 A request fails before the first response chunk. Another request stops after a tool result has already affected your application. Each needs its own retry decision.
 
 ## Prerequisites
 
-See the official installation links in the [module guide](../README.en.md).
+See the official installation links in the [module guide](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/README.en.md).
 
 ## Define what can be retried
 
@@ -18,13 +18,13 @@ The original 9Router combo list is historical. Choose routes from current approv
 
 ### Option 1. Follow the module guide
 
-[module guide](../README.en.md)
+[module guide](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/README.en.md)
 
 ### Option 2. Try the isolated example
 
-[practical example](../examples/README.en.md)
+[practical example](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/examples/README.en.md)
 
-[Full article](ARTICLE.en.md)
+[Full article](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/article/ARTICLE.en.md)
 
 ### How to verify the result
 

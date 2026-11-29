@@ -165,14 +165,14 @@ volumes:
 ```
 
 > [!NOTE]
+>
 > ### Imagem pública do 9RTKSync no GHCR
+>
 > A imagem oficial `ghcr.io/pathbit/9rtksync` está disponível publicamente. Em 27/11/2026, a consulta anônima confirmou as tags `1.0.4` e `latest` para Linux `amd64` e `arm64`. O Compose pode baixar a imagem oficial sem `docker login`. [Pacote no GHCR](https://github.com/pathbit/9RTKSync/pkgs/container/9rtksync).
 >
 > Para conferir o download separadamente, execute `docker pull ghcr.io/pathbit/9rtksync:1.0.4`. Se receber `unauthorized`, confira a referência efetiva da imagem e o registro usado pela sua configuração. Veja o [diagnóstico de download](../../docs/SOLUCAO_PROBLEMAS_COMUNS.md#-problema-15---unauthorized-ao-baixar-a-imagem-ghcriopathbit9rtksync).
 >
 > O `router-sync` é o sidecar responsável por manter a sessão do provedor. [Diagnóstico de sessão expirada](../../docs/SOLUCAO_TOKEN_EXPIRADO_ANTIGRAVITY.md).
-
-
 
 Sete decisões de engenharia neste manifesto:
 
@@ -320,9 +320,9 @@ Essa convivência de perfis é a **principal causa de falhas misteriosas** ao co
 
 * **O Mecanismo da Falha:** Quando você clica em **+ Add Connection** no 9Router, o Google abre a tela padrão de autorização OAuth. Se o seu navegador estiver com o perfil pessoal padrão selecionado e esse perfil **não possuir a assinatura Google AI Pro / Antigravity**, o fluxo de autenticação completa sem erros aparentes. O Google emite o token e o 9Router exibe a conexão como `active`.
 * **O Sintoma Silencioso no Terminal:** Embora a conexão aparente estar saudável, no instante em que o Claude Code ou o script de teste solicita inferência para `ag/gemini-3.8-flash-high`, os servidores do Google Code Assist recusam a chamada e devolvem erros como:
-  - `HTTP 403 Forbidden` (`PERMISSION_DENIED` ou `ResourceExhausted`);
-  - `HTTP 404 Model Not Found` (o modelo Gemini Flash High e as instâncias Antigravity simplesmente não são liberadas para contas sem o plano Pro);
-  - Bloqueio imediato por ausência de cota de inferência de engenharia.
+  * `HTTP 403 Forbidden` (`PERMISSION_DENIED` ou `ResourceExhausted`);
+  * `HTTP 404 Model Not Found` (o modelo Gemini Flash High e as instâncias Antigravity simplesmente não são liberadas para contas sem o plano Pro);
+  * Bloqueio imediato por ausência de cota de inferência de engenharia.
 * **A Causa Raiz:** O Google valida a cota de computação contra a assinatura atrelada ao e-mail proprietário da credencial OAuth. Uma conta gratuita gera um token OAuth sintaticamente perfeito, mas sem qualquer permissão de inferência para os modelos do Antigravity.
 
 > **Regra Prática de Blindagem:** Antes de iniciar a vinculação, abra uma aba em `https://myaccount.google.com` no mesmo navegador e confirme visualmente que o avatar e o endereço exibidos pertencem à conta titular da assinatura Google AI Pro / Antigravity. Caso seu navegador utilize perfis separados (Chrome Profiles, Arc Spaces ou Edge Profiles), abra o dashboard do 9Router exclusivamente na janela do perfil que detém a licença.
@@ -334,22 +334,22 @@ Com a conta Google correta ativa no navegador, execute o pareamento formal no ga
 1. No menu lateral do dashboard, clique em **Providers** (`http://localhost:20128/dashboard/providers`).
 2. Na seção **OAuth Providers**, localize o card **Antigravity**:
 
-![Catálogo de Provedores](../assets/05_9router_providers.png)
+   ![Catálogo de Provedores](../assets/05_9router_providers.png)
 
-> **Figura 5:** Visão geral de provedores com suporte nativo a Antigravity, Claude Code, OpenAI Codex e Kiro.
+   > **Figura 5:** Visão geral de provedores com suporte nativo a Antigravity, Claude Code, OpenAI Codex e Kiro.
 
 3. Clique no card **Antigravity**. O 9Router exibirá o painel de gerenciamento do provedor aguardando a configuração da primeira credencial (com 0 conexões ativas):
 
-![Painel do Provedor Antigravity](../assets/06_9router_antigravity_provider.png)
+   ![Painel do Provedor Antigravity](../assets/06_9router_antigravity_provider.png)
 
-> **Figura 6:** Painel de conexões e modelos do provedor Antigravity no 9Router antes da autenticação (0 conexões ativas e botão para adicionar conexão).
+   > **Figura 6:** Painel de conexões e modelos do provedor Antigravity no 9Router antes da autenticação (0 conexões ativas e botão para adicionar conexão).
 
 4. Clique no botão **+ Add Connection**. Uma janela segura de autenticação Google será aberta. Certifique-se de selecionar a conta Google titular da sua assinatura AI Pro e aprove o consentimento de acesso.
 5. O 9Router completará o handshake OAuth, registrará o `projectId` e atualizará o status da conexão para **`active • OAuth #1`**:
 
-![Provedor Antigravity Conectado](../assets/07_9router_antigravity_connected.png)
+   ![Provedor Antigravity Conectado](../assets/07_9router_antigravity_connected.png)
 
-> **Figura 7:** Provedor Antigravity com a conta Google AI Pro ativa (`active • OAuth #1`) e catálogo completo de modelos Gemini disponíveis para roteamento.
+   > **Figura 7:** Provedor Antigravity com a conta Google AI Pro ativa (`active • OAuth #1`) e catálogo completo de modelos Gemini disponíveis para roteamento.
 
 ### Protocolo de Validação Visual no Dashboard e Recuperação de Conexão
 
@@ -359,9 +359,9 @@ Após completar a vinculação, execute a verificação visual no painel:
 2. **Catálogo de Modelos Habilitados:** A lista deve exibir os 20 modelos disponíveis (Gemini 3.8, Gemini 3.7, Gemini 3.6, Gemini 3.1 Pro e variantes auxiliares).
 3. **Como Corrigir se a Conta Errada Foi Vinculada:**
    Caso você perceba que vinculou uma conta pessoal sem assinatura ou se os testes apontarem erro 403:
-   - No card Antigravity em `http://localhost:20128/dashboard/providers`, localize a conexão ativa e clique no ícone de lixeira (**Delete Connection**).
-   - Abra uma aba em `myaccount.google.com` no mesmo navegador e alterne o usuário ativo para a conta detentora da licença Antigravity.
-   - Retorne ao painel do 9Router, clique novamente em **+ Add Connection** e selecione a conta licenciada.
+   * No card Antigravity em `http://localhost:20128/dashboard/providers`, localize a conexão ativa e clique no ícone de lixeira (**Delete Connection**).
+   * Abra uma aba em `myaccount.google.com` no mesmo navegador e alterne o usuário ativo para a conta detentora da licença Antigravity.
+   * Retorne ao painel do 9Router, clique novamente em **+ Add Connection** e selecione a conta licenciada.
 
 ### Validação Automatizada de Inferência via Terminal
 
@@ -423,32 +423,38 @@ Se o teste retornar `HTTP 200` e a resposta `PONG - ClaudeGravity Operacional` f
 Com a conta Antigravity conectada, o Claude Code passa a ter acesso aos seguintes identificadores de modelo:
 
 ### 1. Família Gemini 3.8 (Recomendado como Primário)
-- **`ag/gemini-3.8-flash-high`**: Variante topo de linha com nível máximo de raciocínio encadeado (*high thinking*). Ideal para refatorações profundas de código, depuração de bugs complexos e planejamento de arquitetura.
-- **`ag/gemini-3.8-flash-medium`**: Equilíbrio entre profundidade de análise e tempo de resposta.
-- **`ag/gemini-3.8-flash-low`**: Execução veloz com raciocínio leve.
-- **`ag/gemini-3.8-flash`**: Alias padrão para a geração 3.8.
+
+* **`ag/gemini-3.8-flash-high`**: Variante topo de linha com nível máximo de raciocínio encadeado (*high thinking*). Ideal para refatorações profundas de código, depuração de bugs complexos e planejamento de arquitetura.
+* **`ag/gemini-3.8-flash-medium`**: Equilíbrio entre profundidade de análise e tempo de resposta.
+* **`ag/gemini-3.8-flash-low`**: Execução veloz com raciocínio leve.
+* **`ag/gemini-3.8-flash`**: Alias padrão para a geração 3.8.
 
 ### 2. Família Gemini 3.7
-- **`ag/gemini-3.7-flash-high`**: Modelo com raciocínio híbrido ágil, excelente para geração de testes unitários e revisões de PR.
-- **`ag/gemini-3.7-flash-medium`** e **`ag/gemini-3.7-flash-low`**.
+
+* **`ag/gemini-3.7-flash-high`**: Modelo com raciocínio híbrido ágil, excelente para geração de testes unitários e revisões de PR.
+* **`ag/gemini-3.7-flash-medium`** e **`ag/gemini-3.7-flash-low`**.
 
 ### 3. Família Gemini 3.6
-- **`ag/gemini-3.6-flash-high`**: Excelente para tarefas de alta frequência com baixa latência.
-- **`ag/gemini-3.6-flash-medium`** e **`ag/gemini-3.6-flash-low`**.
+
+* **`ag/gemini-3.6-flash-high`**: Excelente para tarefas de alta frequência com baixa latência.
+* **`ag/gemini-3.6-flash-medium`** e **`ag/gemini-3.6-flash-low`**.
 
 ### 4. Família Gemini 3 (Econômica)
-- **`ag/gemini-3-flash`** e **`ag/gemini-3-flash-agent`**: variantes base e agêntica da geração 3, úteis como camada barata de fallback em tarefas de baixa complexidade.
+
+* **`ag/gemini-3-flash`** e **`ag/gemini-3-flash-agent`**: variantes base e agêntica da geração 3, úteis como camada barata de fallback em tarefas de baixa complexidade.
 
 > **A família 3.5 saiu do ar.** Os identificadores `ag/gemini-3.5-*` ainda aparecem no catálogo do gateway, mas o `-high` responde `404` e as variantes `-low` devolvem a mensagem do próprio Google: *"Gemini 3.5 Flash is no longer available. Please switch to Gemini 3.7 Flash"*. É um bom lembrete de que o catálogo listado pelo provedor nem sempre reflete o que está realmente servindo  -  valide antes de colocar um identificador na sua cascata.
 
 ### 5. Modelos Gemini Pro (Não Flash) & Agentes
-- **`ag/gemini-pro-agent`**: Gemini 3.1 Pro configurado para planejamento autônomo e raciocínio formal.
-- **`ag/gemini-3.1-pro-low`**: Versão otimizada para respostas diretas sem overhead de inferência prolongada.
+
+* **`ag/gemini-pro-agent`**: Gemini 3.1 Pro configurado para planejamento autônomo e raciocínio formal.
+* **`ag/gemini-3.1-pro-low`**: Versão otimizada para respostas diretas sem overhead de inferência prolongada.
 
 ### 6. Modelos Adicionais via Antigravity
-- **`ag/claude-sonnet-4-6`**: Instância do Claude Sonnet 4.6 servida na infraestrutura do Google Cloud.
-- **`ag/claude-opus-4-6-thinking`**: Instância do Claude Opus 4.6 Thinking.
-- **`ag/gpt-oss-120b-medium`**: Modelo open-weights de 120 bilhões de parâmetros.
+
+* **`ag/claude-sonnet-4-6`**: Instância do Claude Sonnet 4.6 servida na infraestrutura do Google Cloud.
+* **`ag/claude-opus-4-6-thinking`**: Instância do Claude Opus 4.6 Thinking.
+* **`ag/gpt-oss-120b-medium`**: Modelo open-weights de 120 bilhões de parâmetros.
 
 > Os 17 identificadores acima são os que respondem. O gateway expõe 20 com prefixo `ag/`: os 3 restantes são a família `ag/gemini-3.5-*` do aviso anterior, que continua catalogada mesmo depois de sair do ar. A lista viva sempre pode trazer mais entradas do que as utilizáveis, então confira a do seu ambiente e valide antes de adotar: `curl -s -H "x-api-key: $ANTHROPIC_API_KEY" http://localhost:20128/v1/models`.
 
@@ -508,6 +514,7 @@ Não há chave de provedor externo neste artigo: a autenticação com o Google a
 <a id="passo-obrigatório-copie-o-example-antes-de-começar-os-testes"></a>
 
 > ### Passo Obrigatório - Copie o `.example` ANTES de Começar os Testes
+>
 > Este repositório versiona **apenas** o template terminado em `.example`. O arquivo ativo - o que carrega a sua credencial do gateway - é gerado por você e fica fora do Git pelo `.gitignore`. Em um clone novo ele simplesmente não existe.
 >
 > Faça a cópia **antes** de qualquer outro passo:
@@ -527,7 +534,6 @@ Não há chave de provedor externo neste artigo: a autenticação com o Google a
 >
 > **Na sessão, no menu `/model`, use `s` - nunca Enter.** O Enter salva a escolha como padrão no seu `~/.claude/settings.json` global.
 
-
 Ele fica em `examples/.claude/settings.local.json`, isolado do restante do repositório  -  por isso não interfere no projeto em que você estiver trabalhando. É versionado apenas na forma `.example`; a cópia ativa fica fora do controle de versão.
 
 O template reúne tudo o que a sessão precisa: modelo padrão, os quatro papéis, `modelPicker`, `modelOverrides`, permissões e `env`. O que é compartilhado com o time é o **template**; a cópia ativa é pessoal, porque carrega a sua credencial.
@@ -535,7 +541,6 @@ O template reúne tudo o que a sessão precisa: modelo padrão, os quatro papéi
 **Por que `settings.local.json` e não `settings.json`.** O Claude Code lê os dois arquivos em um checkout: o `.claude/settings.json` existe para configuração **compartilhada do time**, comitada no repositório, e o `.claude/settings.local.json` para o que é **específico da sua máquina** e não pode ir para o Git - uma chave pessoal, um caminho local. Nossa configuração cai inteiramente na segunda categoria: ela carrega a credencial do gateway. Um `settings.json` commitado redirecionaria o harness de qualquer pessoa que clonasse o repositório para um gateway que ela não tem. Por isso versionamos apenas o template `.example` e deixamos a cópia ativa protegida pelo `.gitignore`.
 
 Uma ressalva que vale para os dois nomes: nenhum deles faz o menu `/model` customizado funcionar. O bloco `modelPicker` não é lido de um checkout de projeto - só de *managed settings*, do arquivo global do usuário ou de um arquivo passado com `--settings`. Por isso a sessão é sempre iniciada com `claude --settings .claude/settings.local.json`.
-
 
 <a id="a-prova-no-fio-os-modelos-da-anthropic-realmente-somem"></a>
 
@@ -571,7 +576,6 @@ Resultado da execução de 17/09/2026, com a CLI v2.1.274:
 A sonda também registra os cabeçalhos: em todas as 24 requisições a credencial chegou como `Authorization: Bearer`, e **nenhuma** carregou `x-api-key` - é a diferença prática entre `ANTHROPIC_AUTH_TOKEN` e `ANTHROPIC_API_KEY` descrita neste artigo.
 
 > **Por que isto é mais forte do que um print do menu `/model`.** Uma captura de tela mostra o que a interface desenhou; a sonda mostra o que o processo enviou. São coisas diferentes, e só a segunda responde "meus dados foram para a Anthropic?".
-
 
 #### O que fica no estado global do Claude Code (e como não depender dele)
 
@@ -626,8 +630,8 @@ Duas decisões deixam este projeto imune a esse estado:
    claude --settings .claude/settings.local.json
    ```
 
-   A flag é [documentada](https://code.claude.com/docs/en/settings#change-a-setting-for-one-session) e aplica o arquivo **antes** de qualquer outro escopo de configuração. 
-   
+   A flag é [documentada](https://code.claude.com/docs/en/settings#change-a-setting-for-one-session) e aplica o arquivo **antes** de qualquer outro escopo de configuração.
+
    Por que recomendamos subir **sempre** com `--settings .claude/settings.local.json` em todas as sessões:
    * **Configuração explícita da sessão:** reduz dependência de valores globais, mas não remove a precedência dos demais escopos nem cria isolamento de processo.
    * **Exibição Estrita do `modelPicker` sem Modelos Anthropic:** No binário da CLI (v2.1.x), o bloco `modelPicker` é ignorado em checkouts locais quando chamado apenas como `claude`. Ao invocar com `claude --settings .claude/settings.local.json`, a CLI honra integralmente o `replaceBuiltInOptions: true`, exibindo exclusivamente os seus modelos Gemini e ocultando os modelos Anthropic.
@@ -751,6 +755,7 @@ O que **não** dá para evitar por configuração de projeto: a escolha de tema 
 ```
 
 > [!IMPORTANT]
+>
 > ### Por que o Advisor fica desligado (`"CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1"`)
 >
 > Não é economia nem esquecimento: **o advisor não funciona com nenhum modelo servido fora da API da Anthropic, e ligá-lo derruba a sessão.** Ele é uma *server tool* executada pelo servidor da Anthropic; um gateway ou provedor alternativo recebe um tipo de ferramenta que não conhece e rejeita a requisição inteira. Nenhuma outra chave (`advisorModel`, `modelOverrides`, papéis `ANTHROPIC_DEFAULT_*_MODEL`) contorna isso: elas só escolhem **qual** modelo entra na ferramenta, não **quem** a executa. Por isso `"CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1"` está em **todos** os arquivos deste artigo. O mecanismo, o erro exato devolvido pelo DeepSeek e o motivo do menu `/advisor` duplicar linhas estão na seção [O Advisor e Ferramentas Experimentais](#o-advisor-e-ferramentas-experimentais).
@@ -982,10 +987,10 @@ o endereço que você escreve no outro proxy é o mesmo que aparece no `docker p
 
 Duas escolhas de projeto valem ser copiadas junto:
 
-- **Só gateways entram na rede de inferência.** Os sincronizadores ficam de fora - eles não têm o que
+* **Só gateways entram na rede de inferência.** Os sincronizadores ficam de fora - eles não têm o que
   fazer no caminho de inferência, e mantê-los na rede de gestão preserva o isolamento que impede um
   painel de conversar com o gateway do vizinho.
-- **A rede não entra no `docker-compose.yml` deste artigo.** Declará-la como `external: true` faria
+* **A rede não entra no `docker-compose.yml` deste artigo.** Declará-la como `external: true` faria
   `docker compose up -d` falhar para todo leitor que não tivesse rodado o `docker network create`
   antes - um pré-requisito novo em troca de um recurso que a maioria não vai usar. O `docker network
   connect` acima resolve sob demanda, sem recriar a stack.
@@ -1033,9 +1038,9 @@ model` volta. Há uma saída melhor, e ela deixa o menu `/model` mostrando **ape
 
 São duas chaves do `modelPicker`:
 
-- **`replaceBuiltInOptions: true`** substitui a lista nativa em vez de somar a ela. O menu passa a
+* **`replaceBuiltInOptions: true`** substitui a lista nativa em vez de somar a ela. O menu passa a
   exibir só o que você declarou.
-- **`behavesAs`** resolve o outro lado. A CLI precisa saber o que esperar de um identificador que ela
+* **`behavesAs`** resolve o outro lado. A CLI precisa saber o que esperar de um identificador que ela
   não conhece, e a própria mensagem de erro diz como informar: *"isn't described by this version's
   model catalog; update Claude Code, or map it with `behavesAs` on a modelPicker row"*. O valor é o
   **ID de um modelo que a CLI conhece**, e serve de referência de capacidade.
@@ -1379,10 +1384,10 @@ todas as letras, para que serve cada um.
 
 Duas consequências práticas:
 
-- **A escolha feita nesse controle vale para a janela**, e é independente do menu `/model` do
+* **A escolha feita nesse controle vale para a janela**, e é independente do menu `/model` do
   terminal. Se mudou o modelo no app e continua vendo o comportamento antigo no terminal, os dois
   estão em camadas diferentes.
-- **O multiplicador de consumo só aparece aqui.** O rótulo `3× ou mais de uso` avisa que aquele modelo
+* **O multiplicador de consumo só aparece aqui.** O rótulo `3× ou mais de uso` avisa que aquele modelo
   gasta cota numa proporção que o `--model` na linha de comando não anuncia. Vale olhar antes de deixar
   uma tarefa longa rodando.
 
@@ -1491,6 +1496,7 @@ laço principal. A chave `advisorModel` (ou o comando `/advisor`) existe para es
 usada com gateway de terceiros**; a variável `CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1` desliga o recurso por completo.
 
 > [!CAUTION]
+>
 > ### O Advisor (`/advisor`) não funciona com modelos de terceiros
 >
 > O advisor **não é uma chamada extra feita pela CLI**. Ele é uma *server tool* da API da Anthropic: a cada requisição, o Claude Code acrescenta ao array `tools` um bloco `{"type": "advisor_20260301", "name": "advisor", "model": "<modelo escolhido>"}`, e é o **servidor da Anthropic** que decide quando consultar o modelo revisor, executa a consulta e devolve o resultado em blocos `advisor_result`. A [documentação oficial](https://code.claude.com/docs/en/advisor) é explícita: *"the advisor runs server-side on Anthropic's infrastructure as a server tool"* e *"requires the Anthropic API"*.
@@ -1523,10 +1529,10 @@ que precise existir do outro lado.
 
 O que **é** exigido do modelo é outra coisa, e essa sim elimina candidatos:
 
-- **Uso de ferramenta confiável.** Uma tarefa longa é uma sequência de leituras, edições e comandos.
+* **Uso de ferramenta confiável.** Uma tarefa longa é uma sequência de leituras, edições e comandos.
   Um modelo que responde texto solto em vez de chamar a ferramenta trava o ciclo sem levantar erro.
-- **Aderência à instrução ao longo de muitos turnos.** Não basta acertar o primeiro passo.
-- **Janela de contexto que aguente o acúmulo.** Os Gemini do Antigravity entregam 1M de tokens, o que
+* **Aderência à instrução ao longo de muitos turnos.** Não basta acertar o primeiro passo.
+* **Janela de contexto que aguente o acúmulo.** Os Gemini do Antigravity entregam 1M de tokens, o que
   cobre folgadamente esse ponto.
 
 Foi exatamente aqui que o `arsenal-offline` do [Artigo 0003](../../0003_fallback_modelos_gratuitos_9router/article/ARTICLE.md)
@@ -1545,6 +1551,7 @@ uma Flash e uma Pro tem o maior impacto na cota.
 Com as configurações salvas, você pode operar em dois modos de trabalho:
 
 ### Modo 1 - ClaudeGravity Principal (Velocidade e Raciocínio Máximo com Gemini 3.8 Flash High)
+
 Neste modo de medição direta, o Claude Code executa contra o motor Gemini 3.8 Flash High conectado via Antigravity Pro, desfrutando de 1 milhão de tokens de contexto e custo zero.
 
 ```bash
@@ -1565,6 +1572,7 @@ python3 src/claudegravity.py
 > **Nota sobre o launcher:** o `claudegravity.py` sincroniza as credenciais do Antigravity, garante os dois combos no gateway e, antes de entregar o controle ao Claude Code, muda o diretório de trabalho para `examples/`. Isso mantém a sessão dentro do sandbox de testes do artigo, com as políticas de `examples/.claude/` já aplicadas. Para trabalhar no seu próprio repositório, chame o `claude` diretamente com as variáveis de ambiente acima.
 
 ### Modo 2 - ClaudeGravity com Fallback Gratuito (Alta Disponibilidade Ininterrupta)
+
 Neste modo resiliente, você utiliza o combo virtual configurado no 9Router. Se o Gemini 3.8 atingir qualquer teto de cota momentâneo (HTTP 429), o gateway percorre a cascata até Gemini 3.7, 3.6, Sonnet 4.6 e GPT-OSS 120B sem interromper o raciocínio nem fechar a sessão. A troca não é instantânea: o gateway aplica até 3 retentativas com backoff exponencial antes de descer um nível  -  em nossos testes, o salto completo levou cerca de 3 segundos. O que importa é que a sessão do Claude Code não cai e o contexto é preservado.
 
 ![Combos Virtuais no 9Router](../assets/11_9router_combos.png)
@@ -1606,7 +1614,7 @@ Para posicionar claramente o valor de engenharia do ClaudeGravity em relação �
 | **Janela de Contexto** | [A VERIFICAR: leia a janela vigente na página de modelos da Anthropic e cite URL + data de leitura. Ela muda a cada geração, e o sufixo de janela no identificador (visto em `claude-opus-5[1m]`) indica variante estendida] | 1.000.000 tokens (1M), saída até 384K (página de modelos da DeepSeek, lida em 17 de setembro de 2026) | **1.000.000 tokens (1M)** |
 | **Custo de Inferência** | Faturado por token, ou incluído numa assinatura Pro/Max [A VERIFICAR: preço por 1M na página de preços da Anthropic, com data de leitura] | Por token na API da DeepSeek: V4.1 Flash a $0,15 de entrada e $0,60 de saída por 1M, V4 Pro a $0,66 e $1,98 (tarifa fora de pico, lida em 17 de setembro de 2026); ou DeepSeek V4 Flash gratuito no OrcaRouter, com as condições do Artigo 0004 | **$0 extra** (incluído na conta Google AI Pro) |
 | **Dependência de API Paga** | Sim (Anthropic Console) | Sim na plataforma da DeepSeek; não no nível gratuito do OrcaRouter | **Não** (Gateway via OAuth Antigravity) |
-| **Token Saver de Ferramentas**| Não | Depende do proxy | **Sim (RTK Token Saver nativo, ativo por padrão)** |
+| **Token Saver de Ferramentas** | Não | Depende do proxy | **Sim (RTK Token Saver nativo, ativo por padrão)** |
 | **Multi-Conta & Fallback** | Manual | Manual | **Automático (Round-Robin no 9Router)** |
 | **Renovação de Credenciais** | Manual (API Key estática) | Manual | **Automática via OAuth em segundo plano** |
 
@@ -1625,6 +1633,7 @@ Ao navegar no painel do 9Router ou inspecionar o código do catálogo de provedo
 > *"⚠️ Risk Notice: This provider uses a subscription/OAuth session not officially licensed for proxy/router use. Account may be restricted or banned. Use at your own risk."*
 
 **O que significa tecnicamente?**
+
 1. **Origem do aviso:** Essa mensagem **não é um alerta do Google nem da Anthropic**. Trata-se de uma cláusula padrão de isenção de responsabilidade jurídica (CYA, termo em inglês para proteção preventiva de responsabilidade) inserida pelos mantenedores do projeto open-source 9Router.
 2. **Aplicada universalmente:** Esse mesmo aviso é exibido para **todos os seis provedores baseados em OAuth e assinaturas** suportados pelo gateway:
    * Google Antigravity
@@ -1675,7 +1684,9 @@ A resposta é **sim**, mas com considerações técnicas cruciais sobre como o G
 > **Figura 13:** Arquitetura centralizada de conexão multi-contas do 9Router, distribuindo requisições via Round-Robin entre credenciais distintas e isolando o contexto de cada desenvolvedor.
 
 #### Como a Google Contabiliza os Limites?
+
 A Google audita as cotas de consumo em duas camadas:
+
 1. **Por Conta Google (Token OAuth):** Esta é a camada principal. O limite de requisições por minuto (RPM) e tokens por minuto (TPM) está atrelado à **assinatura do titular da conta**.
 2. **Por IP de Origem:** Camada secundária para proteção contra ataques de negação de serviço (DDoS).
 
@@ -1892,11 +1903,11 @@ não para assinatura]`
 
 Duas leituras que essas saídas entregam de graça:
 
-- **`c` desloca o resultado tanto quanto `N`.** Quem entra na conta é `U_sim = N × c`: quarenta
+* **`c` desloca o resultado tanto quanto `N`.** Quem entra na conta é `U_sim = N × c`: quarenta
   pessoas com `c = 0,3` são as mesmas doze sessões que doze pessoas com `c = 1,0`, e pedem a mesma
   coisa. Medir concorrência vale tanto quanto contar cadeiras  -  e `c` é justamente a variável que a
   maioria dos textos arbitra sem medir.
-- **O teto por minuto quase nunca é o que dói.** Doze desenvolvedores no perfil mediano, com `c = 0,6`,
+* **O teto por minuto quase nunca é o que dói.** Doze desenvolvedores no perfil mediano, com `c = 0,6`,
   pedem 31 requisições por minuto. O que aperta é a janela de cota, não a rajada  -  e é por isso que
   a conta que importa neste artigo é a de `D`, não a de RPM.
 
@@ -2011,10 +2022,13 @@ No menu **Combos** do 9Router (`/dashboard/combos`), você pode criar um modelo 
 
    > Ele existe justamente para o caso da seção anterior: quando a cota da família Gemini estoura, este combo continua respondendo pelo primeiro nível, sem gastar saltos. Rodar `python3 src/claudegravity.py` uma única vez provisiona os dois combos automaticamente, e é o caminho mais rápido.
 4. Para ativar a resiliência por padrão, no `.claude/settings.local.json`, configure:
+
    ```json
    "model": "claudegravity-fallback"
    ```
+
    Ou chame via terminal mantendo `ag/gemini-3.8-flash-high` como padrão no JSON:
+
    ```bash
    claude --dangerously-skip-permissions --model claudegravity-fallback
    ```
@@ -2079,12 +2093,12 @@ Se cadastrar uma conta só, nada disso se aplica. A partir da segunda:
 
 O artigo disponibiliza uma suíte completa de infraestrutura e ferramentas em Python que entrega:
 
-- orquestração via Docker Compose do gateway 9Router, com healthcheck e acesso aos 20 identificadores Antigravity catalogados, 17 deles respondendo;
-- diagnóstico automatizado em Python que valida portas, endpoints HTTP, tokens OAuth e CLI do Claude Code;
-- testes de inferência em tempo real para Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.6 Flash e Claude Sonnet;
-- ambiente prático e isolado (`examples/`) com configurações prontas do Claude Code (`.claude/`) e script de teste (`sample_task.py`);
-- launcher em Python com injeção automática de flags de permissão total e modo zero-interrupção;
-- trio de dimensionamento: medição do perfil de consumo real do agente, resolução da fórmula de contas por desenvolvedor e leitura das travas de cota gravadas pelo gateway.
+* orquestração via Docker Compose do gateway 9Router, com healthcheck e acesso aos 20 identificadores Antigravity catalogados, 17 deles respondendo;
+* diagnóstico automatizado em Python que valida portas, endpoints HTTP, tokens OAuth e CLI do Claude Code;
+* testes de inferência em tempo real para Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.6 Flash e Claude Sonnet;
+* ambiente prático e isolado (`examples/`) com configurações prontas do Claude Code (`.claude/`) e script de teste (`sample_task.py`);
+* launcher em Python com injeção automática de flags de permissão total e modo zero-interrupção;
+* trio de dimensionamento: medição do perfil de consumo real do agente, resolução da fórmula de contas por desenvolvedor e leitura das travas de cota gravadas pelo gateway.
 
 **Opção 1** Execute a infraestrutura e o diagnóstico automatizado localmente pelo terminal.
 
@@ -2099,11 +2113,12 @@ O artigo disponibiliza uma suíte completa de infraestrutura e ferramentas em Py
 Para reproduzir a infraestrutura do ClaudeGravity localmente, assegure que as seguintes ferramentas e credenciais estejam instaladas e prontas:
 
 1. **Python 3.10 ou superior (testes desta revisão: ambiente local disponível):**
-   - Recomendamos a versão oficial: [Python 3.14.7](https://www.python.org/downloads/) (pacote instalador macOS).
-   - Necessário para rodar os scripts de ciclo de vida (`src/manage_env.py`), sincronização de credenciais (`src/sync_antigravity_token.py`) e diagnóstico (`src/verify_setup.py`).
-   - Se necessário, instale via pacote oficial [Python 3.14.7](https://www.python.org/downloads/) ou `brew install python` (macOS), `sudo apt install python3 python3-venv python3-pip` (Linux) ou `winget install Python.Python.3.14` (Windows).
+   * Recomendamos a versão oficial: [Python 3.14.7](https://www.python.org/downloads/) (pacote instalador macOS).
+   * Necessário para rodar os scripts de ciclo de vida (`src/manage_env.py`), sincronização de credenciais (`src/sync_antigravity_token.py`) e diagnóstico (`src/verify_setup.py`).
+   * Se necessário, instale via pacote oficial [Python 3.14.7](https://www.python.org/downloads/) ou `brew install python` (macOS), `sudo apt install python3 python3-venv python3-pip` (Linux) ou `winget install Python.Python.3.14` (Windows).
 
 2. **Ambiente Virtual Dedicado:** Crie e ative o ambiente virtual para isolamento das dependências:
+
    ```bash
    # Criar o ambiente virtual na pasta do modulo
    python3 -m venv .venv
@@ -2120,17 +2135,17 @@ Para reproduzir a infraestrutura do ClaudeGravity localmente, assegure que as se
    ```
 
 3. **Docker e Docker Compose:**
-   - O gateway `claudegravity-router` é orquestrado em container. Instale o Docker Desktop (macOS / Windows via winget / site oficial) ou Docker Engine (Linux via `curl -fsSL https://get.docker.com | sh`).
-   - Valide que o serviço está ativo com `docker info` e `docker compose version`.
+   * O gateway `claudegravity-router` é orquestrado em container. Instale o Docker Desktop (macOS / Windows via winget / site oficial) ou Docker Engine (Linux via `curl -fsSL https://get.docker.com | sh`).
+   * Valide que o serviço está ativo com `docker info` e `docker compose version`.
 
 4. **Node.js e Claude Code CLI:**
-   - O Claude Code requer Node.js 18+. Instale via `brew install node`, `sudo apt install nodejs npm` ou `winget install OpenJS.NodeJS`.
-   - Instale o Claude Code globalmente com `npm install -g @anthropic-ai/claude-code` e valide com `claude --version`.
+   * O Claude Code requer Node.js 18+. Instale via `brew install node`, `sudo apt install nodejs npm` ou `winget install OpenJS.NodeJS`.
+   * Instale o Claude Code globalmente com `npm install -g @anthropic-ai/claude-code` e valide com `claude --version`.
 
 5. **Conta Google com Antigravity (Google AI Pro) e Sessão Ativa no Navegador:**
-   - Possuir uma conta Google ativa com a assinatura Google AI Pro, Google One AI Premium ou Google Workspace com Gemini.
-   - O login prévio no **Google Antigravity IDE** ou na CLI `agy` (`agy --version`) gera a credencial local em `~/.gemini/jetski-standalone-oauth-token` utilizada pelo utilitário de sincronização.
-   - **Mandatório para o 9Router:** O dashboard em `http://localhost:20128/dashboard` deve ser aberto no navegador exatamente sob a conta Google detentora da licença Antigravity. Conectar o 9Router através de uma conta pessoal sem assinatura causará erros imediatos `HTTP 403 Forbidden` na chamada aos modelos Gemini.
+   * Possuir uma conta Google ativa com a assinatura Google AI Pro, Google One AI Premium ou Google Workspace com Gemini.
+   * O login prévio no **Google Antigravity IDE** ou na CLI `agy` (`agy --version`) gera a credencial local em `~/.gemini/jetski-standalone-oauth-token` utilizada pelo utilitário de sincronização.
+   * **Mandatório para o 9Router:** O dashboard em `http://localhost:20128/dashboard` deve ser aberto no navegador exatamente sob a conta Google detentora da licença Antigravity. Conectar o 9Router através de uma conta pessoal sem assinatura causará erros imediatos `HTTP 403 Forbidden` na chamada aos modelos Gemini.
 
 6. **Variáveis de Ambiente (.env):** Inicialize o arquivo `.env` a partir de `.env.example` definindo `INITIAL_PASSWORD` e `JWT_SECRET` para proteger a interface administrativa do gateway.
 
@@ -2183,18 +2198,18 @@ Agora que você tem o ClaudeGravity funcionando na sua máquina:
 
 ## Referências
 
-- [Claude Code Settings & Permissions Guide](https://code.claude.com/docs/en/settings)
-- [Claude Code Model Configuration Reference](https://code.claude.com/docs/en/model-config)
-- [Claude Code Legal and Compliance  -  autenticação OAuth e credenciais de assinatura](https://code.claude.com/docs/en/legal-and-compliance)
-- [What is the Max plan?  -  janela de 5 h e multiplicadores por sessão](https://support.claude.com/en/articles/11049741-what-is-the-max-plan)
-- [Gemini API Rate Limits](https://ai.google.dev/gemini-api/docs/rate-limits)
-- [Gemini Code Assist Quotas  -  requisições por usuário por dia](https://docs.cloud.google.com/gemini/docs/quotas)
-- [9Router GitHub Repository & Architecture](https://github.com/decolua/9router)
-- [9RTKSync: 9Router Universal Token & Connection Synchronizer](https://github.com/pathbit/9RTKSync)
-- [OmniRTKSync: OmniRoute Universal Token & Connection Synchronizer](https://github.com/pathbit/OmniRTKSync)
-- [OmniRoute Gateway Repository](https://github.com/diegosouzapw/OmniRoute)
-- [Google Antigravity Overview](https://antigravity.google)
-- [DeepClaude Architecture Reference](https://github.com/aattaran/deepclaude)
+* [Claude Code Settings & Permissions Guide](https://code.claude.com/docs/en/settings)
+* [Claude Code Model Configuration Reference](https://code.claude.com/docs/en/model-config)
+* [Claude Code Legal and Compliance  -  autenticação OAuth e credenciais de assinatura](https://code.claude.com/docs/en/legal-and-compliance)
+* [What is the Max plan?  -  janela de 5 h e multiplicadores por sessão](https://support.claude.com/en/articles/11049741-what-is-the-max-plan)
+* [Gemini API Rate Limits](https://ai.google.dev/gemini-api/docs/rate-limits)
+* [Gemini Code Assist Quotas  -  requisições por usuário por dia](https://docs.cloud.google.com/gemini/docs/quotas)
+* [9Router GitHub Repository & Architecture](https://github.com/decolua/9router)
+* [9RTKSync: 9Router Universal Token & Connection Synchronizer](https://github.com/pathbit/9RTKSync)
+* [OmniRTKSync: OmniRoute Universal Token & Connection Synchronizer](https://github.com/pathbit/OmniRTKSync)
+* [OmniRoute Gateway Repository](https://github.com/diegosouzapw/OmniRoute)
+* [Google Antigravity Overview](https://antigravity.google)
+* [DeepClaude Architecture Reference](https://github.com/aattaran/deepclaude)
 
 ---
 

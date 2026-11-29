@@ -1,6 +1,6 @@
 # A Skill que eu queria no Claude Code começava com uma pergunta sobre contagem
 
-![Diagrama da Skill de planejamento e suas fontes de contexto](../assets/01_contexto_skill.png)
+![Diagrama da Skill de planejamento e suas fontes de contexto](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0007_skills_claude_code/assets/01_contexto_skill.png)
 
 Um pedido chegou no Agregador: “Coloque um contador perto do filtro de categorias”. No quadro de tarefas parece simples. Um número ao lado de um seletor. No código, o número pode vir da página atual, do total de artigos que atendem aos filtros ativos ou do total da categoria ignorando busca e fonte.
 
@@ -25,7 +25,7 @@ A proposta pode dizer “contar a página carregada”. A Skill deve ensinar a e
 
 Na captura que acompanha o artigo, o terminal mostra a instalação de Claude Code disponível, os arquivos da Skill, a rota que lê `categoria`, `fonte`, `busca`, `favoritos`, `limit` e `offset`, e o ponto onde o painel informa que um favorito foi adicionado ou removido. É um ponto de partida que outro desenvolvedor pode abrir. A resposta de `GET /artigos` é uma lista de resultados. O array não anuncia por si só o total global filtrado.
 
-![Roteiro de inspeção dos arquivos da Skill e das rotas e mensagens existentes](../assets/02_arvore_e_codigo_terminal.png)
+![Roteiro de inspeção dos arquivos da Skill e das rotas e mensagens existentes](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0007_skills_claude_code/assets/02_arvore_e_codigo_terminal.png)
 
 Quando a pessoa solicita o total filtrado, prefiro discutir o contrato antes de escrever a UI. Um valor local calculado do array resolve “quantos estão à vista”. Para contar todos os resultados, a implementação precisa representar a mesma combinação de filtros em uma consulta que possa informar o total. Fazer essa mudança na resposta JSON também exige considerar os consumidores que leem diretamente o array.
 
@@ -35,7 +35,7 @@ O segundo pedido do laboratório foi “mostre um aviso ao favoritar”. A inspe
 
 Em uma base descartável, registrei quatro artigos da categoria Engenharia e um de Interface. Três títulos de Engenharia contêm “Node”. Uma das três correspondências vem de outra fonte. Fiz a mesma busca com limite 2 e com um limite grande o suficiente para essa amostra. A resposta trouxe dois itens na página e três no conjunto filtrado. Retirei a busca e a categoria trouxe quatro. Ao limitar também pela Fonte A, o array voltou a ter dois registros.
 
-![Resultados esperados das consultas no Agregador](../assets/03_contagens_terminal.png)
+![Resultados esperados das consultas no Agregador](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0007_skills_claude_code/assets/03_contagens_terminal.png)
 
 Nesse ponto a divergência virou observável. Se o contador diz “exibidos”, dois é correto para a página pequena. Se diz “encontrados em Engenharia com Node”, a base dá três. Se diz “artigos de Engenharia”, são quatro. O mesmo componente poderia mostrar qualquer um desses números com aparência convincente. O rótulo e os critérios da proposta são o que transformam um cálculo numa informação para a pessoa que está lendo.
 
@@ -47,7 +47,7 @@ A Skill declara `disable-model-invocation: true`. Quem opera escolhe o momento d
 
 ## Deixe o ponto de verificação disponível para outra pessoa
 
-A [pasta do exercício](../examples/README.md) deixa copiar a Skill para uma cópia do Agregador e chamar `/planejar-mudanca`. Comece com um pedido com duas interpretações plausíveis. Confira se a proposta cita os arquivos certos, documenta qual opção exige uma decisão e descreve um caso em que os resultados divergem.
+A [pasta do exercício](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0007_skills_claude_code/examples/README.md) deixa copiar a Skill para uma cópia do Agregador e chamar `/planejar-mudanca`. Comece com um pedido com duas interpretações plausíveis. Confira se a proposta cita os arquivos certos, documenta qual opção exige uma decisão e descreve um caso em que os resultados divergem.
 
 Para este contador eu montaria a base com artigos de duas fontes dentro da mesma categoria e usaria uma página menor que o conjunto filtrado. Em seguida testaria busca, troca de categoria e resultado vazio. As três contagens diferem e fica barato comprovar o que o texto da interface promete. Se o agente só disser “adicionar um contador” e não indicar qual resultado será exibido, ainda falta definir aceitação.
 

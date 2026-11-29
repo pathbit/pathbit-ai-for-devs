@@ -15,6 +15,6 @@ As duas primeiras perguntas cabem no laboratório. Para a terceira use o trace d
 
 Você pode rodar a sonda com Python e OpenCode antes de baixar um modelo ou configurar um combo. [Artigo e exemplos no GitHub](https://github.com/pathbit/pathbit-ai-for-devs/tree/master/0009_opencode_9router_ollama)
 
-![Sonda local registra os dois caminhos de geração observados](../assets/03_trafego_sonda.png)
+![Sonda local registra os dois caminhos de geração observados](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0009_opencode_9router_ollama/assets/03_trafego_sonda.png)
 
 #OpenCode #9Router #Ollama #DesenvolvimentoDeSoftware

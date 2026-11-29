@@ -1,12 +1,12 @@
 # Verifica por etapas una conexión a DeepSeek u OrcaRouter
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · **Español**
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/article/ARTICLE_LINKEDIN.en.md) · **Español**
 
 Una clave, un identificador de modelo y una URL base describen una ruta. Tres comprobaciones pequeñas establecen cómo se comporta desde el terminal.
 
 ## Requisitos previos
 
-Consulta los enlaces oficiales de instalación en la [guía del módulo](../README.es.md).
+Consulta los enlaces oficiales de instalación en la [guía del módulo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/README.es.md).
 
 ## Distingue la plantilla de la evidencia en vivo
 
@@ -18,13 +18,13 @@ Guarda la credencial en la copia local ignorada y verifica el modelo que recibe 
 
 ### Opción 1. Sigue la guía del módulo
 
-[guía del módulo](../README.es.md)
+[guía del módulo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/README.es.md)
 
 ### Opción 2. Prueba el ejemplo aislado
 
-[ejemplo práctico](../examples/README.es.md)
+[ejemplo práctico](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/examples/README.es.md)
 
-[Artículo completo](ARTICLE.es.md)
+[Artículo completo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/article/ARTICLE.es.md)
 
 ### Cómo comprobar el resultado
 

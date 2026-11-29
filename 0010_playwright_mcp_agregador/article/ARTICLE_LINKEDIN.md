@@ -1,6 +1,6 @@
 # A estrela mudou. Seu agente provou que o favorito ficou salvo?
 
-![Playwright MCP acompanha busca, favoritos e recarga no Agregador](../assets/00_capa.png)
+![Playwright MCP acompanha busca, favoritos e recarga no Agregador](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0010_playwright_mcp_agregador/assets/00_capa.png)
 
 Peça a um agente que verifique uma funcionalidade de favoritos e ele pode devolver um relatório impecável: abriu a tela, clicou na estrela, tirou uma captura. A imagem mostra a estrela marcada. Explica o que aparece na tela naquele momento. Agora feche a página, abra de novo e encontre exatamente o artigo que deveria estar guardado. Essa é a parte da história que o clique, por si só, deixa em aberto.
 
@@ -58,7 +58,7 @@ O endereço faz parte dos dados descartáveis e serve para localizar o cartão. 
 
 No código desta versão, `apenasFavoritos` é uma variável JavaScript inicializada como `false`. A recarga apaga o filtro e o texto da busca da memória da página. O valor `favorito` que foi gravado permanece no SQLite. Para comprovar o requisito, carregamos de novo, observamos a grade normal, reativamos o filtro e comparamos os dois artigos com uma leitura nova do servidor.
 
-![Mapa do painel com busca, digest e grade](../assets/01_dashboard_favorites.png)
+![Mapa do painel com busca, digest e grade](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0010_playwright_mcp_agregador/assets/01_dashboard_favorites.png)
 
 > O diagrama aponta onde observar os cartões. Para conferir persistência no seu ambiente, recarregue e faça uma nova consulta à API.
 
@@ -96,7 +96,7 @@ O arquivo de integração usa o pacote `@playwright/mcp@0.0.86`, transporte `std
 
 Peça ao Claude Code um relatório com passo, observação e evidência de cada transição. Se a primeira diferença ocorrer na busca, pare nessa etapa e preserve o snapshot. Tratar uma falha no começo como se fosse um sucesso até a remoção só dificulta descobrir onde a execução divergiu.
 
-![Favorito de controle mantido na grade depois da remoção do alvo](../assets/06_remocao_preserva_controle.png)
+![Favorito de controle mantido na grade depois da remoção do alvo](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0010_playwright_mcp_agregador/assets/06_remocao_preserva_controle.png)
 
 > O quadro ilustra o estado esperado após remover o alvo. O filtro segue ativo e a grade tem só o controle. Faça também uma leitura independente de `GET /favoritos`.
 

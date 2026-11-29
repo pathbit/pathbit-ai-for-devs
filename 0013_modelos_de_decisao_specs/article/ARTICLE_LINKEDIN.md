@@ -10,4 +10,4 @@ Experimente na raiz do projeto.
 python3 tools/decision_labs.py spec --case ambiguous-export
 ```
 
-[Artigo e exemplos para reproduzir](../README.md).
+[Artigo e exemplos para reproduzir](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0013_modelos_de_decisao_specs/README.md).

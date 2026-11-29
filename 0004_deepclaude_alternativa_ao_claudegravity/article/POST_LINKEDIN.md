@@ -1,4 +1,4 @@
-**Português (Brasil)** · [English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/article/POST_LINKEDIN.es.md)
 
 E se você quiser usar o Claude Code no terminal sem precisar de Docker, sem gateway local e sem conta no Google Antigravity?
 
@@ -18,6 +18,7 @@ Roteamento através do agregador OrcaRouter, que disponibiliza o modelo DeepSeek
 Mais do que uma solução específica para a DeepSeek, este artigo consolida um padrão universal para toda a engenharia agêntica: o mesmo princípio se aplica a modelos Llama, Qwen e Mistral conectados via OpenRouter, Together AI, Groq ou gateways corporativos próprios. A única exigência é a compatibilidade com a especificação `/v1/messages`.
 
 ⚠️ Três cuidados de engenharia indispensáveis abordados no guia:
+
 - Normalização da Base URL: Como evitar o erro comum de rota duplicada (`/v1/v1/messages`) que resulta em HTTP 404.
 - Cabeçalho de Autenticação: Por que usar `ANTHROPIC_AUTH_TOKEN` (Bearer) em vez de `ANTHROPIC_API_KEY` ao conectar roteadores de terceiros.
 - Desligamento de Telemetria Proprietária: Como desativar advisors da Anthropic para evitar chamadas de rede desnecessárias.
@@ -29,4 +30,4 @@ O artigo completo, com 44 capturas de tela técnicas, diagramas de precedência 
 
 #DeepClaude #DeepSeek #ClaudeCode #OrcaRouter #OpenSource #DevOps #EngenhariaDeSoftware #Pathbit
 
-![Diagrama de precedência das configurações do Claude Code](../assets/25a_diagrama_precedencia_settings.png)
+![Diagrama de precedência das configurações do Claude Code](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/25a_diagrama_precedencia_settings.png)

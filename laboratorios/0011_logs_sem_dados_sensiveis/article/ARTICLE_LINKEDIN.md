@@ -1,8 +1,8 @@
 # Registre o necessário para diagnosticar uma ferramenta
 
-**Português (Brasil)** · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0011_logs_sem_dados_sensiveis/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0011_logs_sem_dados_sensiveis/article/ARTICLE_LINKEDIN.es.md)
 
-![Evento de ferramenta com operação, resultado e duração](../assets/00_cover_safe_tool_logs.png)
+![Evento de ferramenta com operação, resultado e duração](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/laboratorios/0011_logs_sem_dados_sensiveis/assets/00_cover_safe_tool_logs.png)
 
 Uma operação de busca falhou. Para entender o incidente, a equipe precisa do tipo de operação, do resultado e do tempo observado.
 
@@ -20,13 +20,13 @@ Compare o arquivo de entrada e o log. Cabeçalhos, e-mails e respostas brutas fi
 
 ### Opção 1. Siga o guia local
 
-[Guia do módulo](../README.md)
+[Guia do módulo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0011_logs_sem_dados_sensiveis/README.md)
 
 ### Opção 2. Rode o cenário isolado
 
-[Exemplo prático](../examples/README.md)
+[Exemplo prático](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0011_logs_sem_dados_sensiveis/examples/README.md)
 
-[Artigo completo](ARTICLE.md)
+[Artigo completo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0011_logs_sem_dados_sensiveis/article/ARTICLE.md)
 
 ### Como conferir o resultado
 

@@ -1,10 +1,10 @@
 # Google Antigravity com Acesso Total Irrestrito e sem Interrupções
 
-**Português (Brasil)** · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/article/ARTICLE_LINKEDIN.es.md)
 
 > **Compatibilidade.** Este material registra uma configuração histórica de permissões. Para configurar a versão atual, comece com o preset `Default` onde o sandbox estiver disponível ou `Request Review` quando precisar revisar cada comando. Limite o acesso ao workspace do projeto e mantenha a confirmação para operações fora dele. As chaves dos arquivos descritos abaixo pertencem à versão estudada. [Permissões oficiais do Google Antigravity](https://antigravity.google/docs/permissions)
 
-![Capa do Artigo - Antigravity Acesso Irrestrito](../assets/00_cover_antigravity_permissoes.png)
+![Capa do Artigo - Antigravity Acesso Irrestrito](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0001_antigravity_acesso_total_irrestrito/assets/00_cover_antigravity_permissoes.png)
 
 Programar com agentes inteligentes traz uma mudança clara de paradigma. Em vez de autocompletar pequenas linhas de código, delegamos tarefas completas: refatorar microsserviços, rodar suites de testes, atualizar dependências e diagnosticar falhas de integração.
 
@@ -55,7 +55,7 @@ A chave para destravar a autonomia não é desativar a segurança de forma aleat
 
 Abaixo visualizamos como as solicitações de ferramentas e comandos passam pelo funil de regras do Agent 2.0:
 
-![Arquitetura de Permissões do Google Antigravity](../assets/01_diagrama_arquitetura_permissoes.png)
+![Arquitetura de Permissões do Google Antigravity](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0001_antigravity_acesso_total_irrestrito/assets/01_diagrama_arquitetura_permissoes.png)
 
 > **Figura 1:** Fluxo unificado de autorização do Antigravity, conectando as interfaces IDE e CLI ao motor compartilhado com precedência determinística e concessão ampla de ferramentas.
 
@@ -92,7 +92,7 @@ O motor Agent 2.0 mapeia todas as ações em seis escopos de ferramentas:
 
 Uma das grandes vantagens da arquitetura do Antigravity é a consistência do formato JSON entre plataformas. Apenas a localização base dos arquivos varia conforme o sistema operacional.
 
-![Matriz Multiplataforma de Caminhos do Antigravity](../assets/02_diagrama_mapa_caminhos_sistemas.png)
+![Matriz Multiplataforma de Caminhos do Antigravity](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0001_antigravity_acesso_total_irrestrito/assets/02_diagrama_mapa_caminhos_sistemas.png)
 
 > **Figura 2:** Mapa completo dos diretórios e arquivos de configuração nos sistemas macOS, Linux e Windows.
 
@@ -340,7 +340,7 @@ Se além do Antigravity você também opera o **Claude Code CLI** para tarefas d
 
 > **Sem bloco `env` aqui, e é de propósito.** Este artigo trata de permissões e autonomia, não de
 > roteamento de modelos: nada aponta para um gateway. As variáveis de ambiente, os papéis de modelo e
-> o `modelPicker` entram no [Artigo 0002](../../0002_claude_gravity_utilizando_9router/article/ARTICLE.md),
+> o `modelPicker` entram no [Artigo 0002](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0002_claude_gravity_utilizando_9router/article/ARTICLE.md),
 > junto com o 9Router. Um aviso desde já: a CLI só honra o `modelPicker` em `~/.claude/settings.json`, em
 > settings gerenciadas ou via `claude --settings <arquivo>`; copiá-lo para o `.claude/` do projeto não tem efeito.
 
@@ -374,10 +374,11 @@ Para demonstrar a autonomia de leitura e escrita dentro do ambiente isolado, o s
 ```
 
 Esse arquivo reproduz o estado esperado após a configuração:
-- O motor reconhece a política `CASCADE_COMMANDS_AUTO_EXECUTION_EAGER`.
-- A revisão de artefatos opera em modo `TURBO`.
-- O sandbox artificial de terminal está desativado (`false`).
-- O estado de permissões está plenamente concedido (`ALL_GRANTED`).
+
+* O motor reconhece a política `CASCADE_COMMANDS_AUTO_EXECUTION_EAGER`.
+* A revisão de artefatos opera em modo `TURBO`.
+* O sandbox artificial de terminal está desativado (`false`).
+* O estado de permissões está plenamente concedido (`ALL_GRANTED`).
 
 ---
 
@@ -389,6 +390,7 @@ Recomendamos as seguintes práticas de blindagem:
 
 1. **Proteção Específica de Segredos via Deny:**
    Caso queira manter autonomia máxima, mas proteger arquivos `.env` ou comandos destrutivos, lembre-se de que a precedência de `deny` prevalece sobre qualquer wildcard:
+
    ```json
    "deny": [
      "read_file(**/.env*)",
@@ -396,6 +398,7 @@ Recomendamos as seguintes práticas de blindagem:
      "command(rm -rf /)"
    ]
    ```
+
 2. **Ambiente Isolado de Desenvolvimento:**
    Utilize credenciais e perfis de engenheiro dedicados em vez de contas pessoais históricas.
 3. **Versionamento e Git Limpo:**
@@ -407,10 +410,10 @@ Recomendamos as seguintes práticas de blindagem:
 
 O artigo disponibiliza uma suíte completa de ferramentas em Python puro, com suporte multiplataforma e backup automático integrado:
 
-- script de configuração idempotente (`setup_permissions.py`) que aplica os merges em todos os arquivos de configuração;
-- diagnóstico automatizado (`verify_permissions.py`) que valida a presença de cada política e wildcard no sistema;
-- ferramenta de restauração segura (`restore_permissions.py`) para reverter os arquivos de configuração do Antigravity  -  motor, projetos, CLI, trust de pastas e IDE  -  com um comando;
-- ambiente prático e isolado (`examples/`) com configurações de modelo e script de teste (`sample_task.py`).
+* script de configuração idempotente (`setup_permissions.py`) que aplica os merges em todos os arquivos de configuração;
+* diagnóstico automatizado (`verify_permissions.py`) que valida a presença de cada política e wildcard no sistema;
+* ferramenta de restauração segura (`restore_permissions.py`) para reverter os arquivos de configuração do Antigravity  -  motor, projetos, CLI, trust de pastas e IDE  -  com um comando;
+* ambiente prático e isolado (`examples/`) com configurações de modelo e script de teste (`sample_task.py`).
 
 **Opção 1** Execute a configuração e o diagnóstico localmente pelo terminal.
 
@@ -425,13 +428,14 @@ O artigo disponibiliza uma suíte completa de ferramentas em Python puro, com su
 Antes de executar as ferramentas de configuração e validação, assegure que seu ambiente local atenda aos seguintes requisitos e tenha as ferramentas instaladas:
 
 1. **Python 3.10 ou superior (testes desta revisão: ambiente local disponível):**
-   - Recomendamos a versão oficial: [Python 3.14.7](https://www.python.org/downloads/) (pacote instalador macOS).
-   - Verifique com `python3 --version`. Se necessário, instale:
-     - **macOS:** Baixe o pacote oficial [Python 3.14.7](https://www.python.org/downloads/) ou instale via Homebrew com `brew install python`
-     - **Linux (Ubuntu/Debian):** `sudo apt update && sudo apt install -y python3 python3-venv python3-pip`
-     - **Linux (Fedora/RHEL):** `sudo dnf install -y python3 python3-pip`
-     - **Windows:** `winget install Python.Python.3.14`
+   * Recomendamos a versão oficial: [Python 3.14.7](https://www.python.org/downloads/) (pacote instalador macOS).
+   * Verifique com `python3 --version`. Se necessário, instale:
+     * **macOS:** Baixe o pacote oficial [Python 3.14.7](https://www.python.org/downloads/) ou instale via Homebrew com `brew install python`
+     * **Linux (Ubuntu/Debian):** `sudo apt update && sudo apt install -y python3 python3-venv python3-pip`
+     * **Linux (Fedora/RHEL):** `sudo dnf install -y python3 python3-pip`
+     * **Windows:** `winget install Python.Python.3.14`
 2. **Ambiente Virtual Isolado:** Crie e ative um ambiente virtual dedicado antes de disparar os scripts:
+
    ```bash
    # Criar o ambiente virtual na raiz do modulo
    python3 -m venv .venv
@@ -442,14 +446,18 @@ Antes de executar as ferramentas de configuração e validação, assegure que s
    # Ativar no Windows (PowerShell)
    .venv\Scripts\Activate.ps1
    ```
+
    Com o ambiente ativo, atualize as ferramentas de pacote:
+
    ```bash
    pip install --upgrade pip
    pip install -r requirements.txt
    ```
+
 3. **Google Antigravity Conectado:** O Google Antigravity IDE ou a CLI `agy` deve estar instalado com login prévio realizado em sua conta Google (assinatura Google AI Pro ativa), garantindo que o diretório `~/.gemini/` e os arquivos base (`config.json`, token OAuth) já tenham sido gerados pelo motor.
 4. **Git Disponível:** O configurador aplica automaticamente o hook global de higienização de mensagens de commit para bloquear coautorias sintéticas (instale com `brew install git`, `sudo apt install git` ou `winget install Git.Git`).
 5. **Claude Code CLI (Opcional para Pareamento):** Caso utilize o Antigravity integrado ao harness da Anthropic na pasta `examples/`:
+
    ```bash
    npm install -g @anthropic-ai/claude-code
    ```
@@ -534,17 +542,17 @@ Confira o procedimento e o resultado esperado no [artigo completo](https://githu
 
 Com o motor do Google Antigravity configurado para autonomia desimpedida, o ecossistema está pronto para avançar para as próximas etapas da engenharia agêntica:
 
-1. **Conectar o Antigravity ao Claude Code via Gateway 9Router:** No [Artigo 0002 - ClaudeGravity e o Roteamento de Modelos Gemini no Claude Code via 9Router](../../0002_claude_gravity_utilizando_9router/article/ARTICLE.md), mostramos como utilizar essa mesma infraestrutura de permissões e modelos Gemini com a CLI da Anthropic sem pagar tokens de API, mantendo a renovação de credenciais enquanto a autorização continuar válida através do container sidecar de auto-renovação (`router-sync`).
-2. **Construir Malhas de Alta Disponibilidade com Múltiplos Provedores:** No [Artigo 0003 - Claude Code sem Limites com Arsenal de Modelos Gratuitos e Fallback no 9Router](../../0003_fallback_modelos_gratuitos_9router/article/ARTICLE.md), mapeamos 9 fontes gratuitas de modelos e integramos 5 delas em combos com fallback automático e suporte do sidecar contínuo, reduzindo interrupções quando há outra rota com cota.
-3. **Usar o DeepSeek como Alternativa ao ClaudeGravity:** No [Artigo 0004 - DeepSeek como Alternativa ao ClaudeGravity](../../0004_deepclaude_alternativa_ao_claudegravity/article/ARTICLE.md), o Claude Code conecta-se aos modelos DeepSeek pela plataforma oficial ou pelo OrcaRouter, sem depender do Antigravity, reaproveitando as mesmas permissões deste artigo.
+1. **Conectar o Antigravity ao Claude Code via Gateway 9Router:** No [Artigo 0002 - ClaudeGravity e o Roteamento de Modelos Gemini no Claude Code via 9Router](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0002_claude_gravity_utilizando_9router/article/ARTICLE.md), mostramos como utilizar essa mesma infraestrutura de permissões e modelos Gemini com a CLI da Anthropic sem pagar tokens de API, mantendo a renovação de credenciais enquanto a autorização continuar válida através do container sidecar de auto-renovação (`router-sync`).
+2. **Construir Malhas de Alta Disponibilidade com Múltiplos Provedores:** No [Artigo 0003 - Claude Code sem Limites com Arsenal de Modelos Gratuitos e Fallback no 9Router](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/article/ARTICLE.md), mapeamos 9 fontes gratuitas de modelos e integramos 5 delas em combos com fallback automático e suporte do sidecar contínuo, reduzindo interrupções quando há outra rota com cota.
+3. **Usar o DeepSeek como Alternativa ao ClaudeGravity:** No [Artigo 0004 - DeepSeek como Alternativa ao ClaudeGravity](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/article/ARTICLE.md), o Claude Code conecta-se aos modelos DeepSeek pela plataforma oficial ou pelo OrcaRouter, sem depender do Antigravity, reaproveitando as mesmas permissões deste artigo.
 
 ---
 
 ## Referências
 
-- [Google Antigravity Official Portal](https://antigravity.google)
-- [Antigravity Customization and Engine Guide](https://github.com/pathbit/pathbit-ai-for-devs)
-- [Claude Code Settings & Permissions Reference](https://code.claude.com/docs/en/settings)
-- [Model Context Protocol Specification](https://modelcontextprotocol.io)
+* [Google Antigravity Official Portal](https://antigravity.google)
+* [Antigravity Customization and Engine Guide](https://github.com/pathbit/pathbit-ai-for-devs)
+* [Claude Code Settings & Permissions Reference](https://code.claude.com/docs/en/settings)
+* [Model Context Protocol Specification](https://modelcontextprotocol.io)
 
 Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

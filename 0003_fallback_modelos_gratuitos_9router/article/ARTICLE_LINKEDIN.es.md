@@ -1,12 +1,12 @@
 # Prueba el respaldo antes de depender de otro modelo
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · **Español**
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/article/ARTICLE_LINKEDIN.en.md) · **Español**
 
 Una petición falla antes del primer fragmento. Otra se interrumpe después de que una herramienta produce un efecto en la aplicación. Cada una requiere su propia decisión sobre reintentos.
 
 ## Requisitos previos
 
-Consulta los enlaces oficiales de instalación en la [guía del módulo](../README.es.md).
+Consulta los enlaces oficiales de instalación en la [guía del módulo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/README.es.md).
 
 ## Define qué se puede repetir
 
@@ -18,13 +18,13 @@ La lista original de grupos de 9Router es histórica. Elige rutas en catálogos 
 
 ### Opción 1. Sigue la guía del módulo
 
-[guía del módulo](../README.es.md)
+[guía del módulo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/README.es.md)
 
 ### Opción 2. Prueba el ejemplo aislado
 
-[ejemplo práctico](../examples/README.es.md)
+[ejemplo práctico](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/examples/README.es.md)
 
-[Artículo completo](ARTICLE.es.md)
+[Artículo completo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/article/ARTICLE.es.md)
 
 ### Cómo comprobar el resultado
 

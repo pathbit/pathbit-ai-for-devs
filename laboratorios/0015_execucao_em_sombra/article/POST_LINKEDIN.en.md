@@ -1,6 +1,6 @@
 # Shadow runs for comparing agent decisions
 
-[Português (Brasil)](POST_LINKEDIN.md) · [English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0015_execucao_em_sombra/article/POST_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0015_execucao_em_sombra/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0015_execucao_em_sombra/article/POST_LINKEDIN.es.md)
 
 A new version continues to answer many queries, but now proposes an action where the current version waits for review. Before exposing its decisions, measure which behaviors differ, on which cases, and with how much evidence.
 

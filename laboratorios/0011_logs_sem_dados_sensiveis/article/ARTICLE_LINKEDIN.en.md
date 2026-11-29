@@ -1,8 +1,8 @@
 # Log what helps diagnose a tool
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · **English** · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0011_logs_sem_dados_sensiveis/article/ARTICLE_LINKEDIN.md) · **English** · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0011_logs_sem_dados_sensiveis/article/ARTICLE_LINKEDIN.es.md)
 
-![Tool event with operation, outcome and duration](../assets/en/00_cover_safe_tool_logs.png)
+![Tool event with operation, outcome and duration](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/laboratorios/0011_logs_sem_dados_sensiveis/assets/en/00_cover_safe_tool_logs.png)
 
 A lookup operation failed. To understand the incident, the team needs the operation type, outcome, and elapsed time.
 
@@ -20,13 +20,13 @@ Compare the input file with the log. Headers, email addresses, and raw responses
 
 ### Option 1. Follow the local guide
 
-[Module guide](../README.en.md)
+[Module guide](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0011_logs_sem_dados_sensiveis/README.en.md)
 
 ### Option 2. Run the isolated scenario
 
-[Practical example](../examples/README.en.md)
+[Practical example](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0011_logs_sem_dados_sensiveis/examples/README.en.md)
 
-[Full article](ARTICLE.en.md)
+[Full article](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0011_logs_sem_dados_sensiveis/article/ARTICLE.en.md)
 
 ### How to verify the result
 

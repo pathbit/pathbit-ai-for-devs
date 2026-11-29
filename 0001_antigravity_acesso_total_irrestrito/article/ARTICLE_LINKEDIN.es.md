@@ -1,12 +1,12 @@
 # Revisa los permisos de Google Antigravity por proyecto
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · **Español**
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/article/ARTICLE_LINKEDIN.en.md) · **Español**
 
 Un agente puede editar la documentación en segundos. Sus permisos determinan qué otras acciones requieren tu aprobación. Empieza con un espacio desechable pequeño e inspecciona el primer diff.
 
 ## Requisitos previos
 
-Consulta los enlaces oficiales de instalación en la [guía del módulo](../README.es.md).
+Consulta los enlaces oficiales de instalación en la [guía del módulo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/README.es.md).
 
 ## Elige el modo de permisos para la tarea
 
@@ -18,13 +18,13 @@ Revisa la ruta y la acción antes de autorizar. Una edición de una línea en un
 
 ### Opción 1. Sigue la guía del módulo
 
-[guía del módulo](../README.es.md)
+[guía del módulo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/README.es.md)
 
 ### Opción 2. Prueba el ejemplo aislado
 
-[ejemplo práctico](../examples/README.es.md)
+[ejemplo práctico](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/examples/README.es.md)
 
-[Artículo completo](ARTICLE.es.md)
+[Artículo completo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/article/ARTICLE.es.md)
 
 ### Cómo comprobar el resultado
 

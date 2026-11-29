@@ -1,12 +1,12 @@
 # Make release decisions from executable HTTP contracts
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · **English** · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/ARTICLE_LINKEDIN.md) · **English** · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/ARTICLE_LINKEDIN.es.md)
 
 The server returns HTTP 200 twice. Did the second import store duplicates? Read the counts and the persisted result before promoting the release.
 
 ## Prerequisites
 
-See the official installation links in the [module guide](../README.en.md).
+See the official installation links in the [module guide](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/README.en.md).
 
 ## Treat each outcome as a release contract
 
@@ -18,13 +18,13 @@ The suite verifies nine contracts, including cache reuse, accented search, inval
 
 ### Option 1. Follow the module guide
 
-[module guide](../README.en.md)
+[module guide](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/README.en.md)
 
 ### Option 2. Try the isolated example
 
-[practical example](../examples/README.en.md)
+[practical example](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/examples/README.en.md)
 
-[Full article](ARTICLE.en.md)
+[Full article](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/ARTICLE.en.md)
 
 ### How to verify the result
 

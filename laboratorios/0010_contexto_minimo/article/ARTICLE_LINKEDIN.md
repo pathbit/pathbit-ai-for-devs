@@ -1,8 +1,8 @@
 # Prepare o contexto de uma tarefa antes de enviá-la ao agente
 
-**Português (Brasil)** · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0010_contexto_minimo/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0010_contexto_minimo/article/ARTICLE_LINKEDIN.es.md)
 
-![Um chamado vira um pacote dentro de um orçamento de bytes](../assets/00_cover_minimal_context.png)
+![Um chamado vira um pacote dentro de um orçamento de bytes](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/laboratorios/0010_contexto_minimo/assets/00_cover_minimal_context.png)
 
 Um chamado de cobrança tem critérios de aceite e uma conversa interna. O contexto da tarefa pode ficar menor se você escolher os campos que a implementação precisa.
 
@@ -20,13 +20,13 @@ Com 140 bytes, o comando falha e deixa a saída vazia. Assim você consegue revi
 
 ### Opção 1. Siga o guia local
 
-[Guia do módulo](../README.md)
+[Guia do módulo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0010_contexto_minimo/README.md)
 
 ### Opção 2. Rode o cenário isolado
 
-[Exemplo prático](../examples/README.md)
+[Exemplo prático](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0010_contexto_minimo/examples/README.md)
 
-[Artigo completo](ARTICLE.md)
+[Artigo completo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0010_contexto_minimo/article/ARTICLE.md)
 
 ### Como conferir o resultado
 

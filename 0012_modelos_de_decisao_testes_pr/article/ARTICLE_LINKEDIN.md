@@ -10,4 +10,4 @@ Experimente na raiz do projeto.
 python3 tools/decision_labs.py pr --case favorite-route
 ```
 
-[Artigo e exemplos para reproduzir](../README.md).
+[Artigo e exemplos para reproduzir](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0012_modelos_de_decisao_testes_pr/README.md).

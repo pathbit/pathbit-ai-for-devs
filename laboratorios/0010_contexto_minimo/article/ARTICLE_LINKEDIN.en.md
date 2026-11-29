@@ -1,8 +1,8 @@
 # Prepare task context before handing it to an agent
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · **English** · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0010_contexto_minimo/article/ARTICLE_LINKEDIN.md) · **English** · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0010_contexto_minimo/article/ARTICLE_LINKEDIN.es.md)
 
-![A ticket becomes a context packet within a byte budget](../assets/en/00_cover_minimal_context.png)
+![A ticket becomes a context packet within a byte budget](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/laboratorios/0010_contexto_minimo/assets/en/00_cover_minimal_context.png)
 
 A billing ticket includes acceptance criteria and an internal conversation. Keep the task context small by choosing the fields the implementation needs.
 
@@ -20,13 +20,13 @@ With 140 bytes, the command fails and leaves standard output empty. This makes i
 
 ### Option 1. Follow the local guide
 
-[Module guide](../README.en.md)
+[Module guide](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0010_contexto_minimo/README.en.md)
 
 ### Option 2. Run the isolated scenario
 
-[Practical example](../examples/README.en.md)
+[Practical example](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0010_contexto_minimo/examples/README.en.md)
 
-[Full article](ARTICLE.en.md)
+[Full article](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0010_contexto_minimo/article/ARTICLE.en.md)
 
 ### How to verify the result
 

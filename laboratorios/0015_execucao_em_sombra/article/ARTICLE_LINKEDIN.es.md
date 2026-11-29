@@ -1,6 +1,6 @@
 # Ejecución en sombra para comparar decisiones de agentes
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0015_execucao_em_sombra/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0015_execucao_em_sombra/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0015_execucao_em_sombra/article/ARTICLE_LINKEDIN.es.md)
 
 Una versión nueva sigue respondiendo muchas consultas, pero ahora propone una acción donde la versión actual espera revisión. Antes de exponer sus decisiones, mide qué comportamientos cambian, en qué casos y con cuánta evidencia.
 

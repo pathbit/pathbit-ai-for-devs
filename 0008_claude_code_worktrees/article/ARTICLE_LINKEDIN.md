@@ -1,6 +1,6 @@
 # Dois agentes, o mesmo repositório e três diretórios
 
-![Diagrama das duas frentes a partir da mesma base e da integração dos resultados](../assets/01_topologia_worktrees.png)
+![Diagrama das duas frentes a partir da mesma base e da integração dos resultados](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0008_claude_code_worktrees/assets/01_topologia_worktrees.png)
 
 Uma tarefa no Agregador pedia um endpoint de saúde. Outra, o novo título do painel. Abrir dois terminais funciona para navegar por arquivos. Para editar em duas sessões do Claude Code, os terminais precisam de uma fronteira melhor. Na mesma pasta, cada sessão vê os arquivos em que a outra está trabalhando. Até o índice que prepara o próximo commit é compartilhado.
 
@@ -39,7 +39,7 @@ Uma worktree nova cria o checkout, e sua aplicação continua responsável pelo 
 
 O `cherry-pick` aplicou ambos os commits da base conhecida. Rodei `npm test` e obtive 10 testes aprovados. Na sequência, duas chamadas na mesma porta mostraram o JSON de saúde e o novo título. A primeira observação diz que o processo responde. A segunda mostra que esse processo carregou o HTML alterado.
 
-![Terminal com os commits, a suíte Node e as verificações HTTP](../assets/03_integracao_terminal.png)
+![Terminal com os commits, a suíte Node e as verificações HTTP](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0008_claude_code_worktrees/assets/03_integracao_terminal.png)
 
 Caso o `cherry-pick` pare, há um conflito de revisão a entender. Caso a operação termine e a suíte de integração falhe, investigue a composição e compare o resultado com a base. Caso o cURL apresente um título antigo com testes verdes, confira a porta e qual checkout iniciou o processo. Nenhum desses sintomas exige refazer as duas frentes antes de localizar o ponto de divergência.
 

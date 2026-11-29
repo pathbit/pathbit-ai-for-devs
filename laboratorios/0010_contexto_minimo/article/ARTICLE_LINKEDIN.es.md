@@ -1,8 +1,8 @@
 # Prepara el contexto antes de enviar la tarea al agente
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · **Español**
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0010_contexto_minimo/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0010_contexto_minimo/article/ARTICLE_LINKEDIN.en.md) · **Español**
 
-![Un ticket se convierte en un paquete con un límite de bytes](../assets/es/00_cover_minimal_context.png)
+![Un ticket se convierte en un paquete con un límite de bytes](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/laboratorios/0010_contexto_minimo/assets/es/00_cover_minimal_context.png)
 
 Un ticket de facturación incluye criterios de aceptación y conversaciones internas. Elige los campos necesarios para que el contexto de la tarea sea manejable.
 
@@ -20,13 +20,13 @@ Con 140 bytes el comando falla y deja vacía la salida estándar. Así puedes re
 
 ### Opción 1. Sigue la guía local
 
-[Guía del módulo](../README.es.md)
+[Guía del módulo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0010_contexto_minimo/README.es.md)
 
 ### Opción 2. Ejecuta el escenario aislado
 
-[Ejemplo práctico](../examples/README.es.md)
+[Ejemplo práctico](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0010_contexto_minimo/examples/README.es.md)
 
-[Artículo completo](ARTICLE.es.md)
+[Artículo completo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0010_contexto_minimo/article/ARTICLE.es.md)
 
 ### Cómo comprobar el resultado
 

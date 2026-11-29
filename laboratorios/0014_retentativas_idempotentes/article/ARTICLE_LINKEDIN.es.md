@@ -1,6 +1,6 @@
 # Reintentos sin duplicar efectos
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0014_retentativas_idempotentes/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0014_retentativas_idempotentes/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0014_retentativas_idempotentes/article/ARTICLE_LINKEDIN.es.md)
 
 Un agente solicita una reserva de inventario y se agota el tiempo de espera. La reserva podría existir. Si el agente genera un ID nuevo al reintentar, la herramienta puede contar la misma intención dos veces.
 

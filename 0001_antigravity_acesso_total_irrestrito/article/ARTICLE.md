@@ -374,10 +374,11 @@ Para demonstrar a autonomia de leitura e escrita dentro do ambiente isolado, o s
 ```
 
 Esse arquivo reproduz o estado esperado após a configuração:
-- O motor reconhece a política `CASCADE_COMMANDS_AUTO_EXECUTION_EAGER`.
-- A revisão de artefatos opera em modo `TURBO`.
-- O sandbox artificial de terminal está desativado (`false`).
-- O estado de permissões está plenamente concedido (`ALL_GRANTED`).
+
+* O motor reconhece a política `CASCADE_COMMANDS_AUTO_EXECUTION_EAGER`.
+* A revisão de artefatos opera em modo `TURBO`.
+* O sandbox artificial de terminal está desativado (`false`).
+* O estado de permissões está plenamente concedido (`ALL_GRANTED`).
 
 ---
 
@@ -389,6 +390,7 @@ Recomendamos as seguintes práticas de blindagem:
 
 1. **Proteção Específica de Segredos via Deny:**
    Caso queira manter autonomia máxima, mas proteger arquivos `.env` ou comandos destrutivos, lembre-se de que a precedência de `deny` prevalece sobre qualquer wildcard:
+
    ```json
    "deny": [
      "read_file(**/.env*)",
@@ -396,6 +398,7 @@ Recomendamos as seguintes práticas de blindagem:
      "command(rm -rf /)"
    ]
    ```
+
 2. **Ambiente Isolado de Desenvolvimento:**
    Utilize credenciais e perfis de engenheiro dedicados em vez de contas pessoais históricas.
 3. **Versionamento e Git Limpo:**
@@ -407,10 +410,10 @@ Recomendamos as seguintes práticas de blindagem:
 
 O artigo disponibiliza uma suíte completa de ferramentas em Python puro, com suporte multiplataforma e backup automático integrado:
 
-- script de configuração idempotente (`setup_permissions.py`) que aplica os merges em todos os arquivos de configuração;
-- diagnóstico automatizado (`verify_permissions.py`) que valida a presença de cada política e wildcard no sistema;
-- ferramenta de restauração segura (`restore_permissions.py`) para reverter os arquivos de configuração do Antigravity  -  motor, projetos, CLI, trust de pastas e IDE  -  com um comando;
-- ambiente prático e isolado (`examples/`) com configurações de modelo e script de teste (`sample_task.py`).
+* script de configuração idempotente (`setup_permissions.py`) que aplica os merges em todos os arquivos de configuração;
+* diagnóstico automatizado (`verify_permissions.py`) que valida a presença de cada política e wildcard no sistema;
+* ferramenta de restauração segura (`restore_permissions.py`) para reverter os arquivos de configuração do Antigravity  -  motor, projetos, CLI, trust de pastas e IDE  -  com um comando;
+* ambiente prático e isolado (`examples/`) com configurações de modelo e script de teste (`sample_task.py`).
 
 **Opção 1** Execute a configuração e o diagnóstico localmente pelo terminal.
 
@@ -425,13 +428,14 @@ O artigo disponibiliza uma suíte completa de ferramentas em Python puro, com su
 Antes de executar as ferramentas de configuração e validação, assegure que seu ambiente local atenda aos seguintes requisitos e tenha as ferramentas instaladas:
 
 1. **Python 3.10 ou superior (testes desta revisão: ambiente local disponível):**
-   - Recomendamos a versão oficial: [Python 3.14.7](https://www.python.org/downloads/) (pacote instalador macOS).
-   - Verifique com `python3 --version`. Se necessário, instale:
-     - **macOS:** Baixe o pacote oficial [Python 3.14.7](https://www.python.org/downloads/) ou instale via Homebrew com `brew install python`
-     - **Linux (Ubuntu/Debian):** `sudo apt update && sudo apt install -y python3 python3-venv python3-pip`
-     - **Linux (Fedora/RHEL):** `sudo dnf install -y python3 python3-pip`
-     - **Windows:** `winget install Python.Python.3.14`
+   * Recomendamos a versão oficial: [Python 3.14.7](https://www.python.org/downloads/) (pacote instalador macOS).
+   * Verifique com `python3 --version`. Se necessário, instale:
+     * **macOS:** Baixe o pacote oficial [Python 3.14.7](https://www.python.org/downloads/) ou instale via Homebrew com `brew install python`
+     * **Linux (Ubuntu/Debian):** `sudo apt update && sudo apt install -y python3 python3-venv python3-pip`
+     * **Linux (Fedora/RHEL):** `sudo dnf install -y python3 python3-pip`
+     * **Windows:** `winget install Python.Python.3.14`
 2. **Ambiente Virtual Isolado:** Crie e ative um ambiente virtual dedicado antes de disparar os scripts:
+
    ```bash
    # Criar o ambiente virtual na raiz do modulo
    python3 -m venv .venv
@@ -442,14 +446,18 @@ Antes de executar as ferramentas de configuração e validação, assegure que s
    # Ativar no Windows (PowerShell)
    .venv\Scripts\Activate.ps1
    ```
+
    Com o ambiente ativo, atualize as ferramentas de pacote:
+
    ```bash
    pip install --upgrade pip
    pip install -r requirements.txt
    ```
+
 3. **Google Antigravity Conectado:** O Google Antigravity IDE ou a CLI `agy` deve estar instalado com login prévio realizado em sua conta Google (assinatura Google AI Pro ativa), garantindo que o diretório `~/.gemini/` e os arquivos base (`config.json`, token OAuth) já tenham sido gerados pelo motor.
 4. **Git Disponível:** O configurador aplica automaticamente o hook global de higienização de mensagens de commit para bloquear coautorias sintéticas (instale com `brew install git`, `sudo apt install git` ou `winget install Git.Git`).
 5. **Claude Code CLI (Opcional para Pareamento):** Caso utilize o Antigravity integrado ao harness da Anthropic na pasta `examples/`:
+
    ```bash
    npm install -g @anthropic-ai/claude-code
    ```
@@ -548,9 +556,9 @@ Com o motor do Google Antigravity configurado para autonomia desimpedida, o ecos
 
 ## Referências
 
-- [Google Antigravity Official Portal](https://antigravity.google)
-- [Antigravity Customization and Engine Guide](https://github.com/pathbit/pathbit-ai-for-devs)
-- [Claude Code Settings & Permissions Reference](https://code.claude.com/docs/en/settings)
-- [Model Context Protocol Specification](https://modelcontextprotocol.io)
+* [Google Antigravity Official Portal](https://antigravity.google)
+* [Antigravity Customization and Engine Guide](https://github.com/pathbit/pathbit-ai-for-devs)
+* [Claude Code Settings & Permissions Reference](https://code.claude.com/docs/en/settings)
+* [Model Context Protocol Specification](https://modelcontextprotocol.io)
 
 Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

@@ -1,8 +1,8 @@
 # Como transformar critérios de aceite em um gate de release
 
-**Português (Brasil)** · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/ARTICLE_LINKEDIN.es.md)
 
-![Cartões passam por uma estação de verificação antes da entrega](../assets/00_capa_gate_release.png)
+![Cartões passam por uma estação de verificação antes da entrega](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/laboratorios/0006_gate_de_release_de_contratos/assets/00_capa_gate_release.png)
 
 O importador RSS devolveu HTTP 200 nas duas chamadas. Quantos artigos ficaram no banco depois das duas respostas?
 
@@ -28,9 +28,9 @@ O laboratório usa Express, SQLite e um feed entregue via HTTP local. A etapa de
 
 ## Execute o laboratório
 
-O [guia de execução](../README.md) mostra como rodar o gate e salvar um resultado em JSON. Você também pode [testar outro checkout](../examples/README.md) e anexar a evidência ao commit que deseja promover.
+O [guia de execução](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/README.md) mostra como rodar o gate e salvar um resultado em JSON. Você também pode [testar outro checkout](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/examples/README.md) e anexar a evidência ao commit que deseja promover.
 
-Leia o [artigo completo](./ARTICLE.md) para ver a tabela de contratos e o critério de aprovação.
+Leia o [artigo completo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/ARTICLE.md) para ver a tabela de contratos e o critério de aprovação.
 
 ## Show-Me-The-Code
 

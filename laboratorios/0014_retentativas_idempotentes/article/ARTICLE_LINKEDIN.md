@@ -1,6 +1,6 @@
 # Retentativas sem duplicar efeitos
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0014_retentativas_idempotentes/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0014_retentativas_idempotentes/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0014_retentativas_idempotentes/article/ARTICLE_LINKEDIN.es.md)
 
 Um agente pede uma reserva de inventário e recebe timeout. A reserva pode ter sido gravada mesmo assim. Se o agente gerar um ID novo na tentativa seguinte, a ferramenta pode contar a mesma intenção duas vezes.
 

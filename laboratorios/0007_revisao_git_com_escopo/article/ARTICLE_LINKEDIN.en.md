@@ -1,14 +1,14 @@
 # How to check the scope of an agent-made patch
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · **English** · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0007_revisao_git_com_escopo/article/ARTICLE_LINKEDIN.md) · **English** · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0007_revisao_git_com_escopo/article/ARTICLE_LINKEDIN.es.md)
 
-![Index, working tree and new files converge into a decision based on path policy](../assets/en/00_cover_revisao_git.png)
+![Index, working tree and new files converge into a decision based on path policy](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/laboratorios/0007_revisao_git_com_escopo/assets/en/00_cover_revisao_git.png)
 
 The agent fixed search and the tests passed. Did the patch also touch a file the task asked it to preserve?
 
 ## Requirements
 
-Python and, for article 0007, Git. See [requirements and downloads](../README.en.md#requirements).
+Python and, for article 0007, Git. See [requirements and downloads](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0007_revisao_git_com_escopo/README.en.md#requirements).
 
 A path policy makes the question measurable. The lab allows edits in `src/`, `tests/` and `README.md`, with explicit exceptions for generated code and workflows. The checker reads the index, local changes and new files. It evaluates both paths of a rename, the source and the destination.
 
@@ -22,13 +22,13 @@ Keep the approved policy outside the task's editable scope. Use the result to gu
 
 ### Option 1. Follow the setup guide
 
-[Setup guide](../README.en.md)
+[Setup guide](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0007_revisao_git_com_escopo/README.en.md)
 
 ### Option 2. Reproduce in the isolated scenario
 
-[Practical example](../examples/README.en.md)
+[Practical example](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0007_revisao_git_com_escopo/examples/README.en.md)
 
-[Full article](ARTICLE.en.md)
+[Full article](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0007_revisao_git_com_escopo/article/ARTICLE.en.md)
 
 ### How to verify the result
 

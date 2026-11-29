@@ -1,8 +1,8 @@
 # Do Vibe Coding à Engenharia Determinística usando Spec-Driven Development (SDD) no Claude Code
 
-**Português (Brasil)** · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/article/ARTICLE_LINKEDIN.es.md)
 
-![Capa do Artigo - SDD](../assets/00_cover_sdd.png)
+![Capa do Artigo - SDD](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/assets/00_cover_sdd.png)
 
 Nos últimos meses, a engenharia de software presenciou uma das maiores transformações de produtividade da história da computação. Ferramentas agênticas operando direto no terminal, como o Claude Code CLI, trouxeram janelas massivas de contexto, capacidade de leitura autônoma de diretórios e execução de comandos sem necessidade de intervenção manual contínua.
 
@@ -48,11 +48,11 @@ Quando um desenvolvedor envia uma instrução vaga para o agente no terminal, co
 - Qual é a definição exata de "mês"? São os trinta dias corridos retroativos a partir de hoje? É o mês calendário de primeiro ao último dia? Ou seria o mês contábil da organização, cujo fechamento ocorre no dia 25?
 - Como esses registros devem ser ordenados por padrão? Como a paginação deve se comportar diante de dezenas de milhares de lançamentos? O que acontece caso o cliente solicite um filtro sem transações correspondentes?
 
-![Do freestyle probabilístico à especificação determinística](../assets/01_diagrama_chute_vs_spec.png)
+![Do freestyle probabilístico à especificação determinística](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/assets/01_diagrama_chute_vs_spec.png)
 
 Diante dessas lacunas não preenchidas, uma rede neural probabilística não interrompe o processo para fazer perguntas conceituais. Ela segue a física estatística dos seus pesos treinados e preenche cada decisão em aberto com a continuação mais provável encontrada em bases públicas de código.
 
-Essa escolha acontece em silêncio absoluto. O agente assume uma premissa arbitrária, constrói trezentas linhas de código estritamente fiéis a essa premissa e gera uma suíte de testes verdes que comprovam a sua própria hipótese inventada. 
+Essa escolha acontece em silêncio absoluto. O agente assume uma premissa arbitrária, constrói trezentas linhas de código estritamente fiéis a essa premissa e gera uma suíte de testes verdes que comprovam a sua própria hipótese inventada.
 
 O resultado é um software internamente impecável, porém externamente inadequado. O desenvolvedor percebe a discrepância semanas depois, geralmente durante a integração com outros módulos ou após reclamações de clientes em produção. O tempo economizado ao digitar o prompt de uma linha é rapidamente engolido por dias de depuração arqueológica para consertar premissas que nunca deveriam ter sido adotadas.
 
@@ -64,7 +64,7 @@ No desenvolvimento de software tradicional, o código é historicamente reverenc
 
 O Spec Driven Development quebra esse ciclo invertendo explicitamente a hierarquia do projeto.
 
-![A especificação como fonte da verdade](../assets/02_diagrama_spec_fonte_da_verdade.png)
+![A especificação como fonte da verdade](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/assets/02_diagrama_spec_fonte_da_verdade.png)
 
 No modelo do SDD, a especificação escrita é o artefato central e primário da verdade. O código-fonte, os schemas de migração de banco de dados e os testes automatizados são artefatos secundários, derivados mecanicamente a partir dos requisitos estabelecidos.
 
@@ -76,9 +76,9 @@ Segundo, a intenção do sistema deixa de ser um pensamento efêmero perdido no 
 
 Terceiro, estabelece-se uma barreira contra o crescimento exponencial do custo do erro.
 
-![O custo do erro por momento de descoberta](../assets/03_diagrama_custo_do_erro.png)
+![O custo do erro por momento de descoberta](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/assets/03_diagrama_custo_do_erro.png)
 
-Na engenharia de software clássica, a curva de custo de correção formulada por Barry Boehm demonstra que quanto mais tarde uma falha de requisito é descoberta, mais cara se torna a sua resolução. Quando o trabalho é executado por agentes autônomos, essa curva se torna ainda mais íngreme. 
+Na engenharia de software clássica, a curva de custo de correção formulada por Barry Boehm demonstra que quanto mais tarde uma falha de requisito é descoberta, mais cara se torna a sua resolução. Quando o trabalho é executado por agentes autônomos, essa curva se torna ainda mais íngreme.
 
 Modificar uma premissa errada em uma especificação de texto consome trinta segundos do arquiteto. Corrigir essa mesma premissa depois que ela se desdobrou em migrations no banco de dados, adapters externos e interfaces gráficas exige reescrever componentes inteiros e desfazer efeitos colaterais complexos. O SDD força a validação técnica no estágio mais econômico possível: antes de qualquer código existir no disco.
 
@@ -90,26 +90,32 @@ Uma boa especificação para agentes de inteligência artificial é concisa, dir
 
 Uma especificação madura no SDD é construída sobre seis blocos essenciais.
 
-![Anatomia de uma especificação](../assets/04_diagrama_anatomia_spec.png)
+![Anatomia de uma especificação](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/assets/04_diagrama_anatomia_spec.png)
 
 ### 1. Objetivo claro
+
 O propósito do incremento de software e o usuário impactado, resumidos em no máximo três linhas diretas.
 
 ### 2. Requisitos funcionais
+
 Declarações objetivas descrevendo as ações executadas pelo sistema e seus resultados observáveis, um por linha.
 
 ### 3. Requisitos não-funcionais
+
 Critérios de arquitetura, tolerância a falhas, tempo de resposta e segurança expressos numericamente, como limites de latência p95 e isolamento de credenciais via variáveis de ambiente.
 
 ### 4. Critérios de aceite binários
+
 O coração técnico da especificação. São afirmações lógicas que só podem ser respondidas com sim ou não. Requisitos subjetivos como "o sistema deve ser rápido" ou "evitar duplicação de dados" são proibidos.
 
 Em vez disso, a regra de desduplicação deve ser expressa de forma determinística: "Requisitar a sincronização da mesma URL duas vezes seguidas não gera registros repetidos na tabela de artigos, mantendo o total de novos itens zerado na segunda chamada e utilizando o campo link como identificador único". Com critérios nesse nível de precisão, não sobra espaço para o agente improvisar premissas.
 
 ### 5. Escopo e fora de escopo
+
 Duas listas complementares que delimitam com rigor as fronteiras do que deve e do que não deve ser construído. A lista do que está fora de escopo protege o repositório contra over-engineering, impedindo que o modelo decida implementar autenticação JWT ou cache distribuído quando o objetivo da tarefa era apenas uma rota estática de listagem.
 
 ### 6. Restrições técnicas fundamentais
+
 Decisões de stack e infraestrutura já acordadas pela equipe que não podem ser alteradas pelo modelo, como a versão do runtime, a biblioteca de banco de dados e as convenções de diretórios.
 
 ### A regra de ouro do método
@@ -137,7 +143,7 @@ Ao especificar para agentes, quatro armadilhas são frequentes em equipes de tec
 
 O SDD não revive a rigidez do modelo em cascata tradicional. Ele opera como um loop contínuo de pequenos ciclos atômicos, onde cada incremento de produto passa por seis fases bem definidas.
 
-![O ciclo iterativo em seis fases](../assets/05_diagrama_ciclo_sdd.png)
+![O ciclo iterativo em seis fases](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/assets/05_diagrama_ciclo_sdd.png)
 
 1. **Fase 0: Princípios globais.** Padrões arquiteturais e convenções universais do repositório centralizados no arquivo `CLAUDE.md`.
 2. **Fase 1: Especificar.** Redação da especificação de no máximo cinquenta linhas cobrindo apenas o próximo incremento atômico na pasta `specs/`.
@@ -154,7 +160,7 @@ O ponto crucial desse fluxo é o laço de retorno consciente (loopback). Encontr
 
 Para maximizar a eficácia de um agente autônomo, o engenheiro precisa gerenciar ativamente o que entra e o que sai da sua janela de contexto.
 
-![A janela de contexto do agente](../assets/06_diagrama_janela_contexto.png)
+![A janela de contexto do agente](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/assets/06_diagrama_janela_contexto.png)
 
 A janela de contexto é uma fronteira finita e sensível. Fazem parte do campo de visão do modelo apenas os arquivos abertos, o histórico imediato da conversa, os arquivos de configuração do projeto como o `CLAUDE.md` e os outputs de comandos bash recém-executados.
 
@@ -168,7 +174,7 @@ A boa engenharia de contexto no SDD não consiste em entupir a conversa com deze
 
 O desenvolvimento guiado por especificações não anula as outras abordagens de engenharia, mas estabelece fronteiras claras sobre quando utilizá-las.
 
-![Mapa de métodos por ambiguidade e custo do erro](../assets/07_diagrama_mapa_metodos.png)
+![Mapa de métodos por ambiguidade e custo do erro](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/assets/07_diagrama_mapa_metodos.png)
 
 O *vibe coding* possui valor real em prototipações rápidas, tarefas mecânicas e scripts descartáveis de uso interno, onde eventuais falhas não causam danos ao negócio.
 
@@ -186,7 +192,7 @@ A ponte entre os dois métodos é o critério de aceite da especificação. Cada
 
 A disciplina de especificação atinge sua máxima eficiência quando apoiada por ferramentas que removem o atrito operacional do dia a dia. No ecossistema do Claude Code CLI, cinco mecanismos nativos suportam com elegância cada fase do método.
 
-![Ferramentas do Claude Code encaixadas nas fases do ciclo](../assets/08_diagrama_ferramentas_fases.png)
+![Ferramentas do Claude Code encaixadas nas fases do ciclo](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/assets/08_diagrama_ferramentas_fases.png)
 
 1. **`CLAUDE.md` como memória permanente:** Centraliza na raiz do repositório os comandos de compilação, scripts de teste, políticas de branches e convenções de estilo. Informações transitórias de funcionalidades específicas nunca devem poluir esse arquivo.
 2. **Slash command `/spec` para criação orientada:** Template em `.claude/commands/spec.md` que recebe o nome do incremento e instrui o modelo a listar todas as ambiguidades do pedido antes de redigir a especificação.
@@ -203,11 +209,13 @@ A disciplina de especificação atinge sua máxima eficiência quando apoiada po
 Para extrair previsibilidade cirúrgica da IA, equipes maduras de SDD utilizam comandos operacionais que eliminam alucinações e viés cognitivo:
 
 ### 1. Prova com Evidências Visuais em Navegador Real (Auditoria de Wireframe)
+>
 > *"PROVE COM EVIDENCIAS VISUAIS EM NAVEGADOR REAL VALIDANDO DE FORMA RESTRITA TODO VISUAL DO WIREFRAME QUE ESTA NA PASTAS ./docs/design/wireframes/v1/* E SALVE AS EVIDENCIAS EM ./tmp/evidencias/specs/<spec>"*
 
 O agente é obrigado a subir o servidor web local, abrir uma sessão real no navegador (headless ou automação web), capturar telas inteiras e componentes, e comparar visualmente contra os wireframes canônicos em `./docs/design/wireframes/v1/*`. Nenhuma interface é aceita apenas por ter código CSS gerado; a validação é visual e comprovada em disco.
 
 ### 2. Validação Cruzada de Critérios de Aceite Binários (Zero Viés Cognitivo)
+>
 > *"INICIE UMA SESSÃO ISOLADA DE AUDITORIA (SEM VIÉS COGNITIVO DA SESSÃO PRINCIPAL). LEIA ESTRITAMENTE A SPEC EM specs/NN-nome.md E AUDITE O GIT DIFF ATUAL. PARA CADA UM DOS CRITÉRIOS DE ACEITE BINÁRIOS, RESPONDA EXCLUSIVAMENTE COM [ATENDIDO / NÃO ATENDIDO / DUVIDOSO], INDICANDO A LINHA EXATA DO CÓDIGO E O TESTE AUTOMATIZADO CORRESPONDENTE. REPORTE QUALQUER LINHA FORA DE ESCOPO."*
 
 Isolando a sessão do subagente auditor, removemos todo o viés de confirmação gerado na implementação, garantindo um crivo rigoroso e imparcial antes do merge.
@@ -247,7 +255,7 @@ Todos os códigos-fonte, exemplos práticos, modelos de `CLAUDE.md` e comandos c
 
 ## Próximo artigo
 
-O [artigo 0006](../../0006_openspec_claude_code/article/ARTICLE.md) amplia o Agregador com a exportação CSV de favoritos e verifica o contrato HTTP em uma cópia descartável.
+O [artigo 0006](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0006_openspec_claude_code/article/ARTICLE.md) amplia o Agregador com a exportação CSV de favoritos e verifica o contrato HTTP em uma cópia descartável.
 
 ## Show-Me-The-Code
 

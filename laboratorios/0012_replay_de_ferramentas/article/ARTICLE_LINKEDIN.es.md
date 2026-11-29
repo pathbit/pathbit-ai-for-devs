@@ -1,8 +1,8 @@
 # Reproduce las llamadas para encontrar la primera discrepancia
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · **Español**
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0012_replay_de_ferramentas/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0012_replay_de_ferramentas/article/ARTICLE_LINKEDIN.en.md) · **Español**
 
-![Una fixture sintética permite comparar llamadas en orden](../assets/es/00_cover_tool_replay.png)
+![Una fixture sintética permite comparar llamadas en orden](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/laboratorios/0012_replay_de_ferramentas/assets/es/00_cover_tool_replay.png)
 
 Un flujo de inventario obtiene el almacén en el primer paso y consulta la cantidad en el segundo. Un cambio en la primera respuesta cambia el argumento posterior.
 
@@ -20,13 +20,13 @@ En el segundo escenario, la primera respuesta cambia el almacén. La reproducci�
 
 ### Opción 1. Sigue la guía local
 
-[Guía del módulo](../README.es.md)
+[Guía del módulo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0012_replay_de_ferramentas/README.es.md)
 
 ### Opción 2. Ejecuta el escenario aislado
 
-[Ejemplo práctico](../examples/README.es.md)
+[Ejemplo práctico](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0012_replay_de_ferramentas/examples/README.es.md)
 
-[Artículo completo](ARTICLE.es.md)
+[Artículo completo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0012_replay_de_ferramentas/article/ARTICLE.es.md)
 
 ### Cómo comprobar el resultado
 

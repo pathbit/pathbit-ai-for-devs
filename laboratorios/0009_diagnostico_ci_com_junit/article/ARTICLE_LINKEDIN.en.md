@@ -1,14 +1,14 @@
 # How to read the evidence behind a red CI run
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · **English** · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0009_diagnostico_ci_com_junit/article/ARTICLE_LINKEDIN.md) · **English** · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0009_diagnostico_ci_com_junit/article/ARTICLE_LINKEDIN.es.md)
 
-![JUnit reports result in approval, failure or insufficient evidence](../assets/en/00_cover_ci_junit.png)
+![JUnit reports result in approval, failure or insufficient evidence](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/laboratorios/0009_diagnostico_ci_com_junit/assets/en/00_cover_ci_junit.png)
 
 One job recorded a failed assertion and another produced no XML. What does each one need before it can move forward?
 
 ## Requirements
 
-Python. See [requirements and downloads](../README.en.md#requirements).
+Python. See [requirements and downloads](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0009_diagnostico_ci_com_junit/README.en.md#requirements).
 
 The article 0009 summary starts from the required job list. It reads local XML, counts cases and records the result for each job. Exit 0 requires evidence of a pass in every job. An observed failure exits 1. Insufficient evidence with no recorded failure exits 2.
 
@@ -22,13 +22,13 @@ Attach the finding to the commit and run ID. In an agent-assisted review, pass a
 
 ### Option 1. Follow the setup guide
 
-[Setup guide](../README.en.md)
+[Setup guide](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0009_diagnostico_ci_com_junit/README.en.md)
 
 ### Option 2. Reproduce in the isolated scenario
 
-[Practical example](../examples/README.en.md)
+[Practical example](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0009_diagnostico_ci_com_junit/examples/README.en.md)
 
-[Full article](ARTICLE.en.md)
+[Full article](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0009_diagnostico_ci_com_junit/article/ARTICLE.en.md)
 
 ### How to verify the result
 

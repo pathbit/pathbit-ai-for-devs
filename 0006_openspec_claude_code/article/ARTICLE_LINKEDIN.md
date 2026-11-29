@@ -1,12 +1,12 @@
 # Pediram um CSV. Qual contrato você preservaria antes de abrir o Claude Code?
 
-![O caminho da especificação ao arquivamento](../assets/01_fluxo_specs.png)
+![O caminho da especificação ao arquivamento](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0006_openspec_claude_code/assets/01_fluxo_specs.png)
 
 A primeira versão do Agregador já lista favoritos. O painel pede JSON para montar seus cartões e usa as ações existentes para marcar e desmarcar artigos. Quando surgiu a ideia de baixar essa lista para uma planilha, o pedido tinha três palavras que qualquer desenvolvedor entenderia: “exportar favoritos em CSV”.
 
 O problema era o que não cabia nessas palavras. A lista de origem exigia os mesmos filtros? O download teria as mesmas colunas que a tabela do banco? Uma lista vazia geraria um arquivo, uma mensagem ou um erro? Se um título contivesse vírgula e aspas, a planilha conseguiria abrir o arquivo? Em qual lugar ficaria documentado que o painel ainda precisa de JSON?
 
-Usei esse caso para trabalhar com OpenSpec e Claude Code. Quem vem do [artigo sobre SDD](../../0005_sdd_do_vibe_coding_a_engenharia_deterministica/article/ARTICLE.md) já conhece a ideia de tornar decisões revisáveis. Aqui o laboratório mostra onde cada decisão fica quando o projeto tem uma implementação em uso e uma evolução pequena a entregar.
+Usei esse caso para trabalhar com OpenSpec e Claude Code. Quem vem do [artigo sobre SDD](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/article/ARTICLE.md) já conhece a ideia de tornar decisões revisáveis. Aqui o laboratório mostra onde cada decisão fica quando o projeto tem uma implementação em uso e uma evolução pequena a entregar.
 
 ## A regra vigente e a proposta têm endereços diferentes
 
@@ -32,7 +32,7 @@ Escolhemos um título de exemplo com vírgula, aspas e um caractere que pode ini
 
 O endpoint novo e o existente passam pela aplicação. No experimento, a verificação conferiu o tipo de conteúdo, o nome do anexo, a forma que o parser recupera dos campos, a seleção da lista e o arquivo só com cabeçalho. O JSON foi verificado em separado na mesma execução.
 
-![Exemplo da resposta do download de favoritos e saída do verificador](../assets/03_http_terminal.png)
+![Exemplo da resposta do download de favoritos e saída do verificador](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0006_openspec_claude_code/assets/03_http_terminal.png)
 
 Dá para ver dois níveis de confirmação. `openspec validate export-favorites-csv --strict` conferiu a estrutura da alteração e o `status` encontrou os quatro artefatos. O verificador chamou a rota de verdade e confirmou o contrato em execução. Arquivos de planejamento completos ajudam a explicar um diff. Cabeçalho, aspas e filtros precisam passar pelo comportamento que a pessoa usuária recebe.
 
@@ -66,6 +66,6 @@ Alguém pode sugerir que o download inclua todo o histórico. A chamada atual pe
 
 Escolha uma operação cotidiana e delimite um formato, um caso vazio e um comportamento existente que precisa continuar. Uma boa primeira mudança permite testar esses três itens com dados descartáveis. No Agregador, essa pequena seleção transformou o pedido de planilha numa história que cabe numa revisão, com arquivos que outra pessoa pode abrir e comandos que ela pode executar.
 
-O artigo completo traz a arquitetura, a preparação do SQLite, os caminhos com Claude Code ou patches e o roteiro de diagnóstico. [OpenSpec e Claude Code no Agregador](ARTICLE.md) · [Módulo 0006 no GitHub](https://github.com/pathbit/pathbit-ai-for-devs/tree/master/0006_openspec_claude_code)
+O artigo completo traz a arquitetura, a preparação do SQLite, os caminhos com Claude Code ou patches e o roteiro de diagnóstico. [OpenSpec e Claude Code no Agregador](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0006_openspec_claude_code/article/ARTICLE.md) · [Módulo 0006 no GitHub](https://github.com/pathbit/pathbit-ai-for-devs/tree/master/0006_openspec_claude_code)
 
 Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

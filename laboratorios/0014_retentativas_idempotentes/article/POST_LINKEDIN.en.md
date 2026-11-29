@@ -1,6 +1,6 @@
 # Retries without duplicate effects
 
-[Português (Brasil)](POST_LINKEDIN.md) · [English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0014_retentativas_idempotentes/article/POST_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0014_retentativas_idempotentes/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0014_retentativas_idempotentes/article/POST_LINKEDIN.es.md)
 
 An agent requests an inventory reservation and gets a timeout. The reservation may already exist. If the agent generates a new ID when retrying, the tool may count the same intent twice.
 

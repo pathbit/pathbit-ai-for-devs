@@ -8,6 +8,6 @@ O segundo exercício partiu de outro pedido simples: “mostre um aviso ao favor
 
 O exemplo inclui a árvore da Skill e as linhas reais de onde vieram as duas conclusões. Você pode copiá-la para uma pasta de laboratório, experimentar `/planejar-mudanca` e conferir a proposta junto com o código. [Artigo e exemplo no GitHub](https://github.com/pathbit/pathbit-ai-for-devs/tree/master/0007_skills_claude_code)
 
-![Terminal mostra a estrutura da Skill, os filtros e a mensagem existente](../assets/02_arvore_e_codigo_terminal.png)
+![Terminal mostra a estrutura da Skill, os filtros e a mensagem existente](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0007_skills_claude_code/assets/02_arvore_e_codigo_terminal.png)
 
 #ClaudeCode #Skills #SDD #DesenvolvimentoDeSoftware

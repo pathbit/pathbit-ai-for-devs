@@ -2,11 +2,11 @@
 
 # DeepClaude - A Alternativa de Alto Raciocínio ao ClaudeGravity com DeepSeek e OrcaRouter
 
-**Português (Brasil)** · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/article/ARTICLE_LINKEDIN.es.md)
 
-![Capa do Artigo - DeepClaude](../assets/00_cover_deepclaude.png)
+![Capa do Artigo - DeepClaude](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/00_cover_deepclaude.png)
 
-Nos artigos anteriores desta série, exploramos duas frentes essenciais da engenharia de IA moderna para desenvolvedores: primeiro, destravamos a autonomia total do motor **Agent 2.0** no [Artigo 0001](../../0001_antigravity_acesso_total_irrestrito/article/ARTICLE.md); em seguida, construímos o **ClaudeGravity** no [Artigo 0002](../../0002_claude_gravity_utilizando_9router/article/ARTICLE.md) e a malha de resiliência multi-provedores com combos de fallback no [Artigo 0003](../../0003_fallback_modelos_gratuitos_9router/article/ARTICLE.md). Nesses cenários, conectamos o **Claude Code CLI** à infraestrutura de ponta do **Google Antigravity** via gateway **9Router**, aproveitando a assinatura Google AI Pro sem custos adicionais de tokens.
+Nos artigos anteriores desta série, exploramos duas frentes essenciais da engenharia de IA moderna para desenvolvedores: primeiro, destravamos a autonomia total do motor **Agent 2.0** no [Artigo 0001](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/article/ARTICLE.md); em seguida, construímos o **ClaudeGravity** no [Artigo 0002](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0002_claude_gravity_utilizando_9router/article/ARTICLE.md) e a malha de resiliência multi-provedores com combos de fallback no [Artigo 0003](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/article/ARTICLE.md). Nesses cenários, conectamos o **Claude Code CLI** à infraestrutura de ponta do **Google Antigravity** via gateway **9Router**, aproveitando a assinatura Google AI Pro sem custos adicionais de tokens.
 
 Mas e se você **não possui acesso ao Google Antigravity**, ou deseja uma alternativa ultrarrápida, de baixo custo e especializada em raciocínio analítico para atuar como motor principal do seu terminal?
 
@@ -20,6 +20,7 @@ Neste artigo, apresentamos a implementação definitiva dessa arquitetura em doi
 Mais do que uma solução focada exclusivamente na DeepSeek, **este artigo consolida um padrão arquitetural universal para toda a engenharia de IA agêntica**: o mesmo princípio pode se repetir e evoluir para qualquer família de modelos - como as linhagens **Llama**, **Qwen**, **Mistral** ou **Gemma** - conectando-se a múltiplos provedores e roteadores de inferência do mercado, a exemplo de **OpenRouter**, **Together AI**, **Groq**, **Fireworks AI**, **Novita AI** ou gateways corporativos customizados. A única condição necessária é que o roteador ou provedor de destino forneça **endpoints compatíveis com a especificação Anthropic Messages API (`/v1/messages`)**.
 
 Contudo, vale um alerta indispensável de engenharia: **é fundamental avaliar sempre a documentação oficial do provedor ou roteador antes de iniciar qualquer implementação**. Cada plataforma adota convenções e nuances arquiteturais próprias:
+
 - **Estrutura da Base URL:** Enquanto alguns roteadores exigem a URL raiz limpa (como `https://api.orcarouter.ai` ou `https://openrouter.ai/api`), já que a CLI anexa automaticamente `/v1/messages`, outros provedores disponibilizam rotas dedicadas (como o sufixo `/anthropic` na DeepSeek). Configurar um `/v1` adicional onde o cliente já o concatena causa erros imediatos de rota duplicada (`/v1/v1/messages` com HTTP 404).
 - **Método de Autenticação:** A maioria dos roteadores e APIs de terceiros espera o token no formato padrão `Authorization: Bearer <token>`, o que torna obrigatório o uso de `ANTHROPIC_AUTH_TOKEN` (em vez de `ANTHROPIC_API_KEY`, que dispara o cabeçalho proprietário `x-api-key`).
 - **Suporte a Recursos Agênticos Avançados:** Nem todo endpoint anunciado como "compatível com Anthropic" suporta 100% dos recursos que o Claude Code exige para operar com alta produtividade. É imperativo conferir na documentação técnica se a API implementa suporte pleno a streaming SSE (*Server-Sent Events*), chamadas a ferramentas (*tool calling* / *function calling*), blocos de raciocínio (*thinking blocks*) e cabeçalhos de *prompt caching* (`cache_control`).
@@ -67,7 +68,7 @@ Para entender onde o DeepClaude se posiciona no arsenal de um desenvolvedor, com
 
 A grande vantagem do DeepClaude é a **simplicidade arquitetural**: como a API da DeepSeek e o OrcaRouter já expõem endpoints compatíveis com a especificação da Anthropic (`/anthropic` ou `/v1/messages`), **você não precisa subir nenhum container Docker nem rodar proxy local** se quiser operar exclusivamente com eles. Basta configurar o arquivo `.claude/settings.local.json` no diretório do projeto e abrir o terminal.
 
-![Arquitetura DeepClaude comparada ao ClaudeGravity](../assets/00a_diagrama_arquitetura_deepclaude.png)
+![Arquitetura DeepClaude comparada ao ClaudeGravity](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/00a_diagrama_arquitetura_deepclaude.png)
 
 > **Figura 1:** As duas arquiteturas lado a lado. No ClaudeGravity (Artigo 0002) o 9Router em container é obrigatório, porque é ele que traduz o protocolo da Anthropic para o do Google Antigravity. No DeepClaude não há o que traduzir: a DeepSeek e o OrcaRouter já falam Anthropic Messages, então o Claude Code aponta direto para a URL base e a camada de gateway desaparece.
 
@@ -85,13 +86,13 @@ Abaixo está o roteiro de provisionamento de credenciais na plataforma oficial:
 
 Acesse a página inicial da plataforma de desenvolvedores em [platform.deepseek.com/sign_in](https://platform.deepseek.com/sign_in) e efetue o cadastro ou login:
 
-![Login na Plataforma DeepSeek](../assets/01_deepseek_platform_signin.png)
+![Login na Plataforma DeepSeek](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/01_deepseek_platform_signin.png)
 
 > **Figura 2:** Tela de autenticação oficial da plataforma de desenvolvedores da DeepSeek.
 
 Após a validação, você será direcionado ao painel principal, onde são exibidos os gráficos de consumo, latência e estatísticas das chamadas de API:
 
-![Dashboard Principal da DeepSeek](../assets/02_deepseek_platform_dashboard.png)
+![Dashboard Principal da DeepSeek](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/02_deepseek_platform_dashboard.png)
 
 > **Figura 3:** Dashboard da plataforma DeepSeek com métricas de requisições e visão geral da conta.
 
@@ -99,13 +100,13 @@ Após a validação, você será direcionado ao painel principal, onde são exib
 
 A API da DeepSeek desconta o consumo do saldo concedido ou recarregado. O valor depende dos tokens e do preço vigente do modelo. A plataforma informa erro `402` quando o saldo é insuficiente. Para recarregar, abra **Top Up** no painel. [Preços e regras de desconto](https://api-docs.deepseek.com/quick_start/pricing/) · [Códigos de erro](https://api-docs.deepseek.com/quick_start/error_codes/)
 
-![Adicionando Créditos na DeepSeek](../assets/03_deepseek_platform_credits_payment.png)
+![Adicionando Créditos na DeepSeek](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/03_deepseek_platform_credits_payment.png)
 
 > **Figura 4:** Interface de recarga na versão registrada no artigo. Confira os valores atuais no painel.
 
 Depois de confirmar o pagamento, confira se o saldo aparece no painel.
 
-![Créditos Confirmados](../assets/04_deepseek_platform_credits_added.png)
+![Créditos Confirmados](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/04_deepseek_platform_credits_added.png)
 
 > **Figura 5:** Saldo ativo disponível para consumo imediato pelas ferramentas agênticas.
 
@@ -113,19 +114,19 @@ Depois de confirmar o pagamento, confira se o saldo aparece no painel.
 
 No menu lateral esquerdo, navegue até **API Keys** e clique em **Create new API key**. Recomendamos atribuir um nome descritivo para identificar que a chave é destinada ao Claude Code:
 
-![Nomeando a Chave de API](../assets/05_deepseek_platform_apikey_name.png)
+![Nomeando a Chave de API](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/05_deepseek_platform_apikey_name.png)
 
 > **Figura 6:** Criação de uma chave de API nomeada para o ambiente do Claude Code.
 
 Ao confirmar, a plataforma exibirá o token secreto iniciado por `sk-`. Copie o valor imediatamente, pois por razões de segurança ele não será exibido novamente:
 
-![Chave de API Gerada](../assets/06_deepseek_platform_apikey_created.png)
+![Chave de API Gerada](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/06_deepseek_platform_apikey_created.png)
 
 > **Figura 7:** Token de autenticação gerado com sucesso na DeepSeek.
 
 Na lista de chaves, você pode monitorar a data de criação, status e revogar chaves antigas se necessário:
 
-![Listagem de Chaves de API](../assets/07_deepseek_platform_apikey_list.png)
+![Listagem de Chaves de API](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/07_deepseek_platform_apikey_list.png)
 
 > **Figura 8:** Gerenciamento das credenciais ativas na plataforma.
 
@@ -133,16 +134,20 @@ Na lista de chaves, você pode monitorar a data de criação, status e revogar c
 
 Na documentação da DeepSeek, localize os endpoints de inferência:
 
-![Documentação de Endpoints DeepSeek](../assets/09_deepseek_platform_apikey_endpoints.png)
+![Documentação de Endpoints DeepSeek](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/09_deepseek_platform_apikey_endpoints.png)
 
 > **Figura 9:** Endpoints oficiais da DeepSeek, destacando a rota compatível com a Anthropic Messages API.
 
 > [!IMPORTANT]
+>
 > ### A Rota de Compatibilidade da Anthropic na DeepSeek
+>
 > Para que o Claude Code consiga se comunicar com a DeepSeek sem intermediários, a URL base deve apontar para:
+>
 > ```text
 > https://api.deepseek.com/anthropic
 > ```
+>
 > O Claude Code concatena internamente `/v1/messages` a essa base, disparando requisições contra `https://api.deepseek.com/anthropic/v1/messages`, que a DeepSeek atende no protocolo idêntico ao da Anthropic.
 
 ### O Catálogo da DeepSeek Tem Exatamente Dois Modelos
@@ -188,19 +193,19 @@ O **OrcaRouter** ([orcarouter.ai](https://www.orcarouter.ai/login)) é uma plata
 
 Acesse [orcarouter.ai/login](https://www.orcarouter.ai/login) e efetue login com sua conta:
 
-![Autenticação no OrcaRouter](../assets/10_orcarouter_signin.png)
+![Autenticação no OrcaRouter](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/10_orcarouter_signin.png)
 
 > **Figura 10:** Tela de login no portal do OrcaRouter.
 
 Ao entrar, a página de visão geral apresenta o ecossistema de APIs unificadas e os benefícios do roteamento inteligente:
 
-![Overview do OrcaRouter](../assets/11_orcarouter_overview.png)
+![Overview do OrcaRouter](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/11_orcarouter_overview.png)
 
 > **Figura 11:** Apresentação da arquitetura multi-provedor do OrcaRouter.
 
 Navegue até o **Dashboard** principal para visualizar o painel operacional:
 
-![Dashboard do OrcaRouter](../assets/12_orcarouter_dashboard.png)
+![Dashboard do OrcaRouter](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/12_orcarouter_dashboard.png)
 
 > **Figura 12:** Dashboard de monitoramento do OrcaRouter.
 
@@ -208,19 +213,19 @@ Navegue até o **Dashboard** principal para visualizar o painel operacional:
 
 Na aba **Providers**, você encontra a lista de empresas integradas à rede:
 
-![Provedores do OrcaRouter](../assets/13_orcarouter_providers.png)
+![Provedores do OrcaRouter](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/13_orcarouter_providers.png)
 
 > **Figura 13:** Provedores de modelos disponíveis na plataforma.
 
 Acessando a seção **Models**, consulte o catálogo global de inteligência artificial:
 
-![Catálogo de Modelos OrcaRouter](../assets/14_orcarouter_models.png)
+![Catálogo de Modelos OrcaRouter](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/14_orcarouter_models.png)
 
 > **Figura 14:** Lista de modelos indexados no gateway.
 
 Filtre os modelos disponíveis para localizar as variantes gratuitas com o rótulo **FREE**:
 
-![Modelos Disponíveis e Filtros](../assets/15_orcarouter_models_available.png)
+![Modelos Disponíveis e Filtros](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/15_orcarouter_models_available.png)
 
 > **Figura 15:** Filtro de modelos, destacando o `deepseek/deepseek-v4-flash-free` com janela massiva de contexto.
 
@@ -234,18 +239,20 @@ Aqui está o detalhe que costuma passar despercebido e depois vira um erro de co
 
 Ou seja: a vinculação **não serve para criar chaves** - você consegue gerar uma chave sem ela. Ela é o que torna a sua conta elegível ao tier gratuito. Sem esse passo, o `deepseek/deepseek-v4-flash-free` existe no catálogo mas as chamadas não são atendidas como gratuitas.
 
-![Card de vinculação do GitHub na visão geral do OrcaRouter](../assets/16_orcarouter_github_access.png)
+![Card de vinculação do GitHub na visão geral do OrcaRouter](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/16_orcarouter_github_access.png)
 
 > **Figura 16:** Visão geral do console do OrcaRouter. À direita, o card **Vincular GitHub** (destacado) e o checklist de ativação em "2 de 4 concluídos". À esquerda, o bloco **Configuração manual** já entrega os dois dados que vamos usar: a URL base compatível com OpenAI (`https://api.orcarouter.ai/v1`) e a **URL base do protocolo Anthropic** (`https://api.orcarouter.ai`, sem `/v1`).
 
 Após autorizar, o card passa a exibir o selo **Vinculada**. Nessa mesma tela, a aba *Conectar uma ferramenta* mostra o **Claude Code** com o rótulo **Verificado** e entrega o bloco de variáveis pronto:
 
-![Conta GitHub vinculada e Claude Code verificado](../assets/17_orcarouter_github_linked.png)
+![Conta GitHub vinculada e Claude Code verificado](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/17_orcarouter_github_linked.png)
 
 > **Figura 17:** GitHub com o selo "Vinculada" e o Claude Code listado entre os 39 clientes suportados, marcado como "Verificado" com instalação estimada em ~2 min. O painel exibe o mesmo trio de variáveis que usamos no `settings.local.json` (`ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_MODEL`).
 
 > [!WARNING]
+>
 > ### O Aviso do `/v1` Duplicado Está na Própria Tela
+>
 > Note a frase exibida pelo OrcaRouter logo abaixo da URL base:
 >
 > > *"Protocolo Anthropic - host puro, sem /v1. O Claude Code adiciona /v1/messages sozinho; incluir /v1 gera /v1/v1/messages e falha."*
@@ -256,31 +263,31 @@ Após autorizar, o card passa a exibir o selo **Vinculada**. Nessa mesma tela, a
 
 No menu lateral, selecione **API Keys** e clique em **Create Key**:
 
-![Painel de Chaves API vazio](../assets/18_orcarouter_apikey_token.png)
+![Painel de Chaves API vazio](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/18_orcarouter_apikey_token.png)
 
 > **Figura 18:** Painel **Chaves API** ainda zerado (`0 / 10 chaves de API`), com o botão **+ Criar chave** no canto superior direito.
 
 Dê um nome à chave (usamos `DEEPCLAUDE`) e, no campo **Acesso a modelos**, restrinja-a explicitamente ao modelo gratuito. Essa restrição é uma trava de custo: uma chave irrestrita pode, por engano de configuração, cair em um modelo pago do catálogo.
 
-![Seleção de Modelo para a API Key](../assets/19_orcarouter_apikey_select_model.png)
+![Seleção de Modelo para a API Key](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/19_orcarouter_apikey_select_model.png)
 
 > **Figura 19:** Campo **Acesso a modelos** com `deepseek/deepseek-v4-flash-free` selecionado. O dropdown revela que o OrcaRouter carrega a família DeepSeek inteira - `deepseek-v4-pro`, `deepseek-reasoner`, `deepseek-v4-flash`, `deepseek-v4.1-flash`, `deepseek-v4-pro-0813`, `deepseek-v4-flash-0731` - mas **apenas a variante com sufixo `-free` é gratuita**.
 
 O restante do formulário define os limites de governança da chave: limite de crédito, gasto recorrente, expiração, *guardrail*, política de firewall e acesso ao gateway MCP.
 
-![Criação da Chave OrcaRouter](../assets/20_orcarouter_apikey_creation.png)
+![Criação da Chave OrcaRouter](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/20_orcarouter_apikey_creation.png)
 
 > **Figura 20:** Formulário completo de criação. Para o laboratório deste artigo, os padrões servem: crédito ilimitado, sem expiração e sem guardrail.
 
 Ao confirmar, o OrcaRouter exibe a chave **uma única vez**, junto de um trecho pronto de primeira chamada em cURL, Python ou Node.js:
 
-![Token OrcaRouter Gerado](../assets/21_orcarouter_apikey_created.png)
+![Token OrcaRouter Gerado](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/21_orcarouter_apikey_created.png)
 
 > **Figura 21:** Diálogo **Chave de API criada**, com o alerta *"Esta é a única vez que você verá a chave completa"*. Observe também o aviso de que a requisição de teste do painel exige saldo - ele se aplica ao botão de teste, não ao modelo `-free`, que responde sem crédito.
 
 Fechado o diálogo, a chave aparece na listagem com o estado **Ativo**:
 
-![Listagem de Chaves OrcaRouter](../assets/22_orcarouter_apikey_list.png)
+![Listagem de Chaves OrcaRouter](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/22_orcarouter_apikey_list.png)
 
 > **Figura 22:** Chave `DEEPCLAUDE` ativa, com cota **Ilimitado**, sem expiração e ainda sem uso registrado. O contador do topo agora marca `1 / 10 chaves de API`.
 
@@ -288,13 +295,13 @@ Fechado o diálogo, a chave aparece na listagem com o estado **Ativo**:
 
 A documentação oficial do OrcaRouter tem uma página dedicada à compatibilidade com o SDK da Anthropic, que confirma o desenho que estamos usando:
 
-![Documentação de compatibilidade com o SDK da Anthropic](../assets/23_orcarouter_apikey_enpoints.png)
+![Documentação de compatibilidade com o SDK da Anthropic](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/23_orcarouter_apikey_enpoints.png)
 
 > **Figura 23:** Página *Compatibilidade → SDK da Anthropic* em `docs.orcarouter.ai`. O texto é explícito: *"O SDK da Anthropic anexa `/v1/messages` ao seu `base_url`, então o host puro (sem `/v1`) é a forma correta"*. Streaming, uso de ferramentas, *prompt caching* (`cache_control`) e visão funcionam de ponta a ponta.
 
 Filtrando o catálogo por preço **Grátis**, vemos o conjunto completo do tier gratuito na data de publicação:
 
-![Outros Modelos Gratuitos no OrcaRouter](../assets/24_orcarouter_other_free_models.png)
+![Outros Modelos Gratuitos no OrcaRouter](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/24_orcarouter_other_free_models.png)
 
 > **Figura 24:** Seis modelos gratuitos disponíveis, ordenados por janela de contexto: `deepseek/deepseek-v4-flash-free` e `z-ai/glm-5.3-flash-free` (ambos com **1M**), `stealth/union-alpha-free` e `tencent/hy3-free` (262K), além de `orcarouter/free` e `orca/orcaverify-text1.0-free`. Todos marcados como **GRÁTIS COM LIMITE DE REQUISIÇÕES** - a gratuidade vem acompanhada de limite de taxa, não de um teto de tokens.
 
@@ -304,19 +311,21 @@ Uma das grandes vantagens do ecossistema OrcaRouter é a existência de um Playg
 
 👉 **[OrcaRouter Playground - DeepSeek V4 Flash FREE](https://www.orcarouter.ai/pt/playground?model=deepseek%2Fdeepseek-v4-flash-free)**
 
-![Playground do OrcaRouter com Modelo Gratuito](../assets/25_orcarouter_playground_free_model.png)
+![Playground do OrcaRouter com Modelo Gratuito](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/25_orcarouter_playground_free_model.png)
 
 > **Figura 25:** Playground do OrcaRouter carregando o modelo `deepseek/deepseek-v4-flash-free` pronto para inferência interativa.
 
 Envie um prompt de teste para verificar a latência e a precisão da resposta gerada:
 
-![Teste de Prompt no Playground](../assets/26_orcarouter_playground_free_model_question.png)
+![Teste de Prompt no Playground](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/26_orcarouter_playground_free_model_question.png)
 
 > **Figura 26:** Resposta gerada no Playground com a chave `DEEPCLAUDE` selecionada. O rodapé da resposta fecha a prova: `entrada 85 · saída 33 · custo $0.00`. Note também o bloco de raciocínio exibido antes da resposta - o DeepSeek V4 Flash emite *thinking* nativo, que é o que o Claude Code aproveita nas tarefas agênticas.
 
 > [!WARNING]
+>
 > ### Regra de Volatilidade de Provedores Gratuitos
-> Conforme detalhamos no [Artigo 0003](../../0003_fallback_modelos_gratuitos_9router/article/ARTICLE.md#modelos-gratuitos-volatilidade-e-catálogo-verificado), **modelos com sufixo `:free` ou gratuitos são concessões temporárias dos provedores, não contratos permanentes**. O catálogo pode ser alterado, exigir novas permissões ou sofrer limites de requisição por minuto. Por essa razão, manter o DeepSeek Platform como alternativa de prontidão ou associar o OrcaRouter a uma cascata de fallback no 9Router é a prática recomendada de engenharia.
+>
+> Conforme detalhamos no [Artigo 0003](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/article/ARTICLE.md#modelos-gratuitos-volatilidade-e-cat%C3%A1logo-verificado), **modelos com sufixo `:free` ou gratuitos são concessões temporárias dos provedores, não contratos permanentes**. O catálogo pode ser alterado, exigir novas permissões ou sofrer limites de requisição por minuto. Por essa razão, manter o DeepSeek Platform como alternativa de prontidão ou associar o OrcaRouter a uma cascata de fallback no 9Router é a prática recomendada de engenharia.
 
 ---
 
@@ -342,7 +351,7 @@ O Claude Code resolve configurações por camadas. A ordem de precedência (do m
 
 Essa nomenclatura não é invenção nossa: ela está no próprio binário da CLI, que identifica internamente as cinco fontes como `policySettings`, `flagSettings`, `localSettings`, `projectSettings` e `userSettings`.
 
-![Precedência dos settings e o caminho de gravação do /model](../assets/25a_diagrama_precedencia_settings.png)
+![Precedência dos settings e o caminho de gravação do /model](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/25a_diagrama_precedencia_settings.png)
 
 > **Figura 27:** As cinco camadas em ordem de precedência de **leitura**, com duas informações que costumam ser confundidas. À direita, em cima: o `modelPicker` só é honrado nas camadas 1, 2 e 5 - nunca a partir de um checkout de projeto. À direita, embaixo: o caminho de **escrita** do menu `/model`, que ignora a camada pela qual a sessão foi aberta e vai sempre parar na camada 5, o arquivo global do usuário.
 
@@ -356,7 +365,9 @@ Essa nomenclatura não é invenção nossa: ela está no próprio binário da CL
 Versionamos apenas os templates terminados em `.example`; a cópia ativa `settings.local.json` nunca entra no Git. Assim, o token real jamais é comitado por acidente.
 
 > [!IMPORTANT]
+>
 > ### Um Arquivo Ativo na Pasta Vale para Qualquer Sessão Aberta Ali
+>
 > Tanto `settings.json` quanto `settings.local.json` são **carregados automaticamente** quando você roda `claude` dentro daquela pasta - com ou sem a flag `--settings`. Isso é o comportamento desejado no diretório de laboratório (`examples/`), mas significa que, enquanto o arquivo ativo existir ali, **qualquer** sessão aberta nessa pasta usará o DeepSeek, inclusive se você estiver logado com a sua conta Anthropic.
 >
 > Se quiser voltar a usar a sua conta Anthropic normalmente, faça uma destas duas coisas: abra o Claude Code **fora** de `examples/`, ou remova o arquivo ativo (`rm .claude/settings.local.json`). Os templates `.example` continuam no lugar para você recriá-lo quando quiser.
@@ -385,6 +396,7 @@ Como reforço (e para o caso de alguém abrir a sessão sem a flag), os template
 <a id="o---settings-não-isola-da-configuração-global--ele-se-sobrepõe-a-ela"></a>
 
 > ### O `--settings` Não "Isola" da Configuração Global - Ele se Sobrepõe a Ela
+>
 > É comum ler que a flag `--settings` blinda a sessão contra o arquivo global. **Não é o que acontece.** A flag adiciona uma camada de precedência mais alta; o `~/.claude/settings.json` continua sendo lido e tudo que ele define e o seu arquivo não sobrescreve permanece valendo.
 >
 > Você pode conferir isso na própria CLI: rode `/status` e observe a linha `Setting sources`. Com a sessão iniciada via flag, ela mostra as três fontes ativas simultaneamente - como aparece na Figura 35 deste artigo:
@@ -397,30 +409,38 @@ Como reforço (e para o caso de alguém abrir a sessão sem a flag), os template
 
 ## Anatomia das Configurações Prontas para Uso
 
-Abaixo transcrevemos integralmente os dois modelos de configuração que você encontra na pasta [examples/.claude/](../examples/.claude/). Ambos já vêm com permissões completas, supressão de diálogos de risco, mapeamento dos quatro papéis e as chaves que evitam as falhas em tempo de execução descritas ao longo do artigo.
+Abaixo transcrevemos integralmente os dois modelos de configuração que você encontra na pasta [examples/.claude/](https://github.com/pathbit/pathbit-ai-for-devs/tree/master/0004_deepclaude_alternativa_ao_claudegravity/examples/.claude). Ambos já vêm com permissões completas, supressão de diálogos de risco, mapeamento dos quatro papéis e as chaves que evitam as falhas em tempo de execução descritas ao longo do artigo.
 
 > [!IMPORTANT]
 <a id="passo-obrigatório-faça-a-cópia-do-example-antes-de-iniciar-os-testes"></a>
 
 > ### Passo Obrigatório - Faça a Cópia do `.example` ANTES de Iniciar os Testes
+>
 > Por questões de segurança e boas práticas de engenharia, este repositório **apenas versiona arquivos de template** terminados em `.example` (o arquivo ativo `settings.local.json` fica protegido no `.gitignore` para você nunca comitar suas credenciais privadas acidentalmente no Git).
-> 
+>
 > Antes de abrir o Claude Code ou rodar qualquer comando no terminal:
+>
 > 1. Escolha o provedor desejado e copie o modelo para o arquivo ativo `.claude/settings.local.json`:
->    * **Se for utilizar a DeepSeek Platform:**
+>    - **Se for utilizar a DeepSeek Platform:**
+>
 >      ```bash
 >      cp examples/.claude/settings.local.json.deepseek.example examples/.claude/settings.local.json
 >      ```
->    * **Se for utilizar o OrcaRouter (cota gratuita):**
+>
+>    - **Se for utilizar o OrcaRouter (cota gratuita):**
+>
 >      ```bash
 >      cp examples/.claude/settings.local.json.orcarouter.example examples/.claude/settings.local.json
 >      ```
+>
 > 2. Abra o arquivo gerado (`examples/.claude/settings.local.json`) e preencha a variável `ANTHROPIC_AUTH_TOKEN` com a sua chave real (`sk-...`).
 > 3. **Regra de Ouro de Execução:** Inicie a sessão **sempre** com a flag `--settings`:
+>
 >    ```bash
 >    cd examples
 >    claude --settings .claude/settings.local.json
 >    ```
+>
 >    Essa prática é o que faz o bloco `modelPicker` ser honrado: sem a flag, um arquivo dentro de `.claude/` é tratado como *project checkout* e o menu customizado é ignorado. A flag também coloca o seu arquivo acima do global na ordem de precedência - o que **não** é o mesmo que isolar a sessão dele (veja o aviso na seção anterior).
 
 <a id="exemplo-1-deepseek-platform-settingslocaljsondeepseekexample"></a>
@@ -657,9 +677,11 @@ Verificamos no código binário da versão 2.1.268 da CLI: o comando `/logout` a
    A variável `ANTHROPIC_API_KEY` vinda de arquivos de configuração exige confirmação interativa do usuário e grava aprovação no `~/.claude.json`. Já `ANTHROPIC_AUTH_TOKEN` é despachada diretamente no cabeçalho HTTP `Authorization: Bearer <token>`, sem exigir diálogo de aprovação nem depender de estado global. Tanto a DeepSeek quanto o OrcaRouter aceitam esse cabeçalho.
 2. **Inicialização com `--settings` na Primeira Vez:**
    Ao executar:
+
    ```bash
    claude --settings .claude/settings.local.json
    ```
+
    A flag aplica o arquivo de configuração **antes** da execução do assistente de boas-vindas. Com isso, a CLI reconhece a URL customizada de imediato e não exibe nenhuma tela de login da Anthropic. Depois que a pasta for marcada como confiável, as sessões subsequentes podem ser iniciadas diretamente com `claude`.
 
 <a id="️-a-armadilha-do-model-como-o-deepseek-vira-o-padrão-da-sua-conta-anthropic"></a>
@@ -696,6 +718,7 @@ O resultado é que `~/.claude/settings.json` passa a conter:
 E, a partir daí, **toda** nova sessão do Claude Code - em qualquer pasta, com a sua conta Anthropic, sem nenhum arquivo de projeto envolvido - tenta abrir com o modelo DeepSeek.
 
 > [!CAUTION]
+>
 > ### As Duas Regras que Evitam o Vazamento
 >
 > **1. No menu `/model`, use `s`, nunca Enter.** A tecla `s` aplica o modelo apenas à sessão corrente e não escreve nada em disco. Se o seu objetivo é só conferir se os rótulos apareceram corretamente, `Esc` já basta.
@@ -729,25 +752,32 @@ Vale registrar o contraponto, porque ele é fácil de confundir: **a flag `--set
 > ### REGRA CRÍTICA - Desligue o Advisor com o Kill Switch Documentado
 >
 > O recurso de Advisor do Claude Code **não é uma chamada adicional feita pela CLI ao LLM**. Ele é uma *server tool* da infraestrutura proprietária da Anthropic: a cada requisição de turno, o Claude Code anexa ao array `tools` um objeto interno:
+>
 > ```json
 > {"type": "advisor_20260301", "name": "advisor", "model": "..."}
 > ```
+>
 > É o servidor da nuvem da Anthropic que decide quando consultar o revisor e devolve blocos `advisor_result`. A [documentação oficial da Anthropic](https://code.claude.com/docs/en/advisor) é taxativa: *"the advisor runs server-side on Anthropic's infrastructure as a server tool"* e *"requires the Anthropic API"*.
 >
 > **O que acontece ao apontar para a DeepSeek ou OrcaRouter com o Advisor ligado:**
+>
 > 1. O servidor da DeepSeek recebe a ferramenta desconhecida e rejeita a chamada inteira:
+>
 >    ```text
 >    HTTP 400 invalid_request_error: tools[0]: unknown variant advisor_20260301, expected web_search_20250305 or web_search_20260209
 >    ```
+>
 >    Isso derruba a sessão do agente imediatamente no meio de uma tarefa.
 > 2. Nenhuma chave como `advisorModel` ou `modelOverrides` resolve isso, pois elas apenas selecionam o modelo dentro da ferramenta, mas não mudam o fato de que a DeepSeek não implementa a execução de ferramentas de servidor da Anthropic.
 > 3. **O bug do menu `/advisor`:** O menu interativo lista apenas os três aliases da Anthropic (`fable`, `opus`, `sonnet`). Se dois papéis apontam para o mesmo modelo (por exemplo, `deepseek-v4-pro`), o menu exibe opções duplicadas (como duas linhas com o nome "Fable").
 >
 > **Como Desligar Definitivamente:**
 > No bloco `env` dos seus arquivos de configuração, inclua:
+>
 > ```json
 > "CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1"
 > ```
+>
 > Esse é o kill switch oficial que remove o comando `/advisor` da CLI e impede que a ferramenta seja anexada nas requisições HTTP. Não use `CLAUDE_CODE_ENABLE_EXPERIMENTAL_ADVISOR_TOOL: "0"`, pois o Claude Code interpreta valores `"0"` como variável não definida.
 
 ---
@@ -768,7 +798,7 @@ Após copiar o template (`cp examples/.claude/settings.local.json.deepseek.examp
 
 No diretório de trabalho, inicialize o Claude Code apontando explicitamente para o arquivo de configuração local:
 
-![Disparo do comando de inicialização com --settings](../assets/27_claude_code_cli_command_start.png)
+![Disparo do comando de inicialização com --settings](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/27_claude_code_cli_command_start.png)
 
 > **Figura 28:** Execução de `claude --settings`, a forma recomendada de abrir a sessão. A flag coloca o arquivo do laboratório acima do global na ordem de precedência e é a única maneira de o `modelPicker` ser honrado a partir de uma pasta de projeto.
 >
@@ -776,19 +806,19 @@ No diretório de trabalho, inicialize o Claude Code apontando explicitamente par
 
 A CLI inicia o processo de boot e reconhece as permissões pré-aprovadas:
 
-![Mensagem inicial da CLI](../assets/28_claude_code_cli_command_message.png)
+![Mensagem inicial da CLI](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/28_claude_code_cli_command_message.png)
 
 > **Figura 29:** Mensagem de inicialização da CLI Claude Code sem requisição de login na nuvem da Anthropic.
 
 As notas de boas-vindas e o contexto da versão são apresentados de forma limpa:
 
-![Notas de versão e boas-vindas](../assets/29_claude_code_cli_command_notes.png)
+![Notas de versão e boas-vindas](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/29_claude_code_cli_command_notes.png)
 
 > **Figura 30:** Confirmação de inicialização do ambiente e parâmetros de sessão.
 
 O setup de ferramentas e modos autônomos é carregado com bypass de confirmações de risco:
 
-![Confirmação de setup da CLI](../assets/30_claude_code_cli_command_setup.png)
+![Confirmação de setup da CLI](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/30_claude_code_cli_command_setup.png)
 
 > **Figura 31:** Configurações de permissões ativas, contornando diálogos interativos repetitivos.
 
@@ -796,7 +826,7 @@ O setup de ferramentas e modos autônomos é carregado com bypass de confirmaç�
 
 O terminal abre diretamente no prompt de comando, operacional e conectado ao endpoint oficial da DeepSeek:
 
-![Sessão Interativa Ativa com DeepSeek](../assets/31_claude_code_cli_view.png)
+![Sessão Interativa Ativa com DeepSeek](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/31_claude_code_cli_view.png)
 
 > **Figura 32:** Claude Code em execução ativa conectado ao endpoint oficial da DeepSeek com permissões automáticas.
 
@@ -804,12 +834,14 @@ O terminal abre diretamente no prompt de comando, operacional e conectado ao end
 
 Ao abrir o seletor com `/model`, o Claude Code honra o bloco `modelPicker` com `"replaceBuiltInOptions": true` - e o resultado é o que interessa: **nenhum modelo da Anthropic aparece na lista**.
 
-![Seletor /model com os modelos DeepSeek](../assets/32_claude_code_cli_model_list.png)
+![Seletor /model com os modelos DeepSeek](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/32_claude_code_cli_model_list.png)
 
 > **Figura 33:** Menu `/model` exibindo apenas `Default (recommended)`, `DeepSeek Flash (Sonnet)` (ativo, marcado com ✔) e `DeepSeek V4 PRO (Opus)`, com as descrições que escrevemos no `modelPicker`. A linha superior confirma `Kept model as DeepSeek Flash (Sonnet)`.
 
 > [!NOTE]
+>
 > ### Por Que Aparecem 3 Linhas e Não 4 Papéis
+>
 > O `settings.local.json` mapeia quatro papéis (`OPUS`, `SONNET`, `FABLE` e `HAIKU`), mas o seletor lista **modelos distintos**, não papéis. Como `Opus` e `Fable` apontam ambos para `deepseek-v4-pro`, e `Sonnet` e `Haiku` para `deepseek-flash`, o menu consolida os destinos repetidos e mostra duas entradas reais, mais a linha `Default`. Isso é esperado: a DeepSeek Platform oferece exatamente dois modelos, então quatro papéis distintos são impossíveis por definição.
 >
 > ⚠️ **Não pressione Enter neste menu.** Enter significa *"salvar como padrão"* e grava a escolha no seu `~/.claude/settings.json` global. Use `s` (apenas esta sessão) ou `Esc`. O motivo completo está na seção [A Armadilha do `/model`](#️-a-armadilha-do-model-como-o-deepseek-vira-o-padrão-da-sua-conta-anthropic).
@@ -818,13 +850,13 @@ Ao abrir o seletor com `/model`, o Claude Code honra o bloco `modelPicker` com `
 
 Para inspecionar o status detalhado da conexão e do modelo atualmente em uso:
 
-![Invocação do Comando de Status](../assets/33_claude_code_cli_model_status_command.png)
+![Invocação do Comando de Status](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/33_claude_code_cli_model_status_command.png)
 
 > **Figura 34:** Invocação do comando de status do modelo na sessão do Claude Code.
 
 O painel de status é a melhor evidência de que a configuração foi aplicada como planejado:
 
-![Painel de Status do Modelo DeepSeek](../assets/34_claude_code_cli_model_status_view.png)
+![Painel de Status do Modelo DeepSeek](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/34_claude_code_cli_model_status_view.png)
 
 > **Figura 35:** Aba **Status** da sessão. Quatro linhas provam o desenho do artigo: `Auth token: ANTHROPIC_AUTH_TOKEN` (e não `ANTHROPIC_API_KEY`), `Anthropic base URL: https://api.deepseek.com/anthropic`, `Model: deepseek-flash` e `Setting sources: User settings, Shared project settings, Command line arguments`. As duas últimas linhas registram que *managed settings* e política da organização não são buscadas quando existe uma `ANTHROPIC_BASE_URL` customizada.
 
@@ -835,13 +867,13 @@ O painel de status é a melhor evidência de que a configuração foi aplicada c
 
 Submetemos uma pergunta técnica no prompt para testar a inferência do modelo DeepSeek:
 
-![Envio de Pergunta Técnica ao DeepSeek](../assets/35_claude_code_cli_model_question_basic.png)
+![Envio de Pergunta Técnica ao DeepSeek](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/35_claude_code_cli_model_question_basic.png)
 
 > **Figura 36:** Pergunta submetida no terminal para validação de inferência e raciocínio técnico.
 
 A resposta confirma os três dados que queríamos verificar:
 
-![Resposta e Raciocínio Verificados](../assets/36_claude_code_cli_model_question_verification.png)
+![Resposta e Raciocínio Verificados](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/36_claude_code_cli_model_question_verification.png)
 
 > **Figura 37:** O modelo reporta `Modelo ID: deepseek-flash`, `Provider ID: deepseek` e `API Base URL: https://api.deepseek.com/anthropic`, com blocos de raciocínio visíveis (`Thought for 37s`, `Thought for 15s`). O próprio modelo faz a ressalva correta: esses valores vêm da configuração da sessão, não de introspecção - um LLM não consegue inspecionar os próprios pesos. É por isso que o `/status` da Figura 35 e a resposta do provedor valem mais como prova do que a auto-identificação do modelo.
 
@@ -863,7 +895,7 @@ Inserimos a chave gerada no OrcaRouter na variável `ANTHROPIC_AUTH_TOKEN` e dis
 
 A CLI inicializa apontando para a base `https://api.orcarouter.ai` com autenticação Bearer transparente:
 
-![Sessão Ativa Conectada ao OrcaRouter](../assets/37_claude_code_cli_view_in_orcarouter.png)
+![Sessão Ativa Conectada ao OrcaRouter](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/37_claude_code_cli_view_in_orcarouter.png)
 
 > **Figura 38:** Claude Code operacional e autenticado no gateway OrcaRouter sem qualquer custo de assinatura.
 
@@ -871,7 +903,7 @@ A CLI inicializa apontando para a base `https://api.orcarouter.ai` com autentica
 
 Ao abrir o seletor com `/model`, a lista fica ainda mais enxuta:
 
-![Menu /model do OrcaRouter](../assets/38_claude_code_cli_model_list_in_orcarouter.png)
+![Menu /model do OrcaRouter](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/38_claude_code_cli_model_list_in_orcarouter.png)
 
 > **Figura 39:** Como no OrcaRouter os quatro papéis apontam para o mesmo `deepseek/deepseek-v4-flash-free`, o seletor consolida tudo em uma única entrada real - `DeepSeek V4 Flash FREE (Sonnet)` - além da linha `Default`. Novamente: nenhum modelo Anthropic na lista, e novamente vale a regra de usar `s` em vez de Enter.
 
@@ -879,13 +911,13 @@ Ao abrir o seletor com `/model`, a lista fica ainda mais enxuta:
 
 Disparando o comando de verificação de status:
 
-![Comando de Status com OrcaRouter](../assets/39_claude_code_cli_model_status_command_in_orcarouter.png)
+![Comando de Status com OrcaRouter](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/39_claude_code_cli_model_status_command_in_orcarouter.png)
 
 > **Figura 40:** Comando de status disparado na sessão do OrcaRouter.
 
 O painel de status confirma a troca completa de provedor sem nenhuma alteração no harness:
 
-![Painel de Status do OrcaRouter](../assets/40_claude_code_cli_model_status_view_in_orcarouter.png)
+![Painel de Status do OrcaRouter](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/40_claude_code_cli_model_status_view_in_orcarouter.png)
 
 > **Figura 41:** Mesma sessão, outro provedor. `Anthropic base URL` agora aponta para `https://api.orcarouter.ai` e `Model` para `deepseek/deepseek-v4-flash-free`, mantendo `ANTHROPIC_AUTH_TOKEN` como método de autenticação. Trocar de provedor custou exatamente um `cp` de template.
 
@@ -893,13 +925,13 @@ O painel de status confirma a troca completa de provedor sem nenhuma alteração
 
 Enviamos um prompt no terminal do Claude Code:
 
-![Pergunta Submetida ao OrcaRouter](../assets/41_claude_code_cli_model_question_basic_in_orcarouter.png)
+![Pergunta Submetida ao OrcaRouter](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/41_claude_code_cli_model_question_basic_in_orcarouter.png)
 
 > **Figura 42:** Envio de pergunta no terminal para testar a cota gratuita do OrcaRouter.
 
 A inferência é completada com sucesso, gerando a resposta esperada através da infraestrutura gratuita do OrcaRouter:
 
-![Resposta Validada via OrcaRouter Free](../assets/42_claude_code_cli_model_question_verification_in_orcarouter.png)
+![Resposta Validada via OrcaRouter Free](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0004_deepclaude_alternativa_ao_claudegravity/assets/42_claude_code_cli_model_question_verification_in_orcarouter.png)
 
 > **Figura 43:** Resposta conclusiva gerada com sucesso via OrcaRouter sem qualquer custo de API.
 
@@ -907,9 +939,10 @@ A inferência é completada com sucesso, gerando a resposta esperada através da
 
 ## Integrando DeepSeek e OrcaRouter no 9Router (Conexão com Artigos 0002 e 0003)
 
-Se você já utiliza o gateway **9Router** configurado no [Artigo 0002](../../0002_claude_gravity_utilizando_9router/article/ARTICLE.md) e a malha de resiliência multi-provedores do [Artigo 0003](../../0003_fallback_modelos_gratuitos_9router/article/ARTICLE.md), você não precisa escolher entre o Google Antigravity e o DeepSeek: **você pode ter os dois operando juntos na mesma cascata de fallback**.
+Se você já utiliza o gateway **9Router** configurado no [Artigo 0002](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0002_claude_gravity_utilizando_9router/article/ARTICLE.md) e a malha de resiliência multi-provedores do [Artigo 0003](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/article/ARTICLE.md), você não precisa escolher entre o Google Antigravity e o DeepSeek: **você pode ter os dois operando juntos na mesma cascata de fallback**.
 
 No 9Router, cadastre os provedores no painel de administração (`http://localhost:20128`):
+
 1. **DeepSeek Platform:** Provedor do tipo OpenAI ou Anthropic com base `https://api.deepseek.com` e sua chave `sk-...`.
 2. **OrcaRouter:** Provedor com base `https://api.orcarouter.ai` e a chave obtida na plataforma.
 
@@ -1020,7 +1053,6 @@ A sonda também registra os cabeçalhos: em todas as 24 requisições a credenci
 
 > **Por que isto é mais forte do que um print do menu `/model`.** Uma captura de tela mostra o que a interface desenhou; a sonda mostra o que o processo enviou. São coisas diferentes, e só a segunda responde "meus dados foram para a Anthropic?".
 
-
 ### 6. O verificador do módulo
 
 ```bash
@@ -1079,10 +1111,10 @@ Seja rodando direto contra a API oficial da DeepSeek, aproveitando as janelas gr
 
 ### Artigos da Série Pathbit AI for Devs
 
-* **[Artigo 0001 - Google Antigravity com Acesso Total Irrestrito e sem Interrupções](../../0001_antigravity_acesso_total_irrestrito/article/ARTICLE.md):** Configuração de autonomia máxima no Agent 2.0 e na CLI `agy`.
-* **[Artigo 0002 - ClaudeGravity e o Roteamento de Modelos Gemini no Claude Code via 9Router](../../0002_claude_gravity_utilizando_9router/article/ARTICLE.md):** A ponte profissional entre Claude Code e a conta Google AI Pro.
-* **[Artigo 0003 - Claude Code sem Limites com Arsenal de Modelos Gratuitos e Fallback no 9Router](../../0003_fallback_modelos_gratuitos_9router/article/ARTICLE.md):** Criação de combos com comutação automática entre 9 fontes de IA.
-* **[Artigo 0004 - DeepClaude: A Alternativa ao ClaudeGravity com DeepSeek e OrcaRouter no Claude Code](./ARTICLE.md):** O guia completo para operar o Claude Code com DeepSeek e OrcaRouter.
+- **[Artigo 0001 - Google Antigravity com Acesso Total Irrestrito e sem Interrupções](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0001_antigravity_acesso_total_irrestrito/article/ARTICLE.md):** Configuração de autonomia máxima no Agent 2.0 e na CLI `agy`.
+- **[Artigo 0002 - ClaudeGravity e o Roteamento de Modelos Gemini no Claude Code via 9Router](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0002_claude_gravity_utilizando_9router/article/ARTICLE.md):** A ponte profissional entre Claude Code e a conta Google AI Pro.
+- **[Artigo 0003 - Claude Code sem Limites com Arsenal de Modelos Gratuitos e Fallback no 9Router](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0003_fallback_modelos_gratuitos_9router/article/ARTICLE.md):** Criação de combos com comutação automática entre 9 fontes de IA.
+- **[Artigo 0004 - DeepClaude: A Alternativa ao ClaudeGravity com DeepSeek e OrcaRouter no Claude Code](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/article/ARTICLE.md):** O guia completo para operar o Claude Code com DeepSeek e OrcaRouter.
 
 ## Show-Me-The-Code
 

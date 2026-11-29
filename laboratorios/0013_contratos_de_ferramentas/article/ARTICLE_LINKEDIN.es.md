@@ -1,6 +1,6 @@
 # Compatibilidad de contratos de herramientas
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0013_contratos_de_ferramentas/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0013_contratos_de_ferramentas/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0013_contratos_de_ferramentas/article/ARTICLE_LINKEDIN.es.md)
 
 Un replay de inventario vuelve a funcionar al sustituir su grabación por el formato nuevo. Un consumidor existente que conoce solo `sku` y `quantity` recibe ahora un argumento inesperado. Conservar grabaciones por versión permite detectar la ruptura antes de integrar.
 

@@ -1,6 +1,6 @@
 # Tool contract compatibility
 
-[Português (Brasil)](POST_LINKEDIN.md) · [English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0013_contratos_de_ferramentas/article/POST_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0013_contratos_de_ferramentas/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0013_contratos_de_ferramentas/article/POST_LINKEDIN.es.md)
 
 An inventory replay works again after the team replaces its recording with the new format. An existing consumer that knows only `sku` and `quantity` now gets an unexpected argument. Keeping recordings by version exposes that break ahead of integration.
 

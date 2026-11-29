@@ -1,12 +1,12 @@
 # Decide una entrega con contratos HTTP ejecutables
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · **Español**
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/ARTICLE_LINKEDIN.en.md) · **Español**
 
 El servidor devuelve HTTP 200 dos veces. ¿La segunda importación guardó duplicados? Lee los recuentos y el estado persistido antes de promover la versión.
 
 ## Requisitos previos
 
-Consulta los enlaces oficiales de instalación en la [guía del módulo](../README.es.md).
+Consulta los enlaces oficiales de instalación en la [guía del módulo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/README.es.md).
 
 ## Trata cada resultado como un contrato de entrega
 
@@ -18,13 +18,13 @@ La suite comprueba nueve contratos, incluidos caché, búsqueda con tilde, pagin
 
 ### Opción 1. Sigue la guía del módulo
 
-[guía del módulo](../README.es.md)
+[guía del módulo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/README.es.md)
 
 ### Opción 2. Prueba el ejemplo aislado
 
-[ejemplo práctico](../examples/README.es.md)
+[ejemplo práctico](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/examples/README.es.md)
 
-[Artículo completo](ARTICLE.es.md)
+[Artículo completo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/ARTICLE.es.md)
 
 ### Cómo comprobar el resultado
 

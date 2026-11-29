@@ -14,6 +14,6 @@ Essa etapa conjunta vale mesmo quando o Git aplica os commits sem conflito. Duas
 
 O módulo traz o caminho com `claude --worktree`, a alternativa com Git e os patches do exercício. [Artigo e laboratório no GitHub](https://github.com/pathbit/pathbit-ai-for-devs/tree/master/0008_claude_code_worktrees)
 
-![Terminal da integração com os dois resultados HTTP](../assets/03_integracao_terminal.png)
+![Terminal da integração com os dois resultados HTTP](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0008_claude_code_worktrees/assets/03_integracao_terminal.png)
 
 #ClaudeCode #Git #Worktrees #DesenvolvimentoDeSoftware

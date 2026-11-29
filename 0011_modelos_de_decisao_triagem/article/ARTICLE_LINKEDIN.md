@@ -10,4 +10,4 @@ Experimente na raiz do projeto.
 python3 tools/decision_labs.py issue --case stale-search
 ```
 
-[Artigo e exemplos para reproduzir](../README.md).
+[Artigo e exemplos para reproduzir](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0011_modelos_de_decisao_triagem/README.md).

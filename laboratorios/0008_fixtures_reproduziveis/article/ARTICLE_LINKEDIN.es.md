@@ -1,14 +1,14 @@
 # Cómo repetir datos de prueba sin reescribir la fixture
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · **Español**
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0008_fixtures_reproduziveis/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0008_fixtures_reproduziveis/article/ARTICLE_LINKEDIN.en.md) · **Español**
 
-![La semilla y los IDs de cliente generan valores estables para tres pedidos](../assets/es/00_cover_fixtures.png)
+![La semilla y los IDs de cliente generan valores estables para tres pedidos](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/laboratorios/0008_fixtures_reproduziveis/assets/es/00_cover_fixtures.png)
 
 Si cada fallo de integración trae un conjunto nuevo de pedidos, ¿cómo confirmas que resolviste el mismo problema?
 
 ## Requisitos
 
-Python. Consulta [requisitos y descargas](../README.es.md#requisitos).
+Python. Consulta [requisitos y descargas](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0008_fixtures_reproduziveis/README.es.md#requisitos).
 
 En el laboratorio, la fecha UTC y la semilla forman parte de la entrada. El ID identifica el pedido y determina su valor en centavos. Insertar otro cliente conserva por tanto los registros existentes. El generador ordena IDs, da un formato estable al JSON y mantiene la salida esperada bajo revisión.
 
@@ -22,13 +22,13 @@ Usa una fixture reproducible para repetir el fallo. Añade casos explícitos par
 
 ### Opción 1. Sigue la guía de ejecución
 
-[Guía de ejecución](../README.es.md)
+[Guía de ejecución](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0008_fixtures_reproduziveis/README.es.md)
 
 ### Opción 2. Reproduce el caso aislado
 
-[Ejemplo práctico](../examples/README.es.md)
+[Ejemplo práctico](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0008_fixtures_reproduziveis/examples/README.es.md)
 
-[Artículo completo](ARTICLE.es.md)
+[Artículo completo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0008_fixtures_reproduziveis/article/ARTICLE.es.md)
 
 ### Cómo comprobar el resultado
 

@@ -1,8 +1,8 @@
 # Registra los datos que ayudan a diagnosticar una herramienta
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · [English](ARTICLE_LINKEDIN.en.md) · **Español**
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0011_logs_sem_dados_sensiveis/article/ARTICLE_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0011_logs_sem_dados_sensiveis/article/ARTICLE_LINKEDIN.en.md) · **Español**
 
-![Evento de herramienta con operación, resultado y duración](../assets/es/00_cover_safe_tool_logs.png)
+![Evento de herramienta con operación, resultado y duración](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/laboratorios/0011_logs_sem_dados_sensiveis/assets/es/00_cover_safe_tool_logs.png)
 
 Una consulta falló. Para investigar, el equipo necesita el tipo de operación, el resultado y el tiempo transcurrido.
 
@@ -20,13 +20,13 @@ Compara la entrada y el registro. Encabezados, direcciones de correo y respuesta
 
 ### Opción 1. Sigue la guía local
 
-[Guía del módulo](../README.es.md)
+[Guía del módulo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0011_logs_sem_dados_sensiveis/README.es.md)
 
 ### Opción 2. Ejecuta el escenario aislado
 
-[Ejemplo práctico](../examples/README.es.md)
+[Ejemplo práctico](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0011_logs_sem_dados_sensiveis/examples/README.es.md)
 
-[Artículo completo](ARTICLE.es.md)
+[Artículo completo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0011_logs_sem_dados_sensiveis/article/ARTICLE.es.md)
 
 ### Cómo comprobar el resultado
 

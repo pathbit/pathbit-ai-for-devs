@@ -20,6 +20,7 @@ Neste artigo, apresentamos a implementação definitiva dessa arquitetura em doi
 Mais do que uma solução focada exclusivamente na DeepSeek, **este artigo consolida um padrão arquitetural universal para toda a engenharia de IA agêntica**: o mesmo princípio pode se repetir e evoluir para qualquer família de modelos - como as linhagens **Llama**, **Qwen**, **Mistral** ou **Gemma** - conectando-se a múltiplos provedores e roteadores de inferência do mercado, a exemplo de **OpenRouter**, **Together AI**, **Groq**, **Fireworks AI**, **Novita AI** ou gateways corporativos customizados. A única condição necessária é que o roteador ou provedor de destino forneça **endpoints compatíveis com a especificação Anthropic Messages API (`/v1/messages`)**.
 
 Contudo, vale um alerta indispensável de engenharia: **é fundamental avaliar sempre a documentação oficial do provedor ou roteador antes de iniciar qualquer implementação**. Cada plataforma adota convenções e nuances arquiteturais próprias:
+
 - **Estrutura da Base URL:** Enquanto alguns roteadores exigem a URL raiz limpa (como `https://api.orcarouter.ai` ou `https://openrouter.ai/api`), já que a CLI anexa automaticamente `/v1/messages`, outros provedores disponibilizam rotas dedicadas (como o sufixo `/anthropic` na DeepSeek). Configurar um `/v1` adicional onde o cliente já o concatena causa erros imediatos de rota duplicada (`/v1/v1/messages` com HTTP 404).
 - **Método de Autenticação:** A maioria dos roteadores e APIs de terceiros espera o token no formato padrão `Authorization: Bearer <token>`, o que torna obrigatório o uso de `ANTHROPIC_AUTH_TOKEN` (em vez de `ANTHROPIC_API_KEY`, que dispara o cabeçalho proprietário `x-api-key`).
 - **Suporte a Recursos Agênticos Avançados:** Nem todo endpoint anunciado como "compatível com Anthropic" suporta 100% dos recursos que o Claude Code exige para operar com alta produtividade. É imperativo conferir na documentação técnica se a API implementa suporte pleno a streaming SSE (*Server-Sent Events*), chamadas a ferramentas (*tool calling* / *function calling*), blocos de raciocínio (*thinking blocks*) e cabeçalhos de *prompt caching* (`cache_control`).
@@ -138,11 +139,15 @@ Na documentação da DeepSeek, localize os endpoints de inferência:
 > **Figura 9:** Endpoints oficiais da DeepSeek, destacando a rota compatível com a Anthropic Messages API.
 
 > [!IMPORTANT]
+>
 > ### A Rota de Compatibilidade da Anthropic na DeepSeek
+>
 > Para que o Claude Code consiga se comunicar com a DeepSeek sem intermediários, a URL base deve apontar para:
+>
 > ```text
 > https://api.deepseek.com/anthropic
 > ```
+>
 > O Claude Code concatena internamente `/v1/messages` a essa base, disparando requisições contra `https://api.deepseek.com/anthropic/v1/messages`, que a DeepSeek atende no protocolo idêntico ao da Anthropic.
 
 ### O Catálogo da DeepSeek Tem Exatamente Dois Modelos
@@ -245,7 +250,9 @@ Após autorizar, o card passa a exibir o selo **Vinculada**. Nessa mesma tela, a
 > **Figura 17:** GitHub com o selo "Vinculada" e o Claude Code listado entre os 39 clientes suportados, marcado como "Verificado" com instalação estimada em ~2 min. O painel exibe o mesmo trio de variáveis que usamos no `settings.local.json` (`ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_MODEL`).
 
 > [!WARNING]
+>
 > ### O Aviso do `/v1` Duplicado Está na Própria Tela
+>
 > Note a frase exibida pelo OrcaRouter logo abaixo da URL base:
 >
 > > *"Protocolo Anthropic - host puro, sem /v1. O Claude Code adiciona /v1/messages sozinho; incluir /v1 gera /v1/v1/messages e falha."*
@@ -315,7 +322,9 @@ Envie um prompt de teste para verificar a latência e a precisão da resposta ge
 > **Figura 26:** Resposta gerada no Playground com a chave `DEEPCLAUDE` selecionada. O rodapé da resposta fecha a prova: `entrada 85 · saída 33 · custo $0.00`. Note também o bloco de raciocínio exibido antes da resposta - o DeepSeek V4 Flash emite *thinking* nativo, que é o que o Claude Code aproveita nas tarefas agênticas.
 
 > [!WARNING]
+>
 > ### Regra de Volatilidade de Provedores Gratuitos
+>
 > Conforme detalhamos no [Artigo 0003](../../0003_fallback_modelos_gratuitos_9router/article/ARTICLE.md#modelos-gratuitos-volatilidade-e-catálogo-verificado), **modelos com sufixo `:free` ou gratuitos são concessões temporárias dos provedores, não contratos permanentes**. O catálogo pode ser alterado, exigir novas permissões ou sofrer limites de requisição por minuto. Por essa razão, manter o DeepSeek Platform como alternativa de prontidão ou associar o OrcaRouter a uma cascata de fallback no 9Router é a prática recomendada de engenharia.
 
 ---
@@ -356,7 +365,9 @@ Essa nomenclatura não é invenção nossa: ela está no próprio binário da CL
 Versionamos apenas os templates terminados em `.example`; a cópia ativa `settings.local.json` nunca entra no Git. Assim, o token real jamais é comitado por acidente.
 
 > [!IMPORTANT]
+>
 > ### Um Arquivo Ativo na Pasta Vale para Qualquer Sessão Aberta Ali
+>
 > Tanto `settings.json` quanto `settings.local.json` são **carregados automaticamente** quando você roda `claude` dentro daquela pasta - com ou sem a flag `--settings`. Isso é o comportamento desejado no diretório de laboratório (`examples/`), mas significa que, enquanto o arquivo ativo existir ali, **qualquer** sessão aberta nessa pasta usará o DeepSeek, inclusive se você estiver logado com a sua conta Anthropic.
 >
 > Se quiser voltar a usar a sua conta Anthropic normalmente, faça uma destas duas coisas: abra o Claude Code **fora** de `examples/`, ou remova o arquivo ativo (`rm .claude/settings.local.json`). Os templates `.example` continuam no lugar para você recriá-lo quando quiser.
@@ -385,6 +396,7 @@ Como reforço (e para o caso de alguém abrir a sessão sem a flag), os template
 <a id="o---settings-não-isola-da-configuração-global--ele-se-sobrepõe-a-ela"></a>
 
 > ### O `--settings` Não "Isola" da Configuração Global - Ele se Sobrepõe a Ela
+>
 > É comum ler que a flag `--settings` blinda a sessão contra o arquivo global. **Não é o que acontece.** A flag adiciona uma camada de precedência mais alta; o `~/.claude/settings.json` continua sendo lido e tudo que ele define e o seu arquivo não sobrescreve permanece valendo.
 >
 > Você pode conferir isso na própria CLI: rode `/status` e observe a linha `Setting sources`. Com a sessão iniciada via flag, ela mostra as três fontes ativas simultaneamente - como aparece na Figura 35 deste artigo:
@@ -403,24 +415,32 @@ Abaixo transcrevemos integralmente os dois modelos de configuração que você e
 <a id="passo-obrigatório-faça-a-cópia-do-example-antes-de-iniciar-os-testes"></a>
 
 > ### Passo Obrigatório - Faça a Cópia do `.example` ANTES de Iniciar os Testes
+>
 > Por questões de segurança e boas práticas de engenharia, este repositório **apenas versiona arquivos de template** terminados em `.example` (o arquivo ativo `settings.local.json` fica protegido no `.gitignore` para você nunca comitar suas credenciais privadas acidentalmente no Git).
-> 
+>
 > Antes de abrir o Claude Code ou rodar qualquer comando no terminal:
+>
 > 1. Escolha o provedor desejado e copie o modelo para o arquivo ativo `.claude/settings.local.json`:
->    * **Se for utilizar a DeepSeek Platform:**
+>    - **Se for utilizar a DeepSeek Platform:**
+>
 >      ```bash
 >      cp examples/.claude/settings.local.json.deepseek.example examples/.claude/settings.local.json
 >      ```
->    * **Se for utilizar o OrcaRouter (cota gratuita):**
+>
+>    - **Se for utilizar o OrcaRouter (cota gratuita):**
+>
 >      ```bash
 >      cp examples/.claude/settings.local.json.orcarouter.example examples/.claude/settings.local.json
 >      ```
+>
 > 2. Abra o arquivo gerado (`examples/.claude/settings.local.json`) e preencha a variável `ANTHROPIC_AUTH_TOKEN` com a sua chave real (`sk-...`).
 > 3. **Regra de Ouro de Execução:** Inicie a sessão **sempre** com a flag `--settings`:
+>
 >    ```bash
 >    cd examples
 >    claude --settings .claude/settings.local.json
 >    ```
+>
 >    Essa prática é o que faz o bloco `modelPicker` ser honrado: sem a flag, um arquivo dentro de `.claude/` é tratado como *project checkout* e o menu customizado é ignorado. A flag também coloca o seu arquivo acima do global na ordem de precedência - o que **não** é o mesmo que isolar a sessão dele (veja o aviso na seção anterior).
 
 <a id="exemplo-1-deepseek-platform-settingslocaljsondeepseekexample"></a>
@@ -657,9 +677,11 @@ Verificamos no código binário da versão 2.1.268 da CLI: o comando `/logout` a
    A variável `ANTHROPIC_API_KEY` vinda de arquivos de configuração exige confirmação interativa do usuário e grava aprovação no `~/.claude.json`. Já `ANTHROPIC_AUTH_TOKEN` é despachada diretamente no cabeçalho HTTP `Authorization: Bearer <token>`, sem exigir diálogo de aprovação nem depender de estado global. Tanto a DeepSeek quanto o OrcaRouter aceitam esse cabeçalho.
 2. **Inicialização com `--settings` na Primeira Vez:**
    Ao executar:
+
    ```bash
    claude --settings .claude/settings.local.json
    ```
+
    A flag aplica o arquivo de configuração **antes** da execução do assistente de boas-vindas. Com isso, a CLI reconhece a URL customizada de imediato e não exibe nenhuma tela de login da Anthropic. Depois que a pasta for marcada como confiável, as sessões subsequentes podem ser iniciadas diretamente com `claude`.
 
 <a id="️-a-armadilha-do-model-como-o-deepseek-vira-o-padrão-da-sua-conta-anthropic"></a>
@@ -696,6 +718,7 @@ O resultado é que `~/.claude/settings.json` passa a conter:
 E, a partir daí, **toda** nova sessão do Claude Code - em qualquer pasta, com a sua conta Anthropic, sem nenhum arquivo de projeto envolvido - tenta abrir com o modelo DeepSeek.
 
 > [!CAUTION]
+>
 > ### As Duas Regras que Evitam o Vazamento
 >
 > **1. No menu `/model`, use `s`, nunca Enter.** A tecla `s` aplica o modelo apenas à sessão corrente e não escreve nada em disco. Se o seu objetivo é só conferir se os rótulos apareceram corretamente, `Esc` já basta.
@@ -729,25 +752,32 @@ Vale registrar o contraponto, porque ele é fácil de confundir: **a flag `--set
 > ### REGRA CRÍTICA - Desligue o Advisor com o Kill Switch Documentado
 >
 > O recurso de Advisor do Claude Code **não é uma chamada adicional feita pela CLI ao LLM**. Ele é uma *server tool* da infraestrutura proprietária da Anthropic: a cada requisição de turno, o Claude Code anexa ao array `tools` um objeto interno:
+>
 > ```json
 > {"type": "advisor_20260301", "name": "advisor", "model": "..."}
 > ```
+>
 > É o servidor da nuvem da Anthropic que decide quando consultar o revisor e devolve blocos `advisor_result`. A [documentação oficial da Anthropic](https://code.claude.com/docs/en/advisor) é taxativa: *"the advisor runs server-side on Anthropic's infrastructure as a server tool"* e *"requires the Anthropic API"*.
 >
 > **O que acontece ao apontar para a DeepSeek ou OrcaRouter com o Advisor ligado:**
+>
 > 1. O servidor da DeepSeek recebe a ferramenta desconhecida e rejeita a chamada inteira:
+>
 >    ```text
 >    HTTP 400 invalid_request_error: tools[0]: unknown variant advisor_20260301, expected web_search_20250305 or web_search_20260209
 >    ```
+>
 >    Isso derruba a sessão do agente imediatamente no meio de uma tarefa.
 > 2. Nenhuma chave como `advisorModel` ou `modelOverrides` resolve isso, pois elas apenas selecionam o modelo dentro da ferramenta, mas não mudam o fato de que a DeepSeek não implementa a execução de ferramentas de servidor da Anthropic.
 > 3. **O bug do menu `/advisor`:** O menu interativo lista apenas os três aliases da Anthropic (`fable`, `opus`, `sonnet`). Se dois papéis apontam para o mesmo modelo (por exemplo, `deepseek-v4-pro`), o menu exibe opções duplicadas (como duas linhas com o nome "Fable").
 >
 > **Como Desligar Definitivamente:**
 > No bloco `env` dos seus arquivos de configuração, inclua:
+>
 > ```json
 > "CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1"
 > ```
+>
 > Esse é o kill switch oficial que remove o comando `/advisor` da CLI e impede que a ferramenta seja anexada nas requisições HTTP. Não use `CLAUDE_CODE_ENABLE_EXPERIMENTAL_ADVISOR_TOOL: "0"`, pois o Claude Code interpreta valores `"0"` como variável não definida.
 
 ---
@@ -809,7 +839,9 @@ Ao abrir o seletor com `/model`, o Claude Code honra o bloco `modelPicker` com `
 > **Figura 33:** Menu `/model` exibindo apenas `Default (recommended)`, `DeepSeek Flash (Sonnet)` (ativo, marcado com ✔) e `DeepSeek V4 PRO (Opus)`, com as descrições que escrevemos no `modelPicker`. A linha superior confirma `Kept model as DeepSeek Flash (Sonnet)`.
 
 > [!NOTE]
+>
 > ### Por Que Aparecem 3 Linhas e Não 4 Papéis
+>
 > O `settings.local.json` mapeia quatro papéis (`OPUS`, `SONNET`, `FABLE` e `HAIKU`), mas o seletor lista **modelos distintos**, não papéis. Como `Opus` e `Fable` apontam ambos para `deepseek-v4-pro`, e `Sonnet` e `Haiku` para `deepseek-flash`, o menu consolida os destinos repetidos e mostra duas entradas reais, mais a linha `Default`. Isso é esperado: a DeepSeek Platform oferece exatamente dois modelos, então quatro papéis distintos são impossíveis por definição.
 >
 > ⚠️ **Não pressione Enter neste menu.** Enter significa *"salvar como padrão"* e grava a escolha no seu `~/.claude/settings.json` global. Use `s` (apenas esta sessão) ou `Esc`. O motivo completo está na seção [A Armadilha do `/model`](#️-a-armadilha-do-model-como-o-deepseek-vira-o-padrão-da-sua-conta-anthropic).
@@ -910,6 +942,7 @@ A inferência é completada com sucesso, gerando a resposta esperada através da
 Se você já utiliza o gateway **9Router** configurado no [Artigo 0002](../../0002_claude_gravity_utilizando_9router/article/ARTICLE.md) e a malha de resiliência multi-provedores do [Artigo 0003](../../0003_fallback_modelos_gratuitos_9router/article/ARTICLE.md), você não precisa escolher entre o Google Antigravity e o DeepSeek: **você pode ter os dois operando juntos na mesma cascata de fallback**.
 
 No 9Router, cadastre os provedores no painel de administração (`http://localhost:20128`):
+
 1. **DeepSeek Platform:** Provedor do tipo OpenAI ou Anthropic com base `https://api.deepseek.com` e sua chave `sk-...`.
 2. **OrcaRouter:** Provedor com base `https://api.orcarouter.ai` e a chave obtida na plataforma.
 
@@ -1020,7 +1053,6 @@ A sonda também registra os cabeçalhos: em todas as 24 requisições a credenci
 
 > **Por que isto é mais forte do que um print do menu `/model`.** Uma captura de tela mostra o que a interface desenhou; a sonda mostra o que o processo enviou. São coisas diferentes, e só a segunda responde "meus dados foram para a Anthropic?".
 
-
 ### 6. O verificador do módulo
 
 ```bash
@@ -1079,10 +1111,10 @@ Seja rodando direto contra a API oficial da DeepSeek, aproveitando as janelas gr
 
 ### Artigos da Série Pathbit AI for Devs
 
-* **[Artigo 0001 - Google Antigravity com Acesso Total Irrestrito e sem Interrupções](../../0001_antigravity_acesso_total_irrestrito/article/ARTICLE.md):** Configuração de autonomia máxima no Agent 2.0 e na CLI `agy`.
-* **[Artigo 0002 - ClaudeGravity e o Roteamento de Modelos Gemini no Claude Code via 9Router](../../0002_claude_gravity_utilizando_9router/article/ARTICLE.md):** A ponte profissional entre Claude Code e a conta Google AI Pro.
-* **[Artigo 0003 - Claude Code sem Limites com Arsenal de Modelos Gratuitos e Fallback no 9Router](../../0003_fallback_modelos_gratuitos_9router/article/ARTICLE.md):** Criação de combos com comutação automática entre 9 fontes de IA.
-* **[Artigo 0004 - DeepClaude: A Alternativa ao ClaudeGravity com DeepSeek e OrcaRouter no Claude Code](./ARTICLE.md):** O guia completo para operar o Claude Code com DeepSeek e OrcaRouter.
+- **[Artigo 0001 - Google Antigravity com Acesso Total Irrestrito e sem Interrupções](../../0001_antigravity_acesso_total_irrestrito/article/ARTICLE.md):** Configuração de autonomia máxima no Agent 2.0 e na CLI `agy`.
+- **[Artigo 0002 - ClaudeGravity e o Roteamento de Modelos Gemini no Claude Code via 9Router](../../0002_claude_gravity_utilizando_9router/article/ARTICLE.md):** A ponte profissional entre Claude Code e a conta Google AI Pro.
+- **[Artigo 0003 - Claude Code sem Limites com Arsenal de Modelos Gratuitos e Fallback no 9Router](../../0003_fallback_modelos_gratuitos_9router/article/ARTICLE.md):** Criação de combos com comutação automática entre 9 fontes de IA.
+- **[Artigo 0004 - DeepClaude: A Alternativa ao ClaudeGravity com DeepSeek e OrcaRouter no Claude Code](./ARTICLE.md):** O guia completo para operar o Claude Code com DeepSeek e OrcaRouter.
 
 ## Show-Me-The-Code
 

@@ -84,6 +84,7 @@ export function getComboModelsFromData(modelStr, combosData) {
 ```
 
 Essa linha de validação estabelece que:
+
 * Se o nome passado no campo `model` contiver uma barra (`/`), o gateway **rejeita a busca como combo** e assume que se trata de uma chamada a um provedor específico (`provedor/modelo`).
 * Portanto, nomear um combo como `combo/arsenal-supremo` fará o gateway tentar autenticar o provedor fictício `combo`, resultando no erro `[AUTH] No credentials for combo`.
 * O nome do combo deve ser **estritamente plano**, como `arsenal-supremo`, `arsenal-rapido` ou `arsenal-offline`.
@@ -99,41 +100,50 @@ Montar um arsenal que nunca para de programar exige diversificar as origens de t
 > **Escopo desta implementação:** as 9 fontes abaixo compõem o mapa completo do ecossistema gratuito, mas os combos de referência deste artigo (`arsenal-supremo`, `arsenal-rapido` e `arsenal-offline`) e o provisionamento automatizado em `src/setup_combos.py` integram 5 delas: **Antigravity, OpenRouter, Groq, Mistral e Ollama Local**. Kiro, Cerebras, Cloudflare Workers AI e Google AI Studio ficam documentados como fontes adicionais (o AI Studio já entra como conexão opcional via `GEMINI_API_KEY`, e as demais podem ser plugadas na mesma cascata seguindo o padrão mostrado aqui).
 
 ### 1. Google Antigravity (Google AI Pro)
+
 * **Modelos:** `ag/gemini-3.8-flash-high`, `ag/gemini-3.7-flash-high`, `ag/claude-sonnet-4-6`.
 * **Vantagem:** Janela de contexto de até 1 milhão de tokens, raciocínio profundo de última geração e cota já incluída na assinatura do AI Pro sem cobrança por token adicional.
 
 ### 2. Kiro AWS Builder
+
 * **Modelos:** Claude 3.5/3.7 Sonnet e GLM via tokens de desenvolvedor AWS.
 * **Vantagem:** Créditos mensais generosos voltados a builders, com infraestrutura de baixíssima latência na nuvem da AWS.
 
 ### 3. Google AI Studio (Gemini Free Tier)
+
 * **Modelos no catálogo do gateway:** `gemini/gemini-3.8-flash`, `gemini/gemini-3.7-flash`, `gemini/gemini-3.6-flash`, `gemini/gemini-3.5-flash-lite`, `gemini/gemini-3.1-pro-preview`.
 * **Vantagem:** Chave de API direta e gratuita, sem necessidade de cartão de crédito. Os limites do tier gratuito (requisições e tokens por minuto) variam por modelo e são revisados periodicamente pelo Google  -  consulte a [tabela oficial de rate limits](https://ai.google.dev/gemini-api/docs/rate-limits) antes de dimensionar sua cascata.
 
 ### 4. Groq Cloud
+
 * **Modelo validado neste artigo:** `groq/openai/gpt-oss-120b`.
 * **Vantagem:** Inferência acelerada por chips LPU (Language Processing Units), com as menores latências que medimos entre os provedores em nuvem  -  **0,34s a 0,55s** por resposta curta nos nossos testes. Excelente para testes unitários, linting e geração rápida de código.
 * **Atenção ao catálogo:** os identificadores da Groq mudam com frequência. Confira o [catálogo vigente](https://console.groq.com/docs/models) e valide a cascata com `python3 src/test_arsenal.py` antes de confiar nela.
 
 ### 5. Cerebras Cloud
+
 * **Modelos:** família Llama servida na infraestrutura Cerebras.
 * **Vantagem:** Arquitetura Wafer-Scale Engine, orientada a latência de primeiro token (TTFT) muito baixa. Não integramos o Cerebras aos combos de referência, portanto não temos medição própria para comparar  -  trate os números divulgados pelo fornecedor como material de marketing até validar no seu ambiente.
 
 ### 6. OpenRouter Free Tier
+
 * **Modelo validado neste artigo:** `openrouter/nvidia/nemotron-3.5-lightning:free` (contexto de 1M de tokens).
 * **Vantagem:** Catálogo agregador que expõe versões gratuitas com sufixo `:free`. Na consulta que fizemos ao montar este artigo, 21 dos 430 modelos do catálogo tinham custo zero de prompt e de resposta; ao revalidar em 2026-09-13, eram **22 de 445**. O catálogo cresce e o subconjunto gratuito se mexe  -  reconte com o comando da seção [Modelos Gratuitos, Volatilidade e Catálogo Verificado](#modelos-gratuitos-volatilidade-e-catálogo-verificado).
 * **Atenção à rotatividade:** o conjunto gratuito muda com frequência, e alguns identificadores citados em tutoriais antigos simplesmente deixam de existir. Tratamos esse ponto em detalhe, com a lista do que está respondendo, na seção [Modelos Gratuitos, Volatilidade e Catálogo Verificado](#modelos-gratuitos-volatilidade-e-catálogo-verificado).
 
 ### 7. Cloudflare Workers AI
+
 * **Modelos:** catálogo de modelos abertos servidos na edge (`@cf/meta/...`).
 * **Vantagem:** Execução em edge computing com cota diária gratuita medida em "neurônios". Não integramos o Workers AI aos combos deste artigo; consulte os [limites vigentes](https://developers.cloudflare.com/workers-ai/platform/pricing/) antes de posicioná-lo na cascata.
 
 ### 8. Mistral AI Developer Free Tier
+
 * **Modelo integrado à cascata:** `mistral/codestral-latest`, o modelo de código do provedor ([documentação oficial](https://docs.mistral.ai/api/endpoint/fim)).
 * **Vantagem:** foi o provedor em nuvem **mais rápido de toda a nossa validação**. Medimos dez modelos da conta, e todos responderam entre **0,35s e 1,23s** por resposta curta  -  a tabela completa está na seção [O Catálogo da Mistral](#o-catálogo-da-mistral-e-o-que-a-api-não-mostra).
 * **Atenção ao tier gratuito:** responder rápido não significa responder sempre. O tier de desenvolvedor tem limites de uso próprios, que não medimos; trate a Mistral como mais um nível da cascata, não como fonte ilimitada.
 
 ### 9. Ollama Local (A Rede de Segurança Definitiva)
+
 * **Modelo validado neste artigo:** `openai-compatible-chat-ollama-local/qwen2.5-coder:latest`.
 * **Sobre o prefixo:** o identificador não é `ollama/...` porque conectamos o Ollama pelo nó **OpenAI-compatible** do 9Router (`/v1/chat/completions`), e não pela rota proprietária `/api/chat`. Essa escolha garante streaming SSE nativo, como detalhamos na seção de Docker Compose.
 * **Vantagem:** Depois de baixar os pesos, a inferência do modelo local pode rodar sem uma API externa. Capacidade, acesso à rede e registro de dados dependem dos recursos e da configuração do ambiente.
@@ -166,7 +176,7 @@ Até a data de escrita deste artigo, os modelos gratuitos abaixo estavam respond
 | `nex-agi/nex-n2.5-pro:free` | 262k | Versão maior do anterior |
 | `nvidia/nemotron-3-super-120b-a12b:free` | 262k | 120B parâmetros |
 | `dots-studio/dots-3-note-preview:free` | 512k | Contexto amplo |
-| `poolside/laguna-xs-2.1:free` | 262k |  -  |
+| `poolside/laguna-xs-2.1:free` | 262k | - |
 | `inclusionai/ling-3.0-flash-fin:free` | 262k | Ajustado para domínio financeiro |
 | `inclusionai/ling-3.0-flash-sante:free` | 262k | Ajustado para domínio de saúde |
 | `nvidia/nemotron-3-ultra-550b-a55b:free` | 1M | 550B, mais lento para uso interativo |
@@ -260,15 +270,15 @@ O OpenRouter reúne centenas de modelos e mantém um subconjunto gratuito identi
 4. Defina um nome identificador, como `claudegravity`.
 5. No campo **Credit Limit (USD)**, configure o valor como `0.00`. É um limite de gasto associado à chave. Confira o preço do modelo e as cotas da conta antes de utilizá-lo. A disponibilidade dos modelos muda, por isso valide cada nível da cascata com `src/test_arsenal.py`. [Limites de chaves](https://openrouter.ai/docs/api/api-reference/api-keys/create-keys) · [Catálogo de modelos gratuitos](https://openrouter.ai/collections/free-models/)
 
-![Painel de Chaves do OpenRouter com Limite Zerado](../assets/02_openrouter_dashboard_keys.png)
+   ![Painel de Chaves do OpenRouter com Limite Zerado](../assets/02_openrouter_dashboard_keys.png)
 
-> **Figura 2:** Configuração da chave de API no OpenRouter com limite financeiro zerado ($0.00) para consumo exclusivo do catálogo gratuito.
+   > **Figura 2:** Configuração da chave de API no OpenRouter com limite financeiro zerado ($0.00) para consumo exclusivo do catálogo gratuito.
 
 6. Copie a chave gerada com o prefixo `sk-or-v1-`.
 
-![Obtendo a Chave de API Gratuita no OpenRouter](../assets/03_openrouter_obter_api_key.png)
+   ![Obtendo a Chave de API Gratuita no OpenRouter](../assets/03_openrouter_obter_api_key.png)
 
-> **Figura 3:** Chave de API criada com sucesso no OpenRouter, pronta para conexão no 9Router.
+   > **Figura 3:** Chave de API criada com sucesso no OpenRouter, pronta para conexão no 9Router.
 
 ### 2. Obtendo a Chave de Alta Velocidade no Groq Cloud
 
@@ -279,15 +289,15 @@ A Groq oferece inferência acelerada por chips LPU (Language Processing Units), 
 3. Na seção **API Keys**, clique no botão **Create API Key**.
 4. Atribua o nome identificador `9router-groq-lpu` e confirme.
 
-![Criação da Chave no Groq Cloud](../assets/04_groq_dashboard_keys.png)
+   ![Criação da Chave no Groq Cloud](../assets/04_groq_dashboard_keys.png)
 
-> **Figura 4:** Modal de criação de chave de API no console Groq Cloud.
+   > **Figura 4:** Modal de criação de chave de API no console Groq Cloud.
 
 5. Copie a chave exibida com o prefixo `gsk_` e guarde-a para a configuração do 9Router.
 
-![Gerando a Chave de API no Groq Cloud](../assets/05_groq_obter_api_key.png)
+   ![Gerando a Chave de API no Groq Cloud](../assets/05_groq_obter_api_key.png)
 
-> **Figura 5:** Chave de API da Groq Cloud revelada e copiada com sucesso.
+   > **Figura 5:** Chave de API da Groq Cloud revelada e copiada com sucesso.
 
 ### 3. Obtendo a Chave Direta do Gemini no Google AI Studio
 
@@ -297,15 +307,15 @@ O Google AI Studio fornece chaves de API diretas para a família Gemini, com cot
 2. Clique no botão **Get API key** (ou **Create API key in new project**).
 3. Selecione ou crie um projeto associado à sua conta Google (por exemplo, `meu-projeto-ia-001`).
 
-![Dashboard do Google AI Studio](../assets/06_google_aistudio_dashboard.png)
+   ![Dashboard do Google AI Studio](../assets/06_google_aistudio_dashboard.png)
 
-> **Figura 6:** Seleção do projeto Google Cloud no painel do Google AI Studio para geração de chave.
+   > **Figura 6:** Seleção do projeto Google Cloud no painel do Google AI Studio para geração de chave.
 
 4. Copie a chave gerada (com formato `AQ.` ou `AIzaSy`).
 
-![Obtendo a Chave no Google AI Studio](../assets/07_google_aistudio_obter_api_key.png)
+   ![Obtendo a Chave no Google AI Studio](../assets/07_google_aistudio_obter_api_key.png)
 
-> **Figura 7:** Chave de API gratuita do Gemini no Google AI Studio exibindo a chave real gerada para o projeto.
+   > **Figura 7:** Chave de API gratuita do Gemini no Google AI Studio exibindo a chave real gerada para o projeto.
 
 ### 4. Configurando o Ollama Local como Último Nível da Cascata
 
@@ -325,19 +335,24 @@ O Ollama é o componente local do arsenal. Ele roda no hardware da sua máquina 
 > **Na prática:** o `arsenal-offline` serve para continuidade e para testar disponibilidade, não para conduzir uma sessão real de trabalho. Programar de fato sem internet exige modelo e hardware consideravelmente maiores, o que foge do escopo de uma contingência de 397 MB  -  que é exatamente o tamanho do `qwen2.5-coder:0.5b` que os comandos acima baixam (`docker exec claudegravity-ollama ollama list`, medido em 2026-09-13). Se você apontar a tag `latest` para o `1.5b`, são 986 MB pelo mesmo comando; e a primeira chamada depois de subir o container paga o carregamento na memória, como a seção do Compose mostra com número.
 
 1. O Ollama já está declarado no `docker-compose.yml` deste módulo (seção "Execução Rápida do Gateway com Docker Compose"), então `docker compose up -d` sobe gateway e Ollama juntos. Use o comando avulso abaixo **apenas** se optar por não usar o Compose. Os dois caminhos são excludentes: disputam o mesmo nome de container e gravam em volumes distintos, porque o Compose prefixa o volume com o nome do projeto (`claudegravity_ollama_data`) enquanto o `docker run` cria um `ollama_data` sem prefixo.
+
    ```bash
    docker run -d --name claudegravity-ollama \
      -p 127.0.0.1:11434:11434 \
      -v ollama_data:/root/.ollama \
      ollama/ollama:latest
    ```
+
    A porta é publicada em `127.0.0.1` de propósito, igual ao Compose: um Ollama exposto em todas as interfaces aceita inferência de qualquer máquina da rede local, sem autenticação.
 2. No seu terminal, baixe o modelo especialista em código e configure a tag padrão:
+
    ```bash
    docker exec -it claudegravity-ollama ollama pull qwen2.5-coder:0.5b
    docker exec claudegravity-ollama ollama cp qwen2.5-coder:0.5b qwen2.5-coder:latest
    ```
+
 3. Valide que o serviço local está ativo e respondendo na porta `11434`:
+
    ```bash
    curl -s http://localhost:11434/api/tags
    ```
@@ -364,6 +379,7 @@ A Mistral entra na cascata pelo `codestral-latest`, o modelo de código do prove
 2. Na seção de chaves de API, crie uma nova chave e dê a ela um nome identificador.
 3. Copie o valor gerado  -  como nos demais provedores, ele só é exibido no momento da criação.
 4. Registre a chave no `.env` do módulo:
+
    ```bash
    MISTRAL_API_KEY=sua_chave_aqui
    ```
@@ -413,9 +429,9 @@ O mecanismo central de alta disponibilidade é o **Combo com estratégia Fallbac
 1. No menu lateral, acesse **Combo & Vision Adapter** (`http://localhost:20128/dashboard/combos`).
 2. Clique no botão superior **+ Create Combo**.
 
-![Modal de Criação de Combo no 9Router](../assets/15_9router_create_combo_modal.png)
+   ![Modal de Criação de Combo no 9Router](../assets/15_9router_create_combo_modal.png)
 
-> **Figura 15:** Modal inicial para criação de novo combo virtual no 9Router.
+   > **Figura 15:** Modal inicial para criação de novo combo virtual no 9Router.
 
 3. Preencha os campos obrigatórios:
    * **Combo Name:** Defina o nome como `arsenal-supremo` (sem barras).
@@ -431,9 +447,9 @@ O mecanismo central de alta disponibilidade é o **Combo com estratégia Fallbac
    * **Nível 6:** `mistral/codestral-latest` (Fallback especializado em código)
    * **Nível 7:** `openai-compatible-chat-ollama-local/qwen2.5-coder:latest` (Continuidade local: garante resposta, não conduz a sessão)
 
-![Estrutura da Cascata de Fallback no 9Router](../assets/16_9router_edit_combo_cascade.png)
+   ![Estrutura da Cascata de Fallback no 9Router](../assets/16_9router_edit_combo_cascade.png)
 
-> **Figura 16:** Painel de edição do combo `arsenal-supremo` exibindo a ordem dos modelos na cascata de transição automática.
+   > **Figura 16:** Painel de edição do combo `arsenal-supremo` exibindo a ordem dos modelos na cascata de transição automática.
 
 5. Clique em **Save**. O combo ficará ativo imediatamente no dashboard.
 
@@ -446,7 +462,6 @@ No 9Router, agrupamos os provedores em três perfis complementares, além do `cl
 ![Cascata de Fallback Automático do Combo arsenal-supremo](../assets/17_diagrama_cascata_fallback.png)
 
 > **Figura 17:** Sequência de execução e comutação automática em cascata do combo `arsenal-supremo`, exatamente na ordem provisionada por `src/setup_combos.py`: Gemini 3.8 Flash High -> Gemini 3.7 Flash High -> Gemini 3.6 Flash High -> Cohere North Mini Code (OpenRouter) -> GPT-OSS 120B (Groq LPU) -> Codestral (Mistral) -> Ollama Local.
-
 
 ### Combo 1 - `arsenal-supremo` (Resiliência Máxima)
 
@@ -474,7 +489,9 @@ A cadeia principal para trabalho pesado diário, com os sete níveis listados ac
 Repare que os níveis não estão em ordem de velocidade, e isso é proposital: a cascata é ordenada por **capacidade**, não por latência. O Cohere North Mini Code no nível 4 entrega especialização de sintaxe e código sem custo; os mais rápidos em nuvem ficam abaixo porque servem melhor como rede de contenção rápida do que como motor principal.
 
 ### Combo 2 - `arsenal-rapido` (Iteração e Testes Ágeis)
+
 Projetado para ciclos curtos de teste e revisão de sintaxe, priorizando baixa latência **sem abrir mão de capacidade**:
+
 1. `groq/openai/gpt-oss-120b`
 2. `mistral/codestral-latest`
 3. `ag/gemini-3.7-flash-high`
@@ -483,7 +500,9 @@ Projetado para ciclos curtos de teste e revisão de sintaxe, priorizando baixa l
 > **Por que não colocar o modelo mais rápido no topo?** O `mistral/ministral-3b-latest` foi o mais veloz da rodada em que medimos o catálogo da Mistral (0,35s, contra 0,44s do GPT-OSS 120B naquela mesma rodada). A diferença é de centésimos, e some no ruído: na revalidação de 2026-09-13 o próprio GPT-OSS 120B mediu **0,34s**, abaixo daquele 0,35s. Centésimos são imperceptíveis em um ciclo agêntico  -  o tempo real é dominado pela geração da resposta, não pelo primeiro byte. Um modelo de 3B no topo de um combo que alimenta o Claude Code troca uma diferença invisível por uma perda enorme de capacidade de raciocínio e de chamada de ferramentas. Velocidade só vale quando o resultado presta.
 
 ### Combo 3 - `arsenal-offline` (Continuidade Local)
+
 Para manter o gateway respondendo em conexões instáveis ou ambientes sem tráfego externo:
+
 1. `openai-compatible-chat-ollama-local/qwen2.5-coder:latest`
 
 Use-o para continuidade e verificação de disponibilidade. Como mostramos na seção do Ollama, um modelo local pequeno responde à requisição mas não conduz uma sessão de trabalho do Claude Code.
@@ -614,16 +633,17 @@ volumes:
 ```
 
 > [!NOTE]
+>
 > ### Imagem pública do 9RTKSync no GHCR
+>
 > A imagem oficial `ghcr.io/pathbit/9rtksync` está disponível publicamente. Em 27/11/2026, a consulta anônima confirmou as tags `1.0.4` e `latest` para Linux `amd64` e `arm64`. O Compose pode baixar a imagem oficial sem `docker login`. [Pacote no GHCR](https://github.com/pathbit/9RTKSync/pkgs/container/9rtksync).
 >
 > Para conferir o download separadamente, execute `docker pull ghcr.io/pathbit/9rtksync:1.0.4`. Se receber `unauthorized`, confira a referência efetiva da imagem e o registro usado pela sua configuração. Veja o [diagnóstico de download](../../docs/SOLUCAO_PROBLEMAS_COMUNS.md#-problema-15---unauthorized-ao-baixar-a-imagem-ghcriopathbit9rtksync).
 >
 > O `router-sync` é o sidecar responsável por manter a sessão do provedor. [Diagnóstico de sessão expirada](../../docs/SOLUCAO_TOKEN_EXPIRADO_ANTIGRAVITY.md).
 
-
-
 Seis detalhes de arquitetura essenciais foram incorporados neste manifesto:
+
 1. **Serviço, `container_name` e `hostname` com o mesmo nome:** o nome do **serviço** é o que o DNS interno do Compose resolve; o `container_name` é o que aparece no `docker ps`. Quando divergem, você lê um nome no manifesto e outro no terminal, e perde tempo até perceber que são a mesma coisa. É o padrão dos projetos [9RTKSync](https://github.com/pathbit/9RTKSync), [OmniRTKSync](https://github.com/pathbit/OmniRTKSync) e [LiteLlmRTKSync](https://github.com/pathbit/LiteLlmRTKSync), e é por isso que o `ROUTER_URL` do sidecar aponta para `http://claudegravity-router:20128`. O [Artigo 0002](../../0002_claude_gravity_utilizando_9router/article/ARTICLE.md) detalha a mesma decisão.
 2. **Compatibilidade Multiplataforma (`extra_hosts`):** A diretiva `host.docker.internal:host-gateway` garante que sistemas Linux mapeiem corretamente o gateway de rede para o host, assegurando paridade idêntica entre Linux, macOS e Windows WSL2.
 3. **Streaming Nativo SSE com Ollama Local:** O 9Router consome a API compatível da OpenAI exposta pelo Ollama em `http://claudegravity-ollama:11434/v1` via nós `openai-compatible-*`. Ao contrário da rota proprietária `/api/chat` (que emite `application/x-ndjson`), a rota `/v1/chat/completions` entrega Server-Sent Events (`text/event-stream`), garantindo streaming nativo na inferência local. A diferença entre chamada fria e quente é grande, e aparece na mesma execução do validador: o nível local respondeu em **8,77s** na primeira chamada  -  que carrega o modelo na memória  -  e em **0,05s** na chamada seguinte, alguns segundos depois `[FONTE: src/test_arsenal.py, executado em 2026-09-13; as duas linhas estão no bloco de saída mais adiante]`. Se você medir uma latência alta no nível 7, meça de novo antes de concluir que algo está errado.
@@ -792,12 +812,15 @@ Para garantir que a arquitetura opere de forma previsível em situações advers
 O simulador avalia cinco cenários operacionais e encerra com um resumo explícito de aprovados, falhos e pulados. O código de saída só é zero quando todos os cenários executados passam.
 
 ### 1. Cenário Nominal (Antigravity Autenticado)
+
 Valida a comunicação direta e via combo no modelo primário `ag/gemini-3.8-flash-high`. O 9Router registra a tentativa inicial e o retorno imediato com status HTTP 200 e latência próxima a 1 segundo.
 
 ### 2. Cenário de Rate Limit e Salto Automático (Hop)
+
 Cria um combo de teste temporário no qual o primeiro modelo é apontado para um identificador saturado que responde com erro 429 ou 404. O motor de roteamento do 9Router intercepta o erro através da função `checkFallbackError`, aplica a regra de contingência e comuta para o modelo subsequente da cadeia, entregando a resposta com sucesso HTTP 200 sem interromper a sessão do usuário. A comutação não é instantânea: o gateway ainda aplica sua política de retentativa com espera progressiva antes de desistir de um nível. A requisição que precisou saltar de nível respondeu em **2,01s** de ponta a ponta na execução de 2026-09-13 (3,25s numa execução anterior)  -  o que o leitor percebe é uma resposta um pouco mais lenta, nunca uma sessão interrompida.
 
 ### 3. Cenário de Logout e Token Inválido no Antigravity
+
 Simula a situação em que a conta Google é desconectada ou o token OAuth expira. O script altera temporariamente o token no banco SQLite para uma credencial inválida. Ao tentar acessar diretamente o modelo deslogado, o gateway barra a chamada com o status esperado HTTP 503 / 401 (`[AUTH] HTTP 401`). Em combos com rotas alternativas, o 9Router salta para o próximo provedor disponível da lista.
 
 ### 4. Cenário de Auto-Cura e Restauração
@@ -807,6 +830,7 @@ Simula a situação em que a conta Google é desconectada ou o token OAuth expir
 Aciona o utilitário `sync_antigravity_token.py`, que renova o access token via Google OAuth e restabelece a conexão primária. O script limpa quaisquer travas residuais de rate limit e dispara uma nova requisição, confirmando que o canal com o Gemini 3.8 Flash High volta a responder instantaneamente.
 
 ### 5. Cenário de Execução Real no Claude Code CLI
+
 Executa uma chamada direta através do binário oficial da CLI (`claude -p ... --model arsenal-supremo --dangerously-skip-permissions`), provando que a integração com o terminal de desenvolvimento do engenheiro está 100% funcional. Quando o binário `claude` não está instalado na máquina, o cenário é registrado como **pulado**, e não como aprovado.
 
 Ao final, o script restaura as credenciais originais do Antigravity e confere se a restauração realmente foi aplicada, avisando explicitamente caso o estado divirja do backup.
@@ -904,6 +928,7 @@ Sem as chaves de provedor, o `setup_combos.py` pula a conexão correspondente e 
 <a id="passo-obrigatório-copie-o-example-antes-de-começar-os-testes"></a>
 
 > ### Passo Obrigatório - Copie o `.example` ANTES de Começar os Testes
+>
 > Este repositório versiona **apenas** o template terminado em `.example`. O arquivo ativo - o que carrega a sua credencial do gateway - é gerado por você e fica fora do Git pelo `.gitignore`. Em um clone novo ele simplesmente não existe.
 >
 > Faça a cópia **antes** de qualquer outro passo:
@@ -923,7 +948,6 @@ Sem as chaves de provedor, o `setup_combos.py` pula a conexão correspondente e 
 >
 > **Na sessão, no menu `/model`, use `s` - nunca Enter.** O Enter salva a escolha como padrão no seu `~/.claude/settings.json` global.
 
-
 Ele fica em `examples/.claude/settings.local.json`, isolado do restante do repositório  -  por isso não interfere no projeto em que você estiver trabalhando. É versionado apenas na forma `.example`; a cópia ativa fica fora do controle de versão.
 
 É a configuração do projeto, compartilhável com o time: modelo padrão, papéis de modelo, `modelPicker`, `modelOverrides`, permissões e variáveis de ambiente.
@@ -931,7 +955,6 @@ Ele fica em `examples/.claude/settings.local.json`, isolado do restante do repos
 **Por que `settings.local.json` e não `settings.json`.** O Claude Code lê os dois arquivos em um checkout: o `.claude/settings.json` existe para configuração **compartilhada do time**, comitada no repositório, e o `.claude/settings.local.json` para o que é **específico da sua máquina** e não pode ir para o Git - uma chave pessoal, um caminho local. Nossa configuração cai inteiramente na segunda categoria: ela carrega a credencial do gateway. Um `settings.json` commitado redirecionaria o harness de qualquer pessoa que clonasse o repositório para um gateway que ela não tem. Por isso versionamos apenas o template `.example` e deixamos a cópia ativa protegida pelo `.gitignore`.
 
 Uma ressalva que vale para os dois nomes: nenhum deles faz o menu `/model` customizado funcionar. O bloco `modelPicker` não é lido de um checkout de projeto - só de *managed settings*, do arquivo global do usuário ou de um arquivo passado com `--settings`. Por isso a sessão é sempre iniciada com `claude --settings .claude/settings.local.json`.
-
 
 <a id="a-prova-no-fio-os-modelos-da-anthropic-realmente-somem"></a>
 
@@ -968,16 +991,19 @@ A sonda também registra os cabeçalhos: em todas as 24 requisições a credenci
 
 > **Por que isto é mais forte do que um print do menu `/model`.** Uma captura de tela mostra o que a interface desenhou; a sonda mostra o que o processo enviou. São coisas diferentes, e só a segunda responde "meus dados foram para a Anthropic?".
 
-
 > [!IMPORTANT]
 <a id="passo-obrigatório-cópia-do-arquivo-antes-dos-testes"></a>
 
 > ### Passo Obrigatório - Cópia do Arquivo antes dos Testes
+>
 > Antes de abrir o Claude Code ou rodar qualquer teste:
+>
 > 1. Copie o template para o arquivo ativo:
+>
 >    ```bash
 >    cp examples/.claude/settings.local.json.example examples/.claude/settings.local.json
 >    ```
+>
 > 2. Substitua `sk-sua-chave-do-9router` pelo token real gerado pelo 9Router (o mesmo gravado em `ANTHROPIC_API_KEY` no seu `.env`).
 > 3. Certifique-se de que o container do 9Router está rodando em `http://localhost:20128`.
 
@@ -1034,8 +1060,8 @@ Duas decisões deixam este projeto imune a esse estado:
    claude --settings .claude/settings.local.json
    ```
 
-   A flag é [documentada](https://code.claude.com/docs/en/settings#change-a-setting-for-one-session) e aplica o arquivo **antes** de qualquer outro escopo de configuração. 
-   
+   A flag é [documentada](https://code.claude.com/docs/en/settings#change-a-setting-for-one-session) e aplica o arquivo **antes** de qualquer outro escopo de configuração.
+
    Por que recomendamos subir **sempre** com `--settings .claude/settings.local.json` em todas as sessões:
    * **Configuração explícita da sessão:** reduz dependência de valores globais, mas não remove a precedência dos demais escopos nem cria isolamento de processo.
    * **Exibição Estrita do `modelPicker` sem Modelos Anthropic:** No binário da CLI (v2.1.x), o bloco `modelPicker` é ignorado em checkouts locais quando chamado apenas como `claude`. Ao invocar com `claude --settings .claude/settings.local.json`, a CLI honra integralmente o `replaceBuiltInOptions: true`, exibindo exclusivamente os seus modelos e combos virtuais do 9Router e ocultando os modelos Anthropic.
@@ -1150,6 +1176,7 @@ O que **não** dá para evitar por configuração de projeto: a escolha de tema 
 ```
 
 > [!IMPORTANT]
+>
 > ### Por que o Advisor fica desligado (`"CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1"`)
 >
 > Não é economia nem esquecimento: **o advisor não funciona com nenhum modelo servido fora da API da Anthropic, e ligá-lo derruba a sessão.** Ele é uma *server tool* executada pelo servidor da Anthropic; um gateway ou provedor alternativo recebe um tipo de ferramenta que não conhece e rejeita a requisição inteira. Nenhuma outra chave (`advisorModel`, `modelOverrides`, papéis `ANTHROPIC_DEFAULT_*_MODEL`) contorna isso: elas só escolhem **qual** modelo entra na ferramenta, não **quem** a executa. Por isso `"CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1"` está em **todos** os arquivos deste artigo. O mecanismo, o erro exato devolvido pelo DeepSeek e o motivo do menu `/advisor` duplicar linhas estão no aviso `[!CAUTION]` da seção [Três blocos que merecem explicação](#três-blocos-que-merecem-explicação-modelpicker-behavesas-e-o-advisor), mais abaixo.
@@ -1195,17 +1222,18 @@ sua rotina despacha subagentes, é o Opus que domina o seu consumo, não o model
 Os três estão no `settings.local.json` acima. Nenhum deles exige um `settings.local.json`; a razão está na seção
 [O arquivo de configuração do Claude Code](#o-arquivo-de-configuração-do-claude-code).
 
-- **`modelPicker`** popula o menu `/model`. Com **`replaceBuiltInOptions` em `true`**, suas entradas
+* **`modelPicker`** popula o menu `/model`. Com **`replaceBuiltInOptions` em `true`**, suas entradas
   **substituem** a lista nativa em vez de somar a ela: o menu passa a oferecer apenas os seus combos,
   e não há como selecionar por engano um modelo que o seu gateway não serve. Vale a ressalva da seção
   [O arquivo de configuração do Claude Code](#o-arquivo-de-configuração-do-claude-code): no checkout do projeto o bloco é ignorado; ele só vale em `~/.claude/settings.json` ou via `--settings`.
-- **`behavesAs`** em cada linha diz à CLI qual modelo conhecido serve de referência de capacidade
+* **`behavesAs`** em cada linha diz à CLI qual modelo conhecido serve de referência de capacidade
   para aquele combo. Mapeamos com `"claude-sonnet-4-6"` para evitar que a verificação de direitos de conta (`Lbn`)
   da CLI filtre ou oculte os modelos caso sua conta local Anthropic não possua assinatura com cota de Opus liberada.
-- **Advisor desligado** com `"CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1"` no bloco `env`. O advisor é uma
+* **Advisor desligado** com `"CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1"` no bloco `env`. O advisor é uma
   *server tool* executada pela API da Anthropic, e nenhum gateway a implementa; o detalhe está no aviso abaixo.
 
 > [!CAUTION]
+>
 > ### O Advisor (`/advisor`) não funciona com modelos de terceiros
 >
 > O advisor **não é uma chamada extra feita pela CLI**. Ele é uma *server tool* da API da Anthropic: a cada requisição, o Claude Code acrescenta ao array `tools` um bloco `{"type": "advisor_20260301", "name": "advisor", "model": "<modelo escolhido>"}`, e é o **servidor da Anthropic** que decide quando consultar o modelo revisor, executa a consulta e devolve o resultado em blocos `advisor_result`. A [documentação oficial](https://code.claude.com/docs/en/advisor) é explícita: *"the advisor runs server-side on Anthropic's infrastructure as a server tool"* e *"requires the Anthropic API"*.
@@ -1244,11 +1272,11 @@ O passo 2 é o que dá segurança de verdade: ele não se contenta em ver o comb
 
 O artigo disponibiliza uma malha resiliente completa de infraestrutura e execução que entrega:
 
-- orquestração unificada via Docker Compose com 9Router e Ollama para contingência offline;
-- provisionamento automatizado de combos no banco de dados SQLite sem necessidade de cliques manuais;
-- suíte de testes de resiliência com 5 cenários reais (operação nominal, salto de rate limit, erro 401, auto-cura e execução no CLI);
-- ambiente prático e isolado (`examples/`) com configurações prontas do Claude Code (`.claude/`) e script de teste (`sample_task.py`);
-- launcher dedicado em Python (`arsenal_launcher.py`) para execução direta do Claude Code no sandbox de exemplos.
+* orquestração unificada via Docker Compose com 9Router e Ollama para contingência offline;
+* provisionamento automatizado de combos no banco de dados SQLite sem necessidade de cliques manuais;
+* suíte de testes de resiliência com 5 cenários reais (operação nominal, salto de rate limit, erro 401, auto-cura e execução no CLI);
+* ambiente prático e isolado (`examples/`) com configurações prontas do Claude Code (`.claude/`) e script de teste (`sample_task.py`);
+* launcher dedicado em Python (`arsenal_launcher.py`) para execução direta do Claude Code no sandbox de exemplos.
 
 **Opção 1** Execute o ambiente e a suíte de testes de resiliência localmente pelo terminal.
 
@@ -1263,9 +1291,10 @@ O artigo disponibiliza uma malha resiliente completa de infraestrutura e execuç
 Antes de rodar os scripts de provisionamento e iniciar a cascata com o Claude Code, configure os seguintes componentes na sua máquina:
 
 1. **Python 3.10 ou superior (testes desta revisão: ambiente local disponível):**
-   - Recomendamos a versão oficial: [Python 3.14.7](https://www.python.org/downloads/) (pacote instalador macOS).
-   - Verifique com `python3 --version`. Se necessário, instale via pacote oficial [Python 3.14.7](https://www.python.org/downloads/) ou `brew install python` (macOS), `sudo apt install python3 python3-venv python3-pip` (Linux) ou `winget install Python.Python.3.14` (Windows).
-   - Crie o ambiente virtual e instale o ambiente (o módulo roda só com a biblioteca padrão do Python):
+   * Recomendamos a versão oficial: [Python 3.14.7](https://www.python.org/downloads/) (pacote instalador macOS).
+   * Verifique com `python3 --version`. Se necessário, instale via pacote oficial [Python 3.14.7](https://www.python.org/downloads/) ou `brew install python` (macOS), `sudo apt install python3 python3-venv python3-pip` (Linux) ou `winget install Python.Python.3.14` (Windows).
+   * Crie o ambiente virtual e instale o ambiente (o módulo roda só com a biblioteca padrão do Python):
+
      ```bash
      python3 -m venv .venv
      source .venv/bin/activate  # No Windows: .venv\Scripts\Activate.ps1
@@ -1273,22 +1302,24 @@ Antes de rodar os scripts de provisionamento e iniciar a cascata com o Claude Co
      ```
 
 2. **Docker e Docker Compose:**
-   - Necessário para executar os serviços do 9Router e do Ollama local em containers. Instale via Docker Desktop (macOS/Windows) ou script oficial no Linux (`curl -fsSL https://get.docker.com | sh`).
-   - Garanta que os containers estejam em execução com `docker compose up -d`.
+   * Necessário para executar os serviços do 9Router e do Ollama local em containers. Instale via Docker Desktop (macOS/Windows) ou script oficial no Linux (`curl -fsSL https://get.docker.com | sh`).
+   * Garanta que os containers estejam em execução com `docker compose up -d`.
 
 3. **Node.js e Claude Code CLI:**
-   - Instale Node.js 18+ e a ferramenta oficial da Anthropic globalmente:
+   * Instale Node.js 18+ e a ferramenta oficial da Anthropic globalmente:
+
      ```bash
      npm install -g @anthropic-ai/claude-code
      ```
-   - Verifique com `claude --version`.
+
+   * Verifique com `claude --version`.
 
 4. **Credenciais e Chaves Gratuitas:**
-   - **OpenRouter:** Obtenha sua API Key em [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) e configure limite financeiro de `$0.00` para restringir chamadas apenas aos modelos gratuitos (`:free`).
-   - **Groq Cloud:** Obtenha sua chave gratuita com prefixo `gsk_...` em [console.groq.com/keys](https://console.groq.com/keys).
-   - **Google AI Studio:** Obtenha sua chave gratuita em [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
-   - **Mistral AI:** Obtenha sua chave gratuita em [console.mistral.ai/api-keys](https://console.mistral.ai/api-keys).
-   - **Ollama Local:** Não exige chave externa, sendo executado diretamente no container local via Docker Compose.
+   * **OpenRouter:** Obtenha sua API Key em [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) e configure limite financeiro de `$0.00` para restringir chamadas apenas aos modelos gratuitos (`:free`).
+   * **Groq Cloud:** Obtenha sua chave gratuita com prefixo `gsk_...` em [console.groq.com/keys](https://console.groq.com/keys).
+   * **Google AI Studio:** Obtenha sua chave gratuita em [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
+   * **Mistral AI:** Obtenha sua chave gratuita em [console.mistral.ai/api-keys](https://console.mistral.ai/api-keys).
+   * **Ollama Local:** Não exige chave externa, sendo executado diretamente no container local via Docker Compose.
 
 ### Executando os Scripts de Provisionamento e Teste
 
@@ -1343,7 +1374,9 @@ claude --dangerously-skip-permissions --model arsenal-supremo
 > **Figura 22:** Sessão do Claude Code operando sob o combo `arsenal-supremo`, roteando via 9Router com zero custo de inferência. A resposta do modelo (*"Claude Code conectado via Arsenal Supremo!"*) confirma que a cascata respondeu.
 
 > [!NOTE]
+>
 > ### As Duas Linhas Antes da Resposta São Esperadas
+>
 > A captura mostra dois avisos que assustam quem vê pela primeira vez, e nenhum dos dois é falha:
 >
 > ```text
@@ -1418,16 +1451,16 @@ Quem precisa disso põe um segundo proxy na frente - o LiteLLM trata o 9Router c
 
 ## Referências Técnicas
 
-- [9Router GitHub Repository](https://github.com/decolua/9router)
-- [9RTKSync: 9Router Universal Token & Connection Synchronizer](https://github.com/pathbit/9RTKSync)
-- [OmniRTKSync: OmniRoute Universal Token & Connection Synchronizer](https://github.com/pathbit/OmniRTKSync)
-- [OmniRoute Gateway Repository](https://github.com/diegosouzapw/OmniRoute)
-- [Claude Code Settings & Permissions Official Guide](https://code.claude.com/docs/en/settings)
-- [Anthropic Messages API Reference](https://docs.anthropic.com/en/api/messages)
-- [Groq Cloud Documentation](https://console.groq.com/docs)
-- [Google AI Studio Gemini API Documentation](https://ai.google.dev/gemini-api/docs)
-- [OpenRouter Models Catalog](https://openrouter.ai/models)
-- [Ollama Open Source LLM Runner](https://ollama.com)
+* [9Router GitHub Repository](https://github.com/decolua/9router)
+* [9RTKSync: 9Router Universal Token & Connection Synchronizer](https://github.com/pathbit/9RTKSync)
+* [OmniRTKSync: OmniRoute Universal Token & Connection Synchronizer](https://github.com/pathbit/OmniRTKSync)
+* [OmniRoute Gateway Repository](https://github.com/diegosouzapw/OmniRoute)
+* [Claude Code Settings & Permissions Official Guide](https://code.claude.com/docs/en/settings)
+* [Anthropic Messages API Reference](https://docs.anthropic.com/en/api/messages)
+* [Groq Cloud Documentation](https://console.groq.com/docs)
+* [Google AI Studio Gemini API Documentation](https://ai.google.dev/gemini-api/docs)
+* [OpenRouter Models Catalog](https://openrouter.ai/models)
+* [Ollama Open Source LLM Runner](https://ollama.com)
 
 ---
 

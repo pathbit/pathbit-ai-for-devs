@@ -1,12 +1,12 @@
 # Verify a DeepSeek or OrcaRouter connection in stages
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · **English** · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/article/ARTICLE_LINKEDIN.md) · **English** · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/article/ARTICLE_LINKEDIN.es.md)
 
 An API key, a model ID, and a base URL describe a route. Three small checks establish how that route behaves in your terminal.
 
 ## Prerequisites
 
-See the official installation links in the [module guide](../README.en.md).
+See the official installation links in the [module guide](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/README.en.md).
 
 ## Distinguish template checks from live evidence
 
@@ -18,13 +18,13 @@ Keep the credential in the ignored local copy and verify the model ID received b
 
 ### Option 1. Follow the module guide
 
-[module guide](../README.en.md)
+[module guide](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/README.en.md)
 
 ### Option 2. Try the isolated example
 
-[practical example](../examples/README.en.md)
+[practical example](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/examples/README.en.md)
 
-[Full article](ARTICLE.en.md)
+[Full article](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0004_deepclaude_alternativa_ao_claudegravity/article/ARTICLE.en.md)
 
 ### How to verify the result
 

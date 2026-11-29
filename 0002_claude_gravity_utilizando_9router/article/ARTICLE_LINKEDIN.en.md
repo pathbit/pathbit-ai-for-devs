@@ -1,12 +1,12 @@
 # Trace a coding request through an inference gateway
 
-[Português (Brasil)](ARTICLE_LINKEDIN.md) · **English** · [Español](ARTICLE_LINKEDIN.es.md)
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0002_claude_gravity_utilizando_9router/article/ARTICLE_LINKEDIN.md) · **English** · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0002_claude_gravity_utilizando_9router/article/ARTICLE_LINKEDIN.es.md)
 
 A model listed by a gateway can still fail when a coding client starts streaming or requests a tool. The updated ClaudeGravity article separates evidence from the client, gateway, and provider.
 
 ## Prerequisites
 
-See the official installation links in the [module guide](../README.en.md).
+See the official installation links in the [module guide](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0002_claude_gravity_utilizando_9router/README.en.md).
 
 ## Check permission, route, and behavior
 
@@ -18,13 +18,13 @@ The original Antigravity login integration is historical. Google directs third-p
 
 ### Option 1. Follow the module guide
 
-[module guide](../README.en.md)
+[module guide](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0002_claude_gravity_utilizando_9router/README.en.md)
 
 ### Option 2. Try the isolated example
 
-[practical example](../examples/README.en.md)
+[practical example](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0002_claude_gravity_utilizando_9router/examples/README.en.md)
 
-[Full article](ARTICLE.en.md)
+[Full article](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0002_claude_gravity_utilizando_9router/article/ARTICLE.en.md)
 
 ### How to verify the result
 

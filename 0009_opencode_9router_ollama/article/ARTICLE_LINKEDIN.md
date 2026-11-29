@@ -1,6 +1,6 @@
 # O OpenCode respondeu. Como você conferiria qual servidor recebeu o pedido?
 
-![Fluxo entre a seleção de modelo no OpenCode e a confirmação no servidor](../assets/01_roteamento_modelos.png)
+![Fluxo entre a seleção de modelo no OpenCode e a confirmação no servidor](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0009_opencode_9router_ollama/assets/01_roteamento_modelos.png)
 
 Configurei duas saídas no mesmo cliente. Uma representava um combo do 9Router, a outra um Ollama local. Se eu perguntasse ao modelo “qual modelo é você?”, receberia uma frase. Eu precisava saber por qual endpoint passou a requisição antes de decidir se podia anexar um arquivo do projeto.
 
@@ -17,7 +17,7 @@ Usei uma sonda HTTP local. Ela reconhece dois prefixos compatíveis com a API us
 
 O `opencode.json` do exercício usa o adaptador compatível para ambas as entradas. O `baseURL` e o modelo disponível mudam em cada uma. A configuração funciona em um diretório temporário. O pedido da execução foi a mesma frase para as duas rotas, sem arquivos do Agregador.
 
-![Recibos fixos esperados no exercício do OpenCode](../assets/02_respostas_cli.png)
+![Recibos fixos esperados no exercício do OpenCode](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0009_opencode_9router_ollama/assets/02_respostas_cli.png)
 
 O terminal do servidor também registrou os caminhos das duas chamadas. A combinação verificar caminho mais corpo é importante. Uma sonda que devolve `200` antes de olhar o modelo aceitaria a tag local na rota do gateway. Uma frase que parece correta também não demonstraria que o gateway selecionou determinado membro do combo.
 
@@ -25,7 +25,7 @@ O terminal do servidor também registrou os caminhos das duas chamadas. A combin
 
 O próximo teste foi enviar deliberadamente três pedidos à mesma sonda. O primeiro usou `pathbit-code` na rota do gateway e recebeu `200`. O segundo manteve o caminho e enviou `qwen2.5-coder:7b`, que recebeu `400` com o nome esperado. O terceiro colocou o modelo certo em um caminho inválido e recebeu `404`. Os casos negativos deixam mais claro por que os dois recibos anteriores significam alguma coisa.
 
-![Teste da mesma sonda com três resultados HTTP distintos](../assets/04_controles_sonda.png)
+![Teste da mesma sonda com três resultados HTTP distintos](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0009_opencode_9router_ollama/assets/04_controles_sonda.png)
 
 Quem mantém o cliente pode usar os três resultados como uma tabela de diagnóstico. Se o caminho chegou ao servidor e o corpo diverge, procure o identificador selecionado e a entrada de configuração. Se o servidor recusa o caminho, revise a base que o cliente usou antes de trocar nomes de modelo. Se o serviço gerou texto mas a interface não exibiu, verifique a camada de streaming e a compatibilidade do adaptador. Cada hipótese pede observar uma parte diferente da chamada.
 
