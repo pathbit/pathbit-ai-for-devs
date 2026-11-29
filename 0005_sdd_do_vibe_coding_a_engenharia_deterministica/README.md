@@ -1,6 +1,8 @@
 # 0005 - Do Vibe Coding à Engenharia Determinística usando Spec-Driven Development (SDD) no Claude Code
 
-Nos módulos anteriores desta série, resolvemos toda a infraestrutura operacional: acesso irrestrito ao Antigravity, roteamento de modelos no Claude Code, malha de fallback e alternativas de baixo custo. Com o ambiente de alta performance estabelecido, a pergunta central muda de figura: o que você entrega ao agente para ele construir?
+**Português (Brasil)** · [English](README.en.md) · [Español](README.es.md)
+
+Os módulos anteriores tratam de permissões, roteamento e fallback. Este laboratório estuda a próxima decisão: que especificação você entrega à equipe e quais verificações demonstram que o resultado atende ao contrato?
 
 Este módulo apresenta o **Spec Driven Development (SDD)**, a disciplina de escrever a especificação antes do código e tratá-la como a fonte primária da verdade do projeto. O código passa a ser um artefato estritamente derivado dela, e o agente deixa de adivinhar o que você queria dizer por telepatia.
 
@@ -25,28 +27,55 @@ Este módulo apresenta o **Spec Driven Development (SDD)**, a disciplina de escr
 | `assets/` | Diagramas conceituais em PNG de alta resolução acompanhados de seus respectivos briefs em Markdown e fontes HTML |
 | `tests/` | Suíte de testes automatizados cobrindo os critérios de aceite das specs 01 a 06 |
 
-## Como rodar o produto (Agregador de Notícias)
+## Pré-requisitos obrigatórios
 
-Use Node.js 22 e execute os comandos dentro deste módulo.
+Instale [Node.js 22 com npm](https://nodejs.org/en/download/archive/v22.23.1). O Agregador usa a dependência nativa `better-sqlite3`. O modo local de resumo e os testes usam dados de exemplo.
 
-1. Instale as dependências:
-   ```bash
-   npm ci
-   ```
-2. Execute a suíte de testes automatizados:
-   ```bash
-   npm test
-   ```
-3. Inicie o servidor da aplicação:
-   ```bash
-   npm start
-   ```
-4. Acesse o dashboard interativo no navegador:
-   - **URL:** [http://localhost:3005](http://localhost:3005)
-   - **API de Artigos:** [http://localhost:3005/artigos](http://localhost:3005/artigos)
-   - **Digest Diário:** [http://localhost:3005/digest/hoje](http://localhost:3005/digest/hoje)
+Se a instalação precisar compilar o módulo nativo, siga os [pré-requisitos do node-gyp para seu sistema](https://github.com/nodejs/node-gyp#installation).
+
+## Início rápido com o Agregador de Notícias
+
+Abra um novo terminal na raiz do repositório e siga o bloco correspondente. Os testes usam um banco em memória.
+
+```sh
+cd 0005_sdd_do_vibe_coding_a_engenharia_deterministica
+node --version
+npm ci
+npm test
+```
+
+No PowerShell, defina `NODE_ENV` antes de executar o test runner do Node.
+
+```powershell
+cd 0005_sdd_do_vibe_coding_a_engenharia_deterministica
+node --version
+npm ci
+$env:NODE_ENV = 'test'
+node --test
+Remove-Item Env:NODE_ENV
+```
+
+O resultado esperado é **9 testes aprovados e zero falhas**. Com os testes aprovados, inicie o servidor.
+
+```sh
+npm start
+```
+
+Após `npm start`, abra o [dashboard](http://127.0.0.1:3005/) ou consulte a [API de artigos](http://127.0.0.1:3005/artigos). Em um banco novo, `/artigos` retorna HTTP `200` e `[]`. Use `Ctrl+C` para encerrar.
 
 O processo escuta em `127.0.0.1` por padrão. Ajuste `HOST`, `PORT` e `DATABASE_PATH` no `.env` para um ambiente controlado. Se quiser usar um provedor de resumo, defina `ANTHROPIC_BASE_URL`, `AI_MODEL` e a credencial quando necessária. A API Anthropic direta usa `ANTHROPIC_API_KEY`. Um gateway que exige Bearer usa `ANTHROPIC_AUTH_TOKEN`. Com essas variáveis vazias, o resumo usa o fallback local.
+
+O [artigo 0006](../0006_openspec_claude_code/article/ARTICLE.md) usa uma cópia descartável do Agregador para elaborar e verificar a exportação CSV de favoritos com OpenSpec.
+
+### Usar pnpm ou Yarn em uma cópia do laboratório
+
+O `package-lock.json` é a referência dos testes do repositório. Separe uma cópia por gerenciador ao experimentar os fluxos abaixo. O `better-sqlite3` precisa preparar seu módulo nativo durante a instalação. [Instalação travada com npm ci](https://docs.npmjs.com/cli/npm-ci/)
+
+**[pnpm 10](https://pnpm.io/10.x/installation).** Na cópia, adicione `onlyBuiltDependencies: [better-sqlite3]` ao `pnpm-workspace.yaml`. Execute `pnpm import`, `pnpm install --frozen-lockfile` e `pnpm test`. [Importação do lockfile](https://pnpm.io/10.x/cli/import) · [Permissão por dependência](https://pnpm.io/10.x/settings#onlybuiltdependencies)
+
+**[Yarn 4](https://yarnpkg.com/getting-started/install).** Na cópia, defina `nodeLinker: node-modules` e `enableScripts: false` no `.yarnrc.yml`. Adicione `"dependenciesMeta": {"better-sqlite3": {"built": true}}` ao objeto raiz do `package.json`. Execute `yarn install` para criar o lockfile, `yarn install --immutable` para conferi-lo e `yarn test`. [Configuração do Yarn](https://yarnpkg.com/configuration/yarnrc#nodeLinker) · [Permissão por dependência](https://yarnpkg.com/configuration/manifest#dependenciesMeta.built)
+
+No PowerShell, após instalar com seu gerenciador, execute as três linhas do bloco de teste que definem `NODE_ENV`, rodam `node --test` e removem a variável.
 
 > Sobre as imagens: os diagramas em `assets/` seguem rigorosamente a paleta de cores e o padrão editorial sóbrio dos módulos anteriores. Cada imagem conta com um brief descritivo em arquivo `.md` contendo seu conteúdo semântico, dimensões e instruções de geração.
 

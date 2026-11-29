@@ -1,5 +1,9 @@
 # ClaudeGravity e o Roteamento de Modelos Gemini no Claude Code via 9Router
 
+**Português (Brasil)** · [English](ARTICLE.en.md) · [Español](ARTICLE.es.md)
+
+> **Integração histórica.** O Google informa que usar o login do Antigravity para acessar o serviço por software ou gateways de terceiros viola os termos do produto. Para agentes de código externos que usam Gemini, use uma credencial da API do Google AI Studio ou do Gemini Enterprise de acordo com seu ambiente. Os resultados deste artigo registram a integração na época do teste. [Perguntas frequentes do Google Antigravity](https://antigravity.google/docs/faq) · [Documentação da API Gemini](https://ai.google.dev/gemini-api/docs)
+
 ![Capa do Artigo - ClaudeGravity](../assets/00_cover_claudegravity.png)
 
 Todo desenvolvedor que já usou o **Claude Code** em projetos de verdade sabe que ele é, atualmente, um dos melhores *harnesses* de desenvolvimento autônomo do mercado. A capacidade de navegar na árvore de arquivos, inspecionar código com LSP, disparar comandos bash, acionar subagentes em paralelo e iterar sobre correções de testes coloca a CLI da Anthropic em uma classe própria.
@@ -10,9 +14,13 @@ Do outro lado da mesa, temos o **Google Antigravity (Google AI Pro)**: uma das i
 
 A comunidade de engenharia já provou o valor de desacoplar o harness do provedor quando criou o movimento *DeepClaude* (Claude Code operando com modelos DeepSeek). Agora, levamos essa ideia ao nível de engenharia profissional: apresentamos o **ClaudeGravity**, arquitetura que une o harness do Claude Code com o poder dos modelos Gemini da sua conta Google AI Pro, orquestrado através do gateway inteligente **9Router**.
 
-E o melhor: **sem pagar tokens adicionais na API do Google AI Studio**. Você utiliza legitimamente a capacidade computacional da assinatura que você já possui.
+O estudo mostra como um gateway traduz protocolos, expõe um catálogo e concentra diagnósticos de disponibilidade. O acesso por login de consumidor descrito na época deve ser lido como registro histórico. Use as APIs oficiais citadas acima ao montar uma integração nova.
 
-> Caso você ainda não tenha configurado o seu ambiente Google Antigravity para autonomia total e sem confirmações manuais, recomendamos iniciar pelo [Artigo 0001 - Google Antigravity com Acesso Total Irrestrito e sem Interrupções](../../0001_antigravity_acesso_total_irrestrito/article/ARTICLE.md), no qual cobrimos o destravamento do motor Agent 2.0 e da CLI `agy`.
+## Pré-requisitos obrigatórios
+
+[Docker com Compose v2](https://docs.docker.com/compose/install/) para o ambiente local e [Python 3.10+](https://www.python.org/downloads/) para os diagnósticos.
+
+[Instalação e configuração do laboratório](../README.md)
 
 ## Como ler este laboratório sem confundir catálogo e garantia
 
@@ -22,10 +30,7 @@ prova que sejam nomes públicos oficiais da API Gemini ou que todo leitor
 tenha o mesmo catálogo. Confira catálogo, permissões e uma inferência antes
 de copiar a configuração. Janela e limite de saída são específicos do modelo.
 
-“Sem custo adicional de API” refere-se ao acesso permitido pela conexão e
-assinatura utilizadas, não a gratuidade ilimitada: cotas, termos, bloqueios e
-alterações comerciais continuam aplicáveis. Renovar OAuth não impede
-revogação, indisponibilidade ou expiração da autorização de refresh.
+Cotas, regras comerciais e disponibilidade variam conforme o provedor. O catálogo histórico não informa os preços de uma API oficial. Renovação de OAuth também está sujeita a revogação, indisponibilidade e expiração da autorização de refresh.
 
 Messages API aceita chamadas comuns e streaming; **SSE é o formato de
 streaming**, não uma API diferente. A sonda `prova_no_fio.py` comprova modelos
@@ -500,8 +505,10 @@ Não há chave de provedor externo neste artigo: a autenticação com o Google a
 #### O arquivo de configuração do Claude Code
 
 > [!IMPORTANT]
-> ### Passo Obrigatório: Copie o `.example` ANTES de Começar os Testes
-> Este repositório versiona **apenas** o template terminado em `.example`. O arquivo ativo — o que carrega a sua credencial do gateway — é gerado por você e fica fora do Git pelo `.gitignore`. Em um clone novo ele simplesmente não existe.
+<a id="passo-obrigatório-copie-o-example-antes-de-começar-os-testes"></a>
+
+> ### Passo Obrigatório - Copie o `.example` ANTES de Começar os Testes
+> Este repositório versiona **apenas** o template terminado em `.example`. O arquivo ativo - o que carrega a sua credencial do gateway - é gerado por você e fica fora do Git pelo `.gitignore`. Em um clone novo ele simplesmente não existe.
 >
 > Faça a cópia **antes** de qualquer outro passo:
 >
@@ -518,19 +525,21 @@ Não há chave de provedor externo neste artigo: a autenticação com o Google a
 >
 > Pular esse passo produz dois sintomas que parecem outra coisa: `Settings file not found` ao usar `--settings`, ou a tela de login da Anthropic (a CLI descarta um JSON inválido em silêncio e, sem `ANTHROPIC_BASE_URL`, cai no fluxo oficial).
 >
-> **Na sessão, no menu `/model`, use `s` — nunca Enter.** O Enter salva a escolha como padrão no seu `~/.claude/settings.json` global.
+> **Na sessão, no menu `/model`, use `s` - nunca Enter.** O Enter salva a escolha como padrão no seu `~/.claude/settings.json` global.
 
 
 Ele fica em `examples/.claude/settings.local.json`, isolado do restante do repositório  -  por isso não interfere no projeto em que você estiver trabalhando. É versionado apenas na forma `.example`; a cópia ativa fica fora do controle de versão.
 
 O template reúne tudo o que a sessão precisa: modelo padrão, os quatro papéis, `modelPicker`, `modelOverrides`, permissões e `env`. O que é compartilhado com o time é o **template**; a cópia ativa é pessoal, porque carrega a sua credencial.
 
-**Por que `settings.local.json` e não `settings.json`.** O Claude Code lê os dois arquivos em um checkout: o `.claude/settings.json` existe para configuração **compartilhada do time**, comitada no repositório, e o `.claude/settings.local.json` para o que é **específico da sua máquina** e não pode ir para o Git — uma chave pessoal, um caminho local. Nossa configuração cai inteiramente na segunda categoria: ela carrega a credencial do gateway. Um `settings.json` commitado redirecionaria o harness de qualquer pessoa que clonasse o repositório para um gateway que ela não tem. Por isso versionamos apenas o template `.example` e deixamos a cópia ativa protegida pelo `.gitignore`.
+**Por que `settings.local.json` e não `settings.json`.** O Claude Code lê os dois arquivos em um checkout: o `.claude/settings.json` existe para configuração **compartilhada do time**, comitada no repositório, e o `.claude/settings.local.json` para o que é **específico da sua máquina** e não pode ir para o Git - uma chave pessoal, um caminho local. Nossa configuração cai inteiramente na segunda categoria: ela carrega a credencial do gateway. Um `settings.json` commitado redirecionaria o harness de qualquer pessoa que clonasse o repositório para um gateway que ela não tem. Por isso versionamos apenas o template `.example` e deixamos a cópia ativa protegida pelo `.gitignore`.
 
-Uma ressalva que vale para os dois nomes: nenhum deles faz o menu `/model` customizado funcionar. O bloco `modelPicker` não é lido de um checkout de projeto — só de *managed settings*, do arquivo global do usuário ou de um arquivo passado com `--settings`. Por isso a sessão é sempre iniciada com `claude --settings .claude/settings.local.json`.
+Uma ressalva que vale para os dois nomes: nenhum deles faz o menu `/model` customizado funcionar. O bloco `modelPicker` não é lido de um checkout de projeto - só de *managed settings*, do arquivo global do usuário ou de um arquivo passado com `--settings`. Por isso a sessão é sempre iniciada com `claude --settings .claude/settings.local.json`.
 
 
-### A Prova no Fio: os Modelos da Anthropic Realmente Somem?
+<a id="a-prova-no-fio-os-modelos-da-anthropic-realmente-somem"></a>
+
+### A Prova no Fio - os Modelos da Anthropic Realmente Somem?
 
 Ocultar os modelos da Anthropic no menu `/model` é uma promessa sobre **comportamento**, e comportamento não se comprova lendo arquivo de configuração. O `replaceBuiltInOptions` declarado no settings mostra a intenção; o que interessa é o que sai na requisição HTTP.
 
@@ -540,7 +549,7 @@ Para verificar isso sem depender de nenhum provedor, o repositório traz uma son
 make prova-no-fio
 ```
 
-A sonda sobe em `127.0.0.1`, o Claude Code roda **de verdade** apontado para ela com o settings de cada artigo, e são disparadas três sessões por cenário — a terceira e a segunda pedindo **de propósito** um modelo da Anthropic:
+A sonda sobe em `127.0.0.1`, o Claude Code roda **de verdade** apontado para ela com o settings de cada artigo, e são disparadas três sessões por cenário - a terceira e a segunda pedindo **de propósito** um modelo da Anthropic:
 
 ```bash
 claude --settings <arquivo> -p "oi"                                # sessão normal
@@ -559,7 +568,7 @@ Resultado da execução de 17/09/2026, com a CLI v2.1.274:
 
 **24 requisições reais capturadas, nenhuma com um identificador `claude-*`.** Mesmo quando o modelo da Anthropic é pedido explicitamente na linha de comando, o `modelOverrides` intercepta antes de a requisição ser montada e o que viaja é o modelo do provedor configurado. O sufixo `[1m]` some no caminho, confirmando a normalização que a CLI faz.
 
-A sonda também registra os cabeçalhos: em todas as 24 requisições a credencial chegou como `Authorization: Bearer`, e **nenhuma** carregou `x-api-key` — é a diferença prática entre `ANTHROPIC_AUTH_TOKEN` e `ANTHROPIC_API_KEY` descrita neste artigo.
+A sonda também registra os cabeçalhos: em todas as 24 requisições a credencial chegou como `Authorization: Bearer`, e **nenhuma** carregou `x-api-key` - é a diferença prática entre `ANTHROPIC_AUTH_TOKEN` e `ANTHROPIC_API_KEY` descrita neste artigo.
 
 > **Por que isto é mais forte do que um print do menu `/model`.** Uma captura de tela mostra o que a interface desenhou; a sonda mostra o que o processo enviou. São coisas diferentes, e só a segunda responde "meus dados foram para a Anthropic?".
 
@@ -578,7 +587,9 @@ Tudo o que este artigo configura mora em `examples/.claude/settings.local.json`.
 Verificamos no binário da versão 2.1.268 (17 de setembro de 2026): o `/logout` marca o assistente como não concluído e apaga a lista de chaves aprovadas. Foi exatamente isso que produziu o sintoma "entro na pasta e ele fica pedindo login": o assistente reaparece, e **enquanto ele roda, o `settings.local.json` do projeto ainda não foi carregado**. Medimos com uma configuração global zerada: mesmo com a pasta já confiável e o arquivo completo, o assistente mostrou a tela *"Select login method"*. O arquivo do projeto só entra depois do assistente e da confirmação de confiança.
 
 > [!CAUTION]
-> ### A Terceira Fonte de Estado Global: o Enter no Menu `/model`
+<a id="a-terceira-fonte-de-estado-global-o-enter-no-menu-model"></a>
+
+> ### A Terceira Fonte de Estado Global - o Enter no Menu `/model`
 >
 > A tabela acima lista o que o Claude Code guarda em `~/.claude.json`. Falta um item que mora no **outro** arquivo global, o `~/.claude/settings.json`, e que é o mais fácil de acionar sem perceber.
 >
@@ -588,13 +599,13 @@ Verificamos no binário da versão 2.1.268 (17 de setembro de 2026): o `/logout`
 > Enter to set as default  ·  s to use this session only  ·  Esc to cancel
 > ```
 >
-> O **Enter** — a tecla mais natural — significa *"salvar como padrão para novas sessões"*. Inspecionando o binário da CLI v2.1.274, a função que persiste essa escolha grava no escopo `userSettings` de forma literal, sem alternativa:
+> O **Enter** - a tecla mais natural - significa *"salvar como padrão para novas sessões"*. Inspecionando o binário da CLI v2.1.274, a função que persiste essa escolha grava no escopo `userSettings` de forma literal, sem alternativa:
 >
 > ```js
 > let i = await pt(en("userSettings", { model: e ?? undefined }, undefined, t), n);
 > ```
 >
-> Ou seja: a escolha vai para a chave `"model"` do seu `~/.claude/settings.json`, **mesmo que a sessão tenha sido aberta com `--settings`**. Um arquivo passado por flag é somente leitura para a CLI, então ela persiste no escopo gravável de sempre. O resultado é que toda nova sessão do Claude Code — em qualquer pasta, inclusive com a sua conta Anthropic — passa a abrir com o modelo do gateway.
+> Ou seja: a escolha vai para a chave `"model"` do seu `~/.claude/settings.json`, **mesmo que a sessão tenha sido aberta com `--settings`**. Um arquivo passado por flag é somente leitura para a CLI, então ela persiste no escopo gravável de sempre. O resultado é que toda nova sessão do Claude Code - em qualquer pasta, inclusive com a sua conta Anthropic - passa a abrir com o modelo do gateway.
 >
 > **A regra:** no menu `/model`, use `s` ou `Esc`. Nunca Enter.
 >
@@ -905,7 +916,7 @@ Para que a sincronização e renovação de credenciais não dependa de terminai
 
 1. **Imagem OCI e Isolamento em Virtual Environment:** Baseado na imagem oficial `ghcr.io/pathbit/9rtksync:latest`, executa em Python 3.14 Alpine com ambiente virtual dedicado (`/opt/venv`). O consumo medido nesta máquina foi de **27,53 MiB de RAM** (`docker stats --no-stream router-sync`, em 2026-09-13); a CPU fica ociosa entre ciclos e sobe durante a sincronização, então não há um número único honesto a publicar  -  rode o comando no seu ambiente.
 2. **Isolamento de Credenciais e Auto-Cura Universal:** O container monta o banco SQLite compartilhado (`9router_data:/app/data`) e o diretório home do usuário host (`${HOME}:/root/host:ro`) em modo estritamente somente-leitura (`:ro`), descobrindo e sincronizando credenciais de múltiplos provedores locais (Google Antigravity, Claude, GitHub Copilot, Codex, Kiro, Codeium), curando divergências de datas e renovando tokens preventivamente 15 minutos antes da expiração.
-3. **Dashboard Web em Tempo Real:** Servidor HTTP embutido expondo a interface web e endpoints de monitoramento em `http://localhost:9190` e `http://localhost:9190/healthz`. A interface exige autenticação: informe as variáveis `DASHBOARD_USER` e `DASHBOARD_PASSWORD` no `.env` — o `docker compose` recusa subir sem a senha, justamente para que nenhuma credencial de fábrica circule em arquivo de exemplo. O endpoint `/healthz` continua aberto, para o healthcheck do container.
+3. **Dashboard Web em Tempo Real:** Servidor HTTP embutido expondo a interface web e endpoints de monitoramento em `http://localhost:9190` e `http://localhost:9190/healthz`. A interface exige autenticação: informe as variáveis `DASHBOARD_USER` e `DASHBOARD_PASSWORD` no `.env` - o `docker compose` recusa subir sem a senha, justamente para que nenhuma credencial de fábrica circule em arquivo de exemplo. O endpoint `/healthz` continua aberto, para o healthcheck do container.
 
 Para acompanhar a operação contínua do guardião no terminal:
 
@@ -1889,7 +1900,9 @@ Duas leituras que essas saídas entregam de graça:
   pedem 31 requisições por minuto. O que aperta é a janela de cota, não a rajada  -  e é por isso que
   a conta que importa neste artigo é a de `D`, não a de RPM.
 
-#### `C_janela`: o que falta, e como medir sem chutar
+<a id="c_janela-o-que-falta-e-como-medir-sem-chutar"></a>
+
+#### Como medir `C_janela`
 
 Para a **assinatura Claude**, o único lugar onde a capacidade aparece é *Settings → Usage*, que mostra
 as barras da janela de 5 h e da semanal
@@ -1927,7 +1940,9 @@ alavanca mais barata do arranjo, e a primeira a tentar antes de somar contas.
 O que **não** funciona é o atalho que a caixa da Falha 1 já desmonta: cadastrar a mesma conta duas
 vezes cria duas entradas no gateway e um teto só.
 
-#### O laço de realimentação: conte as travas, não as projeções
+<a id="o-laço-de-realimentação-conte-as-travas-não-as-projeções"></a>
+
+#### O laço de realimentação - conte as travas, não as projeções
 
 Projeção diz quantas contas você *deveria* ter. Só uma coisa diz se você acertou, e ela está gravada
 no banco do gateway: `rateLimitedUntil`, o prazo de trava da conta inteira, e `modelLock_*`, o prazo
@@ -2015,21 +2030,23 @@ Se o Gemini 3.8 Flash atingir o teto momentâneo de tokens por minuto durante um
 1. **Use uma conta Google dedicada a desenvolvimento**, nunca a conta pessoal onde vivem e-mails bancários e documentos essenciais. É o que limita o impacto caso a política do provedor mude.
 2. **Mantenha o gateway em rede privada:** `localhost` para uso individual, VPN ou rede overlay (como Tailscale) para o time. Nunca exponha a porta `20128` na internet aberta.
 3. **Respeite o padrão de uso humano:** programar com o Claude Code intercala inferência com leitura e revisão. Evite benchmarks sintéticos disparando requisições contínuas em loop infinito.
-4. **Separe a saída de rede por conta.** Várias sessões na mesma conta não são o problema — os provedores aceitam isso. O que chama atenção é o inverso: **várias contas saindo pelo mesmo endereço**, que é o padrão natural de um gateway com todas as contas cadastradas. A seção abaixo mostra como o 9Router resolve isso.
+4. **Separe a saída de rede por conta.** Várias sessões na mesma conta não são o problema - os provedores aceitam isso. O que chama atenção é o inverso: **várias contas saindo pelo mesmo endereço**, que é o padrão natural de um gateway com todas as contas cadastradas. A seção abaixo mostra como o 9Router resolve isso.
 
 ---
 
-### 8. Multi-sessão: por que o endereço de saída importa mais que o número de sessões
+<a id="8-multi-sessão-por-que-o-endereço-de-saída-importa-mais-que-o-número-de-sessões"></a>
+
+### 8. Multi-sessão - por que o endereço de saída importa mais que o número de sessões
 
 Existe uma confusão comum que vale desfazer, porque ela leva à decisão errada.
 
-**O que não é problema:** manter mais de uma sessão ativa na mesma conta. OpenAI, Anthropic e Google convivem com isso — é o caso de quem usa o app no celular e a CLI no desktop ao mesmo tempo.
+**O que não é problema:** manter mais de uma sessão ativa na mesma conta. OpenAI, Anthropic e Google convivem com isso - é o caso de quem usa o app no celular e a CLI no desktop ao mesmo tempo.
 
-**O que é problema:** um gateway com cinco contas cadastradas faz as cinco saírem pelo mesmo IP. Para o provedor, cinco identidades distintas compartilhando um endereço é o formato de uma revenda de acesso — exatamente o comportamento que o `RISK_NOTICE` da seção 1 existe para desencorajar.
+**O que é problema:** um gateway com cinco contas cadastradas faz as cinco saírem pelo mesmo IP. Para o provedor, cinco identidades distintas compartilhando um endereço é o formato de uma revenda de acesso - exatamente o comportamento que o `RISK_NOTICE` da seção 1 existe para desencorajar.
 
 #### Tailscale resolve? Só metade do problema
 
-A regra de ouro nº 2 recomenda Tailscale para manter o gateway fora da internet aberta, e essa recomendação continua válida. Mas é fácil concluir dela algo que não se sustenta: **um exit node do Tailscale dá endereço estável ao host, não a cada conta**. Com várias contas no mesmo gateway, todas continuam saindo pelo mesmo lugar — o problema volta intacto.
+A regra de ouro nº 2 recomenda Tailscale para manter o gateway fora da internet aberta, e essa recomendação continua válida. Mas é fácil concluir dela algo que não se sustenta: **um exit node do Tailscale dá endereço estável ao host, não a cada conta**. Com várias contas no mesmo gateway, todas continuam saindo pelo mesmo lugar - o problema volta intacto.
 
 Vários exit nodes separam de verdade, mas só se cada conta estiver **vinculada** a um deles. E o vínculo não vem da tecnologia que produziu o endereço: vale igual para VPS, proxy residencial ou um segundo link. **O que separa contas é o vínculo por conta, nunca a tecnologia que gerou o IP.**
 
@@ -2043,16 +2060,16 @@ O gateway já tem a peça pronta, e ela não depende de nada externo:
 | `providerSpecificData.proxyPoolId` | A qual pool **aquela conexão** está vinculada |
 | `providerSpecificData.connectionProxyEnabled` | Se o roteamento está ativo para ela |
 
-A propriedade que interessa: o vínculo é **por conexão**, não global. Cadastrar um pool por conta e apontar cada conexão para o seu fixa a saída daquela conta — sem rotação, sem sorteio. Duas contas nunca dividem endereço se cada uma tiver o próprio `proxyPoolId`.
+A propriedade que interessa: o vínculo é **por conexão**, não global. Cadastrar um pool por conta e apontar cada conexão para o seu fixa a saída daquela conta - sem rotação, sem sorteio. Duas contas nunca dividem endereço se cada uma tiver o próprio `proxyPoolId`.
 
-> **Quem aplica o roteamento é o gateway, sempre.** O painel do [9RTKSync](https://github.com/pathbit/9RTKSync) exibe o vínculo de cada conta em modo **somente leitura**: *saída própria* quando ela tem o seu pool, *divide o endereço do gateway com N contas* quando não tem — e esse aviso só aparece a partir da segunda conta nessa situação, porque uma conta sozinha é a única dona daquele IP. É assim que você vê quais contas compartilham endereço antes que o provedor veja. A consulta que lista isso está em [Egress and Multi-Session](https://github.com/pathbit/9RTKSync/blob/master/docs/wiki/Egress-And-Multi-Session.md), com a versão equivalente para o OmniRoute no [OmniRTKSync](https://github.com/pathbit/OmniRTKSync/blob/master/docs/wiki/Egress-And-Multi-Session.md).
+> **Quem aplica o roteamento é o gateway, sempre.** O painel do [9RTKSync](https://github.com/pathbit/9RTKSync) exibe o vínculo de cada conta em modo **somente leitura**: *saída própria* quando ela tem o seu pool, *divide o endereço do gateway com N contas* quando não tem - e esse aviso só aparece a partir da segunda conta nessa situação, porque uma conta sozinha é a única dona daquele IP. É assim que você vê quais contas compartilham endereço antes que o provedor veja. A consulta que lista isso está em [Egress and Multi-Session](https://github.com/pathbit/9RTKSync/blob/master/docs/wiki/Egress-And-Multi-Session.md), com a versão equivalente para o OmniRoute no [OmniRTKSync](https://github.com/pathbit/OmniRTKSync/blob/master/docs/wiki/Egress-And-Multi-Session.md).
 
 #### O mínimo que vale fazer
 
 Se cadastrar uma conta só, nada disso se aplica. A partir da segunda:
 
 1. Confira no painel do 9RTKSync quais contas aparecem como `compartilhada`.
-2. Cadastre um endereço de saída por conta em `proxyPools` — exit node, VPS ou proxy, tanto faz.
+2. Cadastre um endereço de saída por conta em `proxyPools` - exit node, VPS ou proxy, tanto faz.
 3. Vincule cada conexão ao seu pool e ative `connectionProxyEnabled`.
 4. Revalide no painel: o estado de cada conta deve passar a `vinculada`.
 
@@ -2135,6 +2152,18 @@ python3 src/sizing.py
 python3 src/quota_locks.py
 ```
 
+### Como conferir o resultado
+
+O diagnóstico recebe duas respostas HTTP `200`. Aceita `requireLogin` booleano e rejeita o mesmo campo como texto. O teste confirma também que `--somente-saude` termina sem solicitar chave. A disponibilidade desse endpoint é uma verificação distinta da inferência.
+
+[Código do teste](../../tools/test_architecture_and_sizing.py)
+
+Na raiz do repositório, execute.
+
+```bash
+python3 tools/test_architecture_and_sizing.py -k test_gateway_health
+```
+
 ---
 
 ## Próximos Passos e Otimizações
@@ -2146,9 +2175,9 @@ Agora que você tem o ClaudeGravity funcionando na sua máquina:
 3. **Explore Projetos Extensos:** Graças à janela de 1M de tokens do Gemini combinada com o harness do Claude Code, submeta módulos inteiros de microsserviços para refatoração arquitetural em lote.
 4. **Troque o motor sem gateway:** no [Artigo 0004 - DeepClaude, a Alternativa ao ClaudeGravity com DeepSeek e OrcaRouter no Claude Code](../../0004_deepclaude_alternativa_ao_claudegravity/article/ARTICLE.md), o mesmo `settings.local.json` aponta o harness direto para a API da DeepSeek ou para o OrcaRouter, sem Antigravity e sem container.
 5. **Evolua para o Arsenal Ilimitado com Provedores Gratuitos:** No [Artigo 0003 - Claude Code sem Limites com Arsenal de Modelos Gratuitos e Fallback no 9Router](../../0003_fallback_modelos_gratuitos_9router/article/ARTICLE.md), mostramos como integrar Google AI Studio, Groq, OpenRouter e Ollama para nunca mais ficar sem tokens e programar continuamente com custo zero.
-6. **Empilhe um proxy na frente do outro:** o 9Router expõe uma API compatível com OpenAI, então nada impede que outro proxy — o LiteLLM, por exemplo — o trate como se fosse um provedor. Quem faz isso ganha do LiteLLM o que o 9Router não dá: chave virtual por pessoa, orçamento por chave e um teto de requisições que vale para o time inteiro, enquanto o 9Router continua fazendo o que faz bem, que é escolher conta e provedor. O procedimento inteiro, com os dois erros que não são óbvios, está em [Chaining Gateways](https://github.com/pathbit/LiteLlmRTKSync/blob/master/docs/wiki/Chaining-Gateways.md).
+6. **Empilhe um proxy na frente do outro:** o 9Router expõe uma API compatível com OpenAI, então nada impede que outro proxy - o LiteLLM, por exemplo - o trate como se fosse um provedor. Quem faz isso ganha do LiteLLM o que o 9Router não dá: chave virtual por pessoa, orçamento por chave e um teto de requisições que vale para o time inteiro, enquanto o 9Router continua fazendo o que faz bem, que é escolher conta e provedor. O procedimento inteiro, com os dois erros que não são óbvios, está em [Chaining Gateways](https://github.com/pathbit/LiteLlmRTKSync/blob/master/docs/wiki/Chaining-Gateways.md).
 
-   Dois avisos que economizam uma tarde. Primeiro: o `api_base` precisa terminar em `/v1`. O LiteLLM concatena `/chat/completions` ao que você der, e sem o `/v1` a requisição vai para um caminho que o gateway não conhece — o 404 volta embrulhado como "erro do provedor", e você vai procurar defeito na credencial. Segundo: se os dois rodam em contêiner, eles precisam compartilhar uma rede. Se cada stack está isolada na sua própria — o que é a configuração correta, para um painel não conversar com o gateway errado —, o LiteLLM não resolve nem o nome do 9Router, e o sintoma é um erro de conexão que parece indisponibilidade.
+   Dois avisos que economizam uma tarde. Primeiro: o `api_base` precisa terminar em `/v1`. O LiteLLM concatena `/chat/completions` ao que você der, e sem o `/v1` a requisição vai para um caminho que o gateway não conhece - o 404 volta embrulhado como "erro do provedor", e você vai procurar defeito na credencial. Segundo: se os dois rodam em contêiner, eles precisam compartilhar uma rede. Se cada stack está isolada na sua própria - o que é a configuração correta, para um painel não conversar com o gateway errado - , o LiteLLM não resolve nem o nome do 9Router, e o sintoma é um erro de conexão que parece indisponibilidade.
 
 ---
 
@@ -2177,4 +2206,4 @@ Na prática: use, copie, altere e redistribua à vontade, inclusive comercialmen
 
 ---
 
-Desenvolvido com ❤️ pela [Pathbit](https://pathbit.co/)
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

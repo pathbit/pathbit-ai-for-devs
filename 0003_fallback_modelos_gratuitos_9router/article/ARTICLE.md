@@ -1,4 +1,8 @@
-# Claude Code sem Limites com Arsenal de Modelos Gratuitos e Fallback no 9Router
+# Fallback no 9Router para o Claude Code
+
+**Português (Brasil)** · [English](ARTICLE.en.md) · [Español](ARTICLE.es.md)
+
+> **Integração histórica.** O Google informa que usar o login do Antigravity para acessar o serviço por software ou gateways de terceiros viola os termos do produto. Para agentes de código externos que usam Gemini, use uma credencial da API do Google AI Studio ou do Gemini Enterprise de acordo com seu ambiente. Os resultados deste artigo registram a integração na época do teste. [Perguntas frequentes do Google Antigravity](https://antigravity.google/docs/faq) · [Documentação da API Gemini](https://ai.google.dev/gemini-api/docs)
 
 ![Capa do Artigo - Combos de Fallback e Modelos Gratuitos](../assets/00_cover_arsenal_fallback.png)
 
@@ -18,12 +22,19 @@ Neste artigo, apresentamos uma estratégia de resiliência: como transformar o *
 
 Este trabalho é a evolução direta da infraestrutura apresentada no [Artigo 0002 - ClaudeGravity e o Roteamento de Modelos Gemini no Claude Code via 9Router](../../0002_claude_gravity_utilizando_9router/article/ARTICLE.md). Se lá consolidamos a ponte de alta fidelidade com o Google Antigravity, aqui expandimos essa base para um ecossistema multi-provedor com rotas alternativas verificadas.
 
-## Resiliência não significa ausência de limites
+## Pré-requisitos obrigatórios
+
+[Docker com Compose v2](https://docs.docker.com/compose/install/) para o ambiente local e [Python 3.10+](https://www.python.org/downloads/) para os diagnósticos.
+
+[Instalação e configuração do laboratório](../README.md)
+
+## Disponibilidade, cotas e tentativas do fallback
 
 O fallback tenta alternativas **configuradas e disponíveis**. Se todas
 estiverem sem cota, desautenticadas ou incompatíveis com ferramentas, a
-requisição ainda falha. Provedores em free tier podem mudar catálogo e regras;
-assinatura, créditos promocionais e inferência local não são a mesma coisa.
+requisição falha. O catálogo e as regras dos planos gratuitos podem mudar.
+Confira separadamente as condições das assinaturas, dos créditos promocionais
+e da inferência local.
 
 Trocar o modelo após iniciar streaming pode interromper a resposta. Repetir
 uma chamada que já causou efeito colateral pode duplicar uma operação. Use
@@ -118,14 +129,14 @@ Montar um arsenal que nunca para de programar exige diversificar as origens de t
 * **Vantagem:** Execução em edge computing com cota diária gratuita medida em "neurônios". Não integramos o Workers AI aos combos deste artigo; consulte os [limites vigentes](https://developers.cloudflare.com/workers-ai/platform/pricing/) antes de posicioná-lo na cascata.
 
 ### 8. Mistral AI Developer Free Tier
-* **Modelo integrado à cascata:** `mistral/codestral-latest`, o modelo de código do provedor ([documentação oficial](https://docs.mistral.ai/capabilities/code_generation/)).
+* **Modelo integrado à cascata:** `mistral/codestral-latest`, o modelo de código do provedor ([documentação oficial](https://docs.mistral.ai/api/endpoint/fim)).
 * **Vantagem:** foi o provedor em nuvem **mais rápido de toda a nossa validação**. Medimos dez modelos da conta, e todos responderam entre **0,35s e 1,23s** por resposta curta  -  a tabela completa está na seção [O Catálogo da Mistral](#o-catálogo-da-mistral-e-o-que-a-api-não-mostra).
 * **Atenção ao tier gratuito:** responder rápido não significa responder sempre. O tier de desenvolvedor tem limites de uso próprios, que não medimos; trate a Mistral como mais um nível da cascata, não como fonte ilimitada.
 
 ### 9. Ollama Local (A Rede de Segurança Definitiva)
 * **Modelo validado neste artigo:** `openai-compatible-chat-ollama-local/qwen2.5-coder:latest`.
 * **Sobre o prefixo:** o identificador não é `ollama/...` porque conectamos o Ollama pelo nó **OpenAI-compatible** do 9Router (`/v1/chat/completions`), e não pela rota proprietária `/api/chat`. Essa escolha garante streaming SSE nativo, como detalhamos na seção de Docker Compose.
-* **Vantagem:** Execução 100% no hardware da sua máquina. Zero dependência de internet, zero risco de rate limit, privacidade absoluta para código confidencial e tokens verdadeiramente infinitos.
+* **Vantagem:** Depois de baixar os pesos, a inferência do modelo local pode rodar sem uma API externa. Capacidade, acesso à rede e registro de dados dependem dos recursos e da configuração do ambiente.
 
 ---
 
@@ -247,7 +258,7 @@ O OpenRouter reúne centenas de modelos e mantém um subconjunto gratuito identi
 2. Autentique-se com sua conta Google ou GitHub.
 3. No painel de chaves, clique em **Create Key**.
 4. Defina um nome identificador, como `claudegravity`.
-5. No campo **Credit Limit (USD)**, configure o valor como `0.00`. Isso funciona como trava financeira: com limite zerado a chave não consegue consumir crédito, então só os modelos de custo zero respondem. O limite **não** garante que um modelo `:free` específico continue existindo  -  o catálogo gratuito é rotativo, e é por isso que validamos cada nível da cascata com `src/test_arsenal.py`.
+5. No campo **Credit Limit (USD)**, configure o valor como `0.00`. É um limite de gasto associado à chave. Confira o preço do modelo e as cotas da conta antes de utilizá-lo. A disponibilidade dos modelos muda, por isso valide cada nível da cascata com `src/test_arsenal.py`. [Limites de chaves](https://openrouter.ai/docs/api/api-reference/api-keys/create-keys) · [Catálogo de modelos gratuitos](https://openrouter.ai/collections/free-models/)
 
 ![Painel de Chaves do OpenRouter com Limite Zerado](../assets/02_openrouter_dashboard_keys.png)
 
@@ -890,8 +901,10 @@ Sem as chaves de provedor, o `setup_combos.py` pula a conexão correspondente e 
 ### O arquivo de configuração do Claude Code
 
 > [!IMPORTANT]
-> ### Passo Obrigatório: Copie o `.example` ANTES de Começar os Testes
-> Este repositório versiona **apenas** o template terminado em `.example`. O arquivo ativo — o que carrega a sua credencial do gateway — é gerado por você e fica fora do Git pelo `.gitignore`. Em um clone novo ele simplesmente não existe.
+<a id="passo-obrigatório-copie-o-example-antes-de-começar-os-testes"></a>
+
+> ### Passo Obrigatório - Copie o `.example` ANTES de Começar os Testes
+> Este repositório versiona **apenas** o template terminado em `.example`. O arquivo ativo - o que carrega a sua credencial do gateway - é gerado por você e fica fora do Git pelo `.gitignore`. Em um clone novo ele simplesmente não existe.
 >
 > Faça a cópia **antes** de qualquer outro passo:
 >
@@ -908,19 +921,21 @@ Sem as chaves de provedor, o `setup_combos.py` pula a conexão correspondente e 
 >
 > Pular esse passo produz dois sintomas que parecem outra coisa: `Settings file not found` ao usar `--settings`, ou a tela de login da Anthropic (a CLI descarta um JSON inválido em silêncio e, sem `ANTHROPIC_BASE_URL`, cai no fluxo oficial).
 >
-> **Na sessão, no menu `/model`, use `s` — nunca Enter.** O Enter salva a escolha como padrão no seu `~/.claude/settings.json` global.
+> **Na sessão, no menu `/model`, use `s` - nunca Enter.** O Enter salva a escolha como padrão no seu `~/.claude/settings.json` global.
 
 
 Ele fica em `examples/.claude/settings.local.json`, isolado do restante do repositório  -  por isso não interfere no projeto em que você estiver trabalhando. É versionado apenas na forma `.example`; a cópia ativa fica fora do controle de versão.
 
 É a configuração do projeto, compartilhável com o time: modelo padrão, papéis de modelo, `modelPicker`, `modelOverrides`, permissões e variáveis de ambiente.
 
-**Por que `settings.local.json` e não `settings.json`.** O Claude Code lê os dois arquivos em um checkout: o `.claude/settings.json` existe para configuração **compartilhada do time**, comitada no repositório, e o `.claude/settings.local.json` para o que é **específico da sua máquina** e não pode ir para o Git — uma chave pessoal, um caminho local. Nossa configuração cai inteiramente na segunda categoria: ela carrega a credencial do gateway. Um `settings.json` commitado redirecionaria o harness de qualquer pessoa que clonasse o repositório para um gateway que ela não tem. Por isso versionamos apenas o template `.example` e deixamos a cópia ativa protegida pelo `.gitignore`.
+**Por que `settings.local.json` e não `settings.json`.** O Claude Code lê os dois arquivos em um checkout: o `.claude/settings.json` existe para configuração **compartilhada do time**, comitada no repositório, e o `.claude/settings.local.json` para o que é **específico da sua máquina** e não pode ir para o Git - uma chave pessoal, um caminho local. Nossa configuração cai inteiramente na segunda categoria: ela carrega a credencial do gateway. Um `settings.json` commitado redirecionaria o harness de qualquer pessoa que clonasse o repositório para um gateway que ela não tem. Por isso versionamos apenas o template `.example` e deixamos a cópia ativa protegida pelo `.gitignore`.
 
-Uma ressalva que vale para os dois nomes: nenhum deles faz o menu `/model` customizado funcionar. O bloco `modelPicker` não é lido de um checkout de projeto — só de *managed settings*, do arquivo global do usuário ou de um arquivo passado com `--settings`. Por isso a sessão é sempre iniciada com `claude --settings .claude/settings.local.json`.
+Uma ressalva que vale para os dois nomes: nenhum deles faz o menu `/model` customizado funcionar. O bloco `modelPicker` não é lido de um checkout de projeto - só de *managed settings*, do arquivo global do usuário ou de um arquivo passado com `--settings`. Por isso a sessão é sempre iniciada com `claude --settings .claude/settings.local.json`.
 
 
-### A Prova no Fio: os Modelos da Anthropic Realmente Somem?
+<a id="a-prova-no-fio-os-modelos-da-anthropic-realmente-somem"></a>
+
+### A Prova no Fio - os Modelos da Anthropic Realmente Somem?
 
 Ocultar os modelos da Anthropic no menu `/model` é uma promessa sobre **comportamento**, e comportamento não se comprova lendo arquivo de configuração. O `replaceBuiltInOptions` declarado no settings mostra a intenção; o que interessa é o que sai na requisição HTTP.
 
@@ -930,7 +945,7 @@ Para verificar isso sem depender de nenhum provedor, o repositório traz uma son
 make prova-no-fio
 ```
 
-A sonda sobe em `127.0.0.1`, o Claude Code roda **de verdade** apontado para ela com o settings de cada artigo, e são disparadas três sessões por cenário — a terceira e a segunda pedindo **de propósito** um modelo da Anthropic:
+A sonda sobe em `127.0.0.1`, o Claude Code roda **de verdade** apontado para ela com o settings de cada artigo, e são disparadas três sessões por cenário - a terceira e a segunda pedindo **de propósito** um modelo da Anthropic:
 
 ```bash
 claude --settings <arquivo> -p "oi"                                # sessão normal
@@ -949,13 +964,15 @@ Resultado da execução de 17/09/2026, com a CLI v2.1.274:
 
 **24 requisições reais capturadas, nenhuma com um identificador `claude-*`.** Mesmo quando o modelo da Anthropic é pedido explicitamente na linha de comando, o `modelOverrides` intercepta antes de a requisição ser montada e o que viaja é o modelo do provedor configurado. O sufixo `[1m]` some no caminho, confirmando a normalização que a CLI faz.
 
-A sonda também registra os cabeçalhos: em todas as 24 requisições a credencial chegou como `Authorization: Bearer`, e **nenhuma** carregou `x-api-key` — é a diferença prática entre `ANTHROPIC_AUTH_TOKEN` e `ANTHROPIC_API_KEY` descrita neste artigo.
+A sonda também registra os cabeçalhos: em todas as 24 requisições a credencial chegou como `Authorization: Bearer`, e **nenhuma** carregou `x-api-key` - é a diferença prática entre `ANTHROPIC_AUTH_TOKEN` e `ANTHROPIC_API_KEY` descrita neste artigo.
 
 > **Por que isto é mais forte do que um print do menu `/model`.** Uma captura de tela mostra o que a interface desenhou; a sonda mostra o que o processo enviou. São coisas diferentes, e só a segunda responde "meus dados foram para a Anthropic?".
 
 
 > [!IMPORTANT]
-> ### Passo Obrigatório: Cópia do Arquivo antes dos Testes
+<a id="passo-obrigatório-cópia-do-arquivo-antes-dos-testes"></a>
+
+> ### Passo Obrigatório - Cópia do Arquivo antes dos Testes
 > Antes de abrir o Claude Code ou rodar qualquer teste:
 > 1. Copie o template para o arquivo ativo:
 >    ```bash
@@ -978,7 +995,9 @@ Tudo o que este artigo configura mora em `examples/.claude/settings.local.json`.
 Verificamos no binário da versão 2.1.268 (17 de setembro de 2026): o `/logout` marca o assistente como não concluído e apaga a lista de chaves aprovadas. Foi exatamente isso que produziu o sintoma "entro na pasta e ele fica pedindo login": o assistente reaparece, e **enquanto ele roda, o `settings.local.json` do projeto ainda não foi carregado**. Medimos com uma configuração global zerada: mesmo com a pasta já confiável e o arquivo completo, o assistente mostrou a tela *"Select login method"*. O arquivo do projeto só entra depois do assistente e da confirmação de confiança.
 
 > [!CAUTION]
-> ### A Terceira Fonte de Estado Global: o Enter no Menu `/model`
+<a id="a-terceira-fonte-de-estado-global-o-enter-no-menu-model"></a>
+
+> ### A Terceira Fonte de Estado Global - o Enter no Menu `/model`
 >
 > A tabela acima lista o que o Claude Code guarda em `~/.claude.json`. Falta um item que mora no **outro** arquivo global, o `~/.claude/settings.json`, e que é o mais fácil de acionar sem perceber.
 >
@@ -988,13 +1007,13 @@ Verificamos no binário da versão 2.1.268 (17 de setembro de 2026): o `/logout`
 > Enter to set as default  ·  s to use this session only  ·  Esc to cancel
 > ```
 >
-> O **Enter** — a tecla mais natural — significa *"salvar como padrão para novas sessões"*. Inspecionando o binário da CLI v2.1.274, a função que persiste essa escolha grava no escopo `userSettings` de forma literal, sem alternativa:
+> O **Enter** - a tecla mais natural - significa *"salvar como padrão para novas sessões"*. Inspecionando o binário da CLI v2.1.274, a função que persiste essa escolha grava no escopo `userSettings` de forma literal, sem alternativa:
 >
 > ```js
 > let i = await pt(en("userSettings", { model: e ?? undefined }, undefined, t), n);
 > ```
 >
-> Ou seja: a escolha vai para a chave `"model"` do seu `~/.claude/settings.json`, **mesmo que a sessão tenha sido aberta com `--settings`**. Um arquivo passado por flag é somente leitura para a CLI, então ela persiste no escopo gravável de sempre. O resultado é que toda nova sessão do Claude Code — em qualquer pasta, inclusive com a sua conta Anthropic — passa a abrir com o modelo do gateway.
+> Ou seja: a escolha vai para a chave `"model"` do seu `~/.claude/settings.json`, **mesmo que a sessão tenha sido aberta com `--settings`**. Um arquivo passado por flag é somente leitura para a CLI, então ela persiste no escopo gravável de sempre. O resultado é que toda nova sessão do Claude Code - em qualquer pasta, inclusive com a sua conta Anthropic - passa a abrir com o modelo do gateway.
 >
 > **A regra:** no menu `/model`, use `s` ou `Esc`. Nunca Enter.
 >
@@ -1171,7 +1190,7 @@ linha de diagnóstico com o campo `query_source`, que nomeia quem fez o pedido:
 A segunda linha surpreende: **subagentes não usam o papel rápido, usam o de trabalho complexo.** Se
 sua rotina despacha subagentes, é o Opus que domina o seu consumo, não o modelo principal.
 
-### Três blocos que merecem explicação: `modelPicker`, `behavesAs` e o advisor
+### Três blocos que merecem explicação `modelPicker`, `behavesAs` e o advisor
 
 Os três estão no `settings.local.json` acima. Nenhum deles exige um `settings.local.json`; a razão está na seção
 [O arquivo de configuração do Claude Code](#o-arquivo-de-configuração-do-claude-code).
@@ -1289,7 +1308,7 @@ python3 src/arsenal_launcher.py
 
 Ou diretamente pelo terminal:
 
-**Caminho recomendado — com o arquivo de settings.** Copie o template, preencha a chave e suba a sessão com a flag:
+**Caminho recomendado - com o arquivo de settings.** Copie o template, preencha a chave e suba a sessão com a flag:
 
 ```bash
 cd examples
@@ -1301,7 +1320,7 @@ claude --settings .claude/settings.local.json --model arsenal-supremo
 
 Esse caminho traz junto os quatro papéis mapeados, as permissões liberadas, o advisor desligado e o menu `/model` sem os modelos da Anthropic.
 
-**Alternativa — só variáveis de ambiente.** Serve para um teste rápido em outra máquina, sem copiar arquivo nenhum. Você perde o `modelPicker`, os rótulos dos papéis e o kill switch do advisor:
+**Alternativa - só variáveis de ambiente.** Serve para um teste rápido em outra máquina, sem copiar arquivo nenhum. Você perde o `modelPicker`, os rótulos dos papéis e o kill switch do advisor:
 
 ```bash
 # macOS e Linux (bash / zsh)
@@ -1332,27 +1351,41 @@ claude --dangerously-skip-permissions --model arsenal-supremo
 > [claude-code:unrecognized_model] {"model":"arsenal-supremo","query_source":"generate_session_title"}
 > ```
 >
-> **O primeiro** é consequência direta de apontar o harness para outro provedor: com uma credencial de gateway no ambiente, a CLI não carrega os conectores da sua conta claude.ai. É o comportamento correto — você não está usando a conta Anthropic nesta sessão.
+> **O primeiro** é consequência direta de apontar o harness para outro provedor: com uma credencial de gateway no ambiente, a CLI não carrega os conectores da sua conta claude.ai. É o comportamento correto - você não está usando a conta Anthropic nesta sessão.
 >
 > **O segundo** é a CLI tentando gerar o título da sessão (`query_source: generate_session_title`) com um identificador que não está no catálogo nativo dela. `arsenal-supremo` é um **combo virtual do 9Router**, que só existe do lado do gateway. A CLI registra que não reconhece o nome e segue adiante: a inferência acontece normalmente, como a própria resposta na linha seguinte demonstra.
 >
-> Se o ruído incomodar, declare `ANTHROPIC_DEFAULT_HAIKU_MODEL` apontando para um identificador que o gateway sirva — as tarefas auxiliares, como o título da sessão, usam o papel Haiku. O aviso some sem alterar o roteamento do trabalho principal.
+> Se o ruído incomodar, declare `ANTHROPIC_DEFAULT_HAIKU_MODEL` apontando para um identificador que o gateway sirva - as tarefas auxiliares, como o título da sessão, usam o papel Haiku. O aviso some sem alterar o roteamento do trabalho principal.
 
 ---
 
-## Boas Práticas para Operação Perpétua sem Custos
+<a id="boas-práticas-para-operação-perpétua-sem-custos"></a>
 
-Para garantir estabilidade contínua ao longo de semanas de trabalho:
+### Como conferir o resultado
+
+A primeira rota simulada retorna `429`, e a segunda responde em SSE. O diagnóstico mantém a primeira como falha e reconhece o texto da segunda. Esse teste verifica a leitura de cada nível pelo cliente local. A comutação pelo gateway é coberta pelo exercício de integração com rotas autorizadas.
+
+[Código do teste](../../tools/test_architecture_and_sizing.py)
+
+Na raiz do repositório, execute.
+
+```bash
+python3 tools/test_architecture_and_sizing.py -k test_fallback_probe
+```
+
+## Operação e limites das rotas de fallback
+
+Revalide a disponibilidade das rotas e a capacidade do modelo local durante a operação.
 
 1. **Priorize Modelos de Raciocínio no Topo do Combo:** Modelos como o Gemini 3.8 Flash High devem ficar nas primeiras posições porque mantêm a capacidade de planejamento agêntico do Claude Code em alto nível. Reserve os níveis gratuitos de contexto amplo, como o `nemotron-3.5-lightning:free`, para o meio da cascata.
 2. **Revalide a Cascata Periodicamente:** modelos gratuitos são descontinuados sem aviso, e um nível quebrado no meio da cascata só aparece quando os anteriores também falham. Rode `python3 src/test_arsenal.py` de tempos em tempos: ele testa cada nível isoladamente e acusa qualquer identificador que tenha saído do catálogo.
-3. **Utilize o Ollama como Última Barreira de Proteção:** ter o `openai-compatible-chat-ollama-local/qwen2.5-coder:latest` como nível final assegura que a cascata nunca termine em erro, mesmo com todos os provedores em nuvem fora do ar. Trate-o como garantia de continuidade, não como substituto: um modelo local pequeno não sustenta uma sessão de trabalho do Claude Code.
+3. **Utilize o Ollama como Última Barreira de Proteção:** ter o `openai-compatible-chat-ollama-local/qwen2.5-coder:latest` como nível final permite testar uma rota local quando os provedores em nuvem falham. O comportamento depende de memória, concorrência e suporte às ferramentas usadas na sessão.
 4. **Mantenha Chaves de Provedores Distintas:** Crie contas específicas para desenvolvimento na Groq, OpenRouter e Google AI Studio para manter as cotas gratuitas isoladas e com monitoramento independente no dashboard do 9Router.
-5. **Separe a Saída de Rede por Conta:** a prática nº 4 multiplica as contas — e é aí que aparece um risco que não vem da cascata, mas do gateway. Várias sessões na **mesma** conta são aceitas pelos provedores; o que destoa é o inverso: **várias contas saindo pelo mesmo IP**, que é o comportamento natural de um gateway com todas elas cadastradas. Para o provedor, isso tem o formato de uma revenda de acesso.
+5. **Separe a Saída de Rede por Conta:** a prática nº 4 multiplica as contas - e é aí que aparece um risco que não vem da cascata, mas do gateway. Várias sessões na **mesma** conta são aceitas pelos provedores; o que destoa é o inverso: **várias contas saindo pelo mesmo IP**, que é o comportamento natural de um gateway com todas elas cadastradas. Para o provedor, isso tem o formato de uma revenda de acesso.
 
-   Uma armadilha comum: **Tailscale não resolve isso sozinho**. Um exit node dá endereço estável ao *host*, não a cada conta — com cinco contas no mesmo gateway, as cinco continuam saindo pelo mesmo lugar. O que separa contas é o **vínculo por conta**, e não a tecnologia que gerou o endereço (VPS, proxy residencial ou segundo link servem igual).
+   Uma armadilha comum: **Tailscale não resolve isso sozinho**. Um exit node dá endereço estável ao *host*, não a cada conta - com cinco contas no mesmo gateway, as cinco continuam saindo pelo mesmo lugar. O que separa contas é o **vínculo por conta**, e não a tecnologia que gerou o endereço (VPS, proxy residencial ou segundo link servem igual).
 
-   O 9Router já modela isso: os endereços ficam em `proxyPools` e o vínculo vive **dentro de cada conexão**, em `providerSpecificData.proxyPoolId` + `connectionProxyEnabled`. Um pool por conta fixa a saída daquela conta, sem rotação. O painel do [9RTKSync](https://github.com/pathbit/9RTKSync) mostra o vínculo em modo somente leitura — *saída própria* ou *divide o endereço do gateway com N contas*, este último só a partir da segunda conta nessa situação —, para você enxergar quais contas dividem endereço antes que vire problema — a consulta está em [Egress and Multi-Session](https://github.com/pathbit/9RTKSync/blob/master/docs/wiki/Egress-And-Multi-Session.md). O [Artigo 0002](../../0002_claude_gravity_utilizando_9router/article/ARTICLE.md) detalha o mecanismo e o passo a passo.
+   O 9Router já modela isso: os endereços ficam em `proxyPools` e o vínculo vive **dentro de cada conexão**, em `providerSpecificData.proxyPoolId` + `connectionProxyEnabled`. Um pool por conta fixa a saída daquela conta, sem rotação. O painel do [9RTKSync](https://github.com/pathbit/9RTKSync) mostra o vínculo em modo somente leitura - *saída própria* ou *divide o endereço do gateway com N contas*, este último só a partir da segunda conta nessa situação - , para você enxergar quais contas dividem endereço antes que vire problema - a consulta está em [Egress and Multi-Session](https://github.com/pathbit/9RTKSync/blob/master/docs/wiki/Egress-And-Multi-Session.md). O [Artigo 0002](../../0002_claude_gravity_utilizando_9router/article/ARTICLE.md) detalha o mecanismo e o passo a passo.
 6. **Beneficie-se da Compressão RTK:** O 9Router traz filtros dedicados para saídas de `git diff`, `git status`, `git log`, `grep`, `tree`, `ls`, `find` e builds, ativos por padrão. Eles cortam o ruído repetitivo que o agente reenvia a cada turno e prolongam a vida útil de qualquer limite de taxa. A economia depende do tipo de saída que suas tarefas produzem  -  não medimos um percentual próprio, então trate qualquer número divulgado como estimativa até validar no seu fluxo.
 7. **Dimensione pela trava, não pelo palpite:** a cascata multi-provedor é, em termos de dimensionamento, a alavanca mais barata que existe  -  ela multiplica a capacidade efetiva **sem comprar conta nova**, porque a cota é contabilizada por conta e, no Antigravity, por **família de modelo**. É a mesma propriedade que faz o nível 4 continuar respondendo quando os três primeiros caem. O que ela não faz é dizer se o número de contas acertou.
 
@@ -1379,7 +1412,7 @@ Para operar o mesmo harness sem Antigravity e sem gateway, apontando o Claude Co
 
 **Onde a cascata deste artigo encontra o seu limite.** Tudo o que foi montado aqui responde à pergunta "de onde sai o próximo token quando esta conta acabar". Nenhuma linha responde a outra, que aparece assim que mais de uma pessoa usa a mesma montagem: *quem* consumiu o quê, e como impedir que uma pessoa sozinha esgote a cota do time antes do almoço. O 9Router escolhe a conta; ele não reparte a cota entre pessoas.
 
-Quem precisa disso põe um segundo proxy na frente — o LiteLLM trata o 9Router como se fosse um provedor comum, porque a API dele é compatível com OpenAI, e acrescenta por cima chave virtual por pessoa, orçamento por chave e teto de requisições por minuto. A cascata continua igual, embaixo; o que muda é que passa a existir um lugar onde se responde "quem paga a conta". O passo a passo está em [Chaining Gateways](https://github.com/pathbit/LiteLlmRTKSync/blob/master/docs/wiki/Chaining-Gateways.md).
+Quem precisa disso põe um segundo proxy na frente - o LiteLLM trata o 9Router como se fosse um provedor comum, porque a API dele é compatível com OpenAI, e acrescenta por cima chave virtual por pessoa, orçamento por chave e teto de requisições por minuto. A cascata continua igual, embaixo; o que muda é que passa a existir um lugar onde se responde "quem paga a conta". O passo a passo está em [Chaining Gateways](https://github.com/pathbit/LiteLlmRTKSync/blob/master/docs/wiki/Chaining-Gateways.md).
 
 ---
 
@@ -1406,4 +1439,4 @@ Na prática: use, copie, altere e redistribua à vontade, inclusive comercialmen
 
 ---
 
-Desenvolvido com ❤️ pela [Pathbit](https://pathbit.co/)
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

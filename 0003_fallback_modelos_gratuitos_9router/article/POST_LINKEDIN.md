@@ -1,3 +1,5 @@
+**Português (Brasil)** · [English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+
 Poucas coisas são tão frustrantes quanto estar no meio de uma refatoração crítica no terminal e receber:
 `HTTP Error 429: Too Many Requests (Rate limit exceeded)`
 
@@ -5,7 +7,7 @@ Quando você utiliza o Claude Code CLI em tarefas pesadas (rodar suítes de test
 
 A solução definitiva? Não depender de um único provedor.
 
-No artigo 0003 da série Pathbit AI for Devs, mostramos como transformar o gateway 9Router em uma central de alta resiliência, integrando 9 fontes de modelos gratuitos em Combos de Fallback Automático:
+No artigo 0003 da série Pathbit AI for Devs, mapeamos nove fontes de modelos e usamos cinco delas nos combos de fallback testados no 9Router. O levantamento inclui planos gratuitos, assinaturas e inferência local:
 
 🔄 Como funciona a Malha de Resiliência:
 Você cria um "Combo" no 9Router ordenando seus modelos preferidos. Por exemplo:

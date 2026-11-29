@@ -1,5 +1,7 @@
 # Post LinkedIn - Do Vibe Coding à Engenharia Determinística usando Spec-Driven Development (SDD) no Claude Code
 
+**Português (Brasil)** · [English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+
 O seu agente de IA não erra o problema por incapacidade técnica. Ele simplesmente acerta outro problema, o único que estava subentendido no seu pedido vago.
 
 Quando alguém digita no terminal "cria um endpoint que liste as transações do mês", o modelo de linguagem se depara com um vácuo de produto. Mês corrido dos últimos trinta dias? Mês calendário fechado? Mês contábil da organização?

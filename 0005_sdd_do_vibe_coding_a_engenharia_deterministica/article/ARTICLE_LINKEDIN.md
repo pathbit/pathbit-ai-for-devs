@@ -1,5 +1,7 @@
 # Do Vibe Coding à Engenharia Determinística usando Spec-Driven Development (SDD) no Claude Code
 
+**Português (Brasil)** · [English](ARTICLE_LINKEDIN.en.md) · [Español](ARTICLE_LINKEDIN.es.md)
+
 ![Capa do Artigo - SDD](../assets/00_cover_sdd.png)
 
 Nos últimos meses, a engenharia de software presenciou uma das maiores transformações de produtividade da história da computação. Ferramentas agênticas operando direto no terminal, como o Claude Code CLI, trouxeram janelas massivas de contexto, capacidade de leitura autônoma de diretórios e execução de comandos sem necessidade de intervenção manual contínua.
@@ -11,6 +13,12 @@ No entanto, essa velocidade revelou um paradoxo brutal nos times de tecnologia. 
 A resposta da maior parte do mercado a essa nova realidade tem sido o improviso conhecido como *vibe coding*. O desenvolvedor abre a CLI, digita um pedido genérico de uma linha e torce para que o modelo decida a arquitetura ideal por telepatia.
 
 Este artigo demonstra por que o *vibe coding* é insustentável na engenharia de software profissional e apresenta o **Spec Driven Development (SDD)**: a metodologia que transforma a especificação técnica na fonte primária da verdade, convertendo o código-fonte em um subproduto rigorosamente derivado e verificável.
+
+## Pré-requisitos obrigatórios
+
+[Node.js 22](https://nodejs.org/en/download)
+
+[Instalação e configuração do laboratório](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/README.md)
 
 ## SDD torna a entrega verificável, não a geração determinística
 
@@ -188,7 +196,9 @@ A disciplina de especificação atinge sua máxima eficiência quando apoiada po
 
 ---
 
-## O Arsenal de Prompts de Alta Certeza: Evidências Visuais e Validação Cruzada
+<a id="o-arsenal-de-prompts-de-alta-certeza-evidências-visuais-e-validação-cruzada"></a>
+
+## O Arsenal de Prompts de Alta Certeza - Evidências Visuais e Validação Cruzada
 
 Para extrair previsibilidade cirúrgica da IA, equipes maduras de SDD utilizam comandos operacionais que eliminam alucinações e viés cognitivo:
 
@@ -204,7 +214,9 @@ Isolando a sessão do subagente auditor, removemos todo o viés de confirmação
 
 ---
 
-## Estudo de caso prático: Ingestão e Telemetria em seis ciclos determinísticos de SDD
+<a id="estudo-de-caso-prático-ingestão-e-telemetria-em-seis-ciclos-determinísticos-de-sdd"></a>
+
+## Estudo de caso prático - Ingestão e Telemetria em seis ciclos determinísticos de SDD
 
 Para comprovar a viabilidade técnica do método em cenários corporativos, o repositório oficial da Pathbit disponibiliza uma API completa de ingestão, desduplicação e agregação inteligente em Node.js com Express e SQLite em modo WAL:
 
@@ -232,3 +244,25 @@ Todos os códigos-fonte, exemplos práticos, modelos de `CLAUDE.md` e comandos c
 ---
 
 #InteligenciaArtificial #SpecDrivenDevelopment #SDD #ClaudeCode #EngenhariaDeSoftware #VibeCoding #SoftwareArchitecture #Pathbit
+
+## Próximo artigo
+
+O [artigo 0006](../../0006_openspec_claude_code/article/ARTICLE.md) amplia o Agregador com a exportação CSV de favoritos e verifica o contrato HTTP em uma cópia descartável.
+
+## Show-Me-The-Code
+
+### Opção 1. Execute pelo guia do laboratório
+
+[Guia do laboratório](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/README.md)
+
+### Opção 2. Reproduza o caso com o material do laboratório
+
+[Exemplo isolado](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/examples/README.md)
+
+### Como conferir o resultado
+
+A suíte usa os critérios das especificações como verificações executáveis. Ela confere a paginação, os filtros, o resumo em cache e a troca de favoritos. Leia um teste ao lado da especificação correspondente para ver como o critério vira evidência.
+
+Confira o procedimento e o resultado esperado no [artigo completo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0005_sdd_do_vibe_coding_a_engenharia_deterministica/article/ARTICLE.md#como-conferir-o-resultado).
+
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

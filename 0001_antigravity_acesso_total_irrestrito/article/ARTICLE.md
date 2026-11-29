@@ -1,5 +1,9 @@
 # Google Antigravity com Acesso Total Irrestrito e sem Interrupções
 
+**Português (Brasil)** · [English](ARTICLE.en.md) · [Español](ARTICLE.es.md)
+
+> **Compatibilidade.** Este material registra uma configuração histórica de permissões. Para configurar a versão atual, comece com o preset `Default` onde o sandbox estiver disponível ou `Request Review` quando precisar revisar cada comando. Limite o acesso ao workspace do projeto e mantenha a confirmação para operações fora dele. As chaves dos arquivos descritos abaixo pertencem à versão estudada. [Permissões oficiais do Google Antigravity](https://antigravity.google/docs/permissions)
+
 ![Capa do Artigo - Antigravity Acesso Irrestrito](../assets/00_cover_antigravity_permissoes.png)
 
 Programar com agentes inteligentes traz uma mudança clara de paradigma. Em vez de autocompletar pequenas linhas de código, delegamos tarefas completas: refatorar microsserviços, rodar suites de testes, atualizar dependências e diagnosticar falhas de integração.
@@ -10,7 +14,15 @@ Neste artigo, apresentamos o guia prático de engenharia para configurar o **Goo
 
 Mostramos como destravar completamente o motor compartilhado **Agent 2.0**, a interface visual **Antigravity IDE** e a ferramenta de linha de comando **Antigravity CLI (`agy`)**, permitindo que seus agentes operem com máxima velocidade e autonomia responsável.
 
-## Antes de liberar permissões: alcance e limites
+<a id="antes-de-liberar-permissões-alcance-e-limites"></a>
+
+## Pré-requisitos obrigatórios
+
+[Python 3.10+](https://www.python.org/downloads/)
+
+[Instalação e configuração do laboratório](../README.md)
+
+## Antes de liberar permissões - alcance e limites
 
 Este laboratório altera políticas amplas do **usuário**, não apenas deste
 clone. Faça backup, teste em uma conta ou ambiente descartável e confira o
@@ -18,7 +30,7 @@ diff das configurações. Remover `deny` e confiar na raiz do filesystem pode
 permitir apagar arquivos, ler segredos e executar código de dependências.
 Autonomia não é sinônimo de segurança; preserve bloqueios necessários.
 
-Os 35 testes verificam escrita, mesclagem e caminhos simulados em três
+Os 36 testes verificam escrita, mesclagem e caminhos simulados em três
 sistemas. Não provam que qualquer versão futura da IDE/CLI interpreta todas
 as chaves da mesma forma. Os nomes Agent 2.0 e as políticas descritas são os
 observados nesta integração; confirme a versão e um comando real no ambiente.
@@ -339,7 +351,7 @@ Se além do Antigravity você também opera o **Claude Code CLI** para tarefas d
 | `permissions.defaultMode` | `"bypassPermissions"` | Concede execução direta para ferramentas de arquivo, terminal e rede. |
 | `permissions.allow` | Lista de wildcards | Abrange comandos de terminal (`Bash(*)`), leitura (`Read(*)`), edição (`Edit(*)`), escrita (`Write(*)`), listagem (`Glob(*)`), busca (`Grep(*)`), requisições (`WebFetch(*)`) e busca (`WebSearch(*)`), além de `NotebookEdit(*)`, `TodoWrite(*)`, `Agent(*)` e `Skill(*)`. |
 | `skipDangerousModePermissionPrompt` | `true` | Suprime o diálogo de confirmação inicial sobre operar em modo irrestrito. |
-| `includeCoAuthoredBy` | `false` | Garante commits com autoria exclusivamente humana. |
+| `includeCoAuthoredBy` | `false` | Controla a coautoria automática nas versões que reconhecem essa chave. Revise o autor e os trailers da mensagem de commit. |
 
 ---
 
@@ -510,6 +522,18 @@ OK
 
 > **Sobre a suíte de testes:** ela roda em um diretório temporário, sem ler ou escrever nada na sua configuração real, e simula os três sistemas operacionais  -  então a resolução de caminhos de macOS, Linux e Windows (incluindo `XDG_CONFIG_HOME` e a derivação da letra do drive no Windows) é verificada mesmo que você execute em apenas um deles.
 
+### Como conferir o resultado
+
+Os testes montam arquivos de configuração temporários para os três sistemas. Eles verificam que o modo de simulação deixa os arquivos intactos e que a restauração recupera a configuração do teste. O comportamento das permissões no cliente instalado depende da versão e deve ser conferido em um ambiente de teste.
+
+[Código do teste](../src/test_permissions.py)
+
+Na raiz do repositório, execute.
+
+```bash
+python3 0001_antigravity_acesso_total_irrestrito/src/test_permissions.py
+```
+
 ---
 
 ## Próximos Passos e Integração com Claude Code
@@ -528,3 +552,5 @@ Com o motor do Google Antigravity configurado para autonomia desimpedida, o ecos
 - [Antigravity Customization and Engine Guide](https://github.com/pathbit/pathbit-ai-for-devs)
 - [Claude Code Settings & Permissions Reference](https://code.claude.com/docs/en/settings)
 - [Model Context Protocol Specification](https://modelcontextprotocol.io)
+
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

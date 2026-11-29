@@ -1,4 +1,8 @@
-# Kit de Exemplos: Spec Driven Development
+<a id="kit-de-exemplos-spec-driven-development"></a>
+
+# Kit de Exemplos - Spec Driven Development
+
+**Português (Brasil)** · [English](README.en.md) · [Español](README.es.md)
 
 Este diretório é o ponto de partida prático do [artigo completo](../article/ARTICLE.md): um estudo de caso de SDD com Claude Code, a API "Agregador de Notícias com resumo por IA", construída em seis incrementos, cada um guiado por uma spec.
 
@@ -12,7 +16,7 @@ Este diretório é o ponto de partida prático do [artigo completo](../article/A
 
 ## Como usar
 
-1. Inicie um projeto Node.js 20+ (Express, better-sqlite3, rss-parser, @anthropic-ai/sdk, Vitest + supertest).
+1. Use [Node.js 22 com npm](https://nodejs.org/en/download). Para comparar os critérios com a implementação em Express e `better-sqlite3`, rode a versão pronta seguindo o [guia do laboratório](../README.md).
 2. Copie `CLAUDE.md.example` para `CLAUDE.md` na raiz do projeto.
 3. Copie a pasta `.claude/` para o projeto.
 4. Siga os ciclos usando as specs de `specs/`, na ordem: `01-feed-artigos.md` → `02-fontes-atualizar.md` → `03-resumo-ia.md` → `04-categorias-filtros.md` → `05-digest-testes.md` → `06-favoritos-dashboard-deploy.md`.

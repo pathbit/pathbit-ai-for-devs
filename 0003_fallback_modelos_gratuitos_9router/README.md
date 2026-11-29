@@ -1,5 +1,9 @@
 # pathbit-ai-for-devs
 
+**Português (Brasil)** · [English](README.en.md) · [Español](README.es.md)
+
+> **Integração histórica.** O Google informa que usar o login do Antigravity para acessar o serviço por software ou gateways de terceiros viola os termos do produto. Para agentes de código externos que usam Gemini, use uma credencial da API do Google AI Studio ou do Gemini Enterprise de acordo com seu ambiente. Os resultados deste artigo registram a integração na época do teste. [Perguntas frequentes do Google Antigravity](https://antigravity.google/docs/faq) · [Documentação da API Gemini](https://ai.google.dev/gemini-api/docs)
+
 ## 0003_fallback_modelos_gratuitos_9router
 
 ![Capa - Combos de Fallback e Modelos Gratuitos](assets/00_cover_arsenal_fallback.png)
@@ -19,12 +23,12 @@ Guia prático e orquestração de infraestrutura para criar um ecossistema de al
 
 ### Destaques da Solução
 
-- **Zero Paradas por Rate Limit (HTTP 429):** Comutação automática para o próximo modelo do combo quando o provedor atual falha por cota, indisponibilidade ou descontinuação  -  sem derrubar a sessão do Claude Code.
-- **9 Provedores Gratuitos Mapeados:** Antigravity (Google AI Pro), Kiro AWS Builder, Google AI Studio, Groq Cloud, Cerebras, OpenRouter Free, Cloudflare Workers AI, Mistral e Ollama Local. Os combos de referência integram Antigravity, OpenRouter, Groq, Mistral e Ollama Local; os demais ficam documentados como extensões da mesma cascata.
+- **Fallback em falhas de provedor:** O combo tenta o próximo modelo configurado quando a rota atual está sem cota ou indisponível. Teste a troca antes e depois do início do streaming.
+- **Nove rotas registradas no levantamento histórico:** Antigravity (Google AI Pro), Kiro AWS Builder, Google AI Studio, Groq Cloud, Cerebras, OpenRouter Free, Cloudflare Workers AI, Mistral e Ollama Local. Os combos de referência integram Antigravity, OpenRouter, Groq, Mistral e Ollama Local; os demais ficam documentados como extensões da mesma cascata.
 - **Laboratório de Simulação de Falhas:** Script automatizado (`src/simulate_fallback.py`) para validar cenários de erro 429, desautenticação de token (401) e auto-cura em tempo real.
-- **Continuidade Local com Ollama:** o nível final da cascata roda na sua máquina e garante que o gateway sempre devolva resposta, mesmo com todos os provedores em nuvem fora do ar. Testamos o harness do Claude Code com modelos de 0.5B a 7B: todos respondem à API, mas nenhum conduz uma sessão real de trabalho  -  trate o nível local como garantia de continuidade, não como substituto dos níveis em nuvem.
+- **Continuidade Local com Ollama:** o nível final usa modelos locais já baixados. Na amostra com modelos de 0,5B a 7B, todos responderam ao teste de API. A condução de uma sessão de desenvolvimento exige validar tool calling e contexto no modelo escolhido.
 - **Guardião de Auto-Renovação Contínua:** Container `9RTKSync` (imagem oficial `ghcr.io/pathbit/9rtksync:latest` do projeto [9RTKSync](https://github.com/pathbit/9RTKSync) · *9Router Universal Token & Connection Synchronizer*), executando com virtual environment dedicado (`/opt/venv`), monitorando o SQLite e mantendo a credencial do Antigravity renovada sem quedas na cascata.
-- **Autonomia Total sem Fricção:** Configurado com `--dangerously-skip-permissions` e `bypassPermissions` no `.claude/settings.local.json`.
+- **Permissões do agente:** mantenha as regras do seu projeto e a confirmação para operações sensíveis ao testar um gateway.
 - **Compatibilidade com 9Router e OmniRoute:** Explicação detalhada da resolução de URLs (`http://localhost:20128` vs `http://localhost:20128/v1`) e regras de nomenclatura de combos.
 - **Passo a Passo Visual Completo:** Prints reais de cada portal para obtenção dos tokens gratuitos e da configuração gráfica de provedores e combos no [9Router](https://github.com/decolua/9router).
 - **Scripts em Python Puro:** Provisionamento e testes 100% em Python via virtual environment, compatíveis com qualquer sistema operacional.
@@ -274,7 +278,7 @@ Ou diretamente pelo comando shell:
 
 > A chave é gerada localmente na primeira execução de `sync_antigravity_token.py` (artigo 0002) e gravada no `.env` do módulo (não versionado). Substitua o placeholder abaixo pelo valor que o script imprimir.
 
-**Caminho recomendado — com o arquivo de settings:**
+**Caminho recomendado - com o arquivo de settings:**
 
 ```bash
 cd examples
@@ -284,7 +288,7 @@ cp .claude/settings.local.json.example .claude/settings.local.json
 claude --settings .claude/settings.local.json --model arsenal-supremo
 ```
 
-**Alternativa — só variáveis de ambiente** (perde o `modelPicker`, os rótulos dos papéis e o kill switch do advisor):
+**Alternativa - só variáveis de ambiente** (perde o `modelPicker`, os rótulos dos papéis e o kill switch do advisor):
 
 ```bash
 # macOS e Linux (bash / zsh)
@@ -300,7 +304,9 @@ $env:CLAUDE_CODE_DISABLE_ADVISOR_TOOL="1"
 claude --dangerously-skip-permissions --model arsenal-supremo
 ```
 
-### 8. Acesso Remoto Seguro: Cloudflare Tunnel e Tailscale
+<a id="8-acesso-remoto-seguro-cloudflare-tunnel-e-tailscale"></a>
+
+### 8. Acesso Remoto Seguro - Cloudflare Tunnel e Tailscale
 
 Por padrão, o 9Router está vinculado ao loopback (`127.0.0.1:20128`) para proteger suas credenciais e tokens. Quando você precisar acessar os combos do 9Router a partir de outras máquinas, notebooks ou celulares:
 
@@ -309,15 +315,15 @@ Por padrão, o 9Router está vinculado ao loopback (`127.0.0.1:20128`) para prot
 > 2. `REQUIRE_API_KEY=true` (com chave gerada para suas ferramentas)
 > Se o gateway for exposto com `REQUIRE_API_KEY=false`, qualquer um que descobrir o link poderá consumir seus limites de inferência.
 
-* **Opção 1 — Cloudflare Quick Tunnel (URL pública temporária):**
+* **Opção 1 - Cloudflare Quick Tunnel (URL pública temporária):**
   ```bash
   docker compose --profile tunel up -d
   docker logs claudegravity-tunel
   ```
   O log exibirá a URL `https://...trycloudflare.com` pronta para uso. Você também pode ativar pelo botão **Tunnel** no painel do 9Router.
-* **Opção 2 — Cloudflare Tunnel Nomeado (Domínio Próprio):**
+* **Opção 2 - Cloudflare Tunnel Nomeado (Domínio Próprio):**
   Defina `TUNNEL_TOKEN=<seu_token>` no `.env` e inicie com `docker compose --profile tunel up -d`.
-* **Opção 3 — Tailscale (VPN Mesh Privada — Recomendado):**
+* **Opção 3 - Tailscale (VPN Mesh Privada - Recomendado):**
   Não publica nada na internet pública: apenas seus dispositivos autorizados na tailnet alcançam o 9Router.
   Defina `TS_AUTHKEY` no `.env` e suba o perfil:
   ```bash
@@ -362,4 +368,4 @@ Na prática: use, copie, altere e redistribua à vontade, inclusive comercialmen
 
 ---
 
-Desenvolvido com ❤️ pela [Pathbit](https://pathbit.co/)
+Desenvolvido com ❤️ pela [Pathbit](https://www.pathbit.com.br/)

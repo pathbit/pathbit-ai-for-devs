@@ -1,5 +1,9 @@
 # pathbit-ai-for-devs
 
+**Português (Brasil)** · [English](README.en.md) · [Español](README.es.md)
+
+> **Compatibilidade.** Este material registra uma configuração histórica de permissões. Para configurar a versão atual, comece com o preset `Default` onde o sandbox estiver disponível ou `Request Review` quando precisar revisar cada comando. Limite o acesso ao workspace do projeto e mantenha a confirmação para operações fora dele. As chaves dos arquivos descritos abaixo pertencem à versão estudada. [Permissões oficiais do Google Antigravity](https://antigravity.google/docs/permissions)
+
 ## 0001_antigravity_acesso_total_irrestrito
 
 ![Capa - Antigravity Acesso Irrestrito](assets/00_cover_antigravity_permissoes.png)
@@ -13,9 +17,7 @@
 
 ### Resumo
 
-Guia completo e utilitários multiplataforma para configurar o **Google Antigravity** em modo de **Acesso Total Irrestrito** no macOS, Linux e Windows.
-
-Elimina todas as confirmações manuais, aprovações de terminal e diálogos de confiança no **Antigravity IDE**, na **CLI (`agy`)** e no motor compartilhado **Agent 2.0**, permitindo que agentes operem com velocidade e autonomia contínua.
+Estudo histórico dos arquivos de permissões do Google Antigravity e da CLI `agy` em macOS, Linux e Windows. Os utilitários do repositório permitem estudar leitura, mudança e restauração de configurações em cenários simulados.
 
 - Suporte completo e unificado aos 3 principais sistemas operacionais.
 - Script de setup automatizado e idempotente em Python puro (`src/setup_permissions.py`).
@@ -57,7 +59,7 @@ Elimina todas as confirmações manuais, aprovações de terminal e diálogos de
     ├── setup_permissions.py               # Aplicador multiplataforma de permissões com backup
     ├── verify_permissions.py              # Diagnóstico automatizado de integridade
     ├── restore_permissions.py             # Restaurador seguro de backups
-    └── test_permissions.py                # Suite de 35 testes multiplataforma
+    └── test_permissions.py                # Suite de 36 testes multiplataforma
 ```
 
 ---
@@ -114,7 +116,15 @@ Antes de executar os scripts de configuração e validação, assegure que as se
 
 ---
 
-### Como Executar
+### Início rápido com dados simulados
+
+Para verificar os utilitários sem alterar sua configuração pessoal, execute nesta pasta com [Python](https://www.python.org/downloads/):
+
+```sh
+python3 src/test_permissions.py
+```
+
+### Como Executar a reprodução histórica
 
 #### 1. Diagnóstico Inicial
 

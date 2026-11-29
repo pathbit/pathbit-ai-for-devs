@@ -1,5 +1,9 @@
 # pathbit-ai-for-devs
 
+**Português (Brasil)** · [English](README.en.md) · [Español](README.es.md)
+
+> **Integração histórica.** O Google informa que usar o login do Antigravity para acessar o serviço por software ou gateways de terceiros viola os termos do produto. Para agentes de código externos que usam Gemini, use uma credencial da API do Google AI Studio ou do Gemini Enterprise de acordo com seu ambiente. Os resultados deste artigo registram a integração na época do teste. [Perguntas frequentes do Google Antigravity](https://antigravity.google/docs/faq) · [Documentação da API Gemini](https://ai.google.dev/gemini-api/docs)
+
 ## 0002_claude_gravity_utilizando_9router
 
 ![Capa - ClaudeGravity](assets/00_cover_claudegravity.png)
@@ -13,17 +17,12 @@
 
 ### Resumo
 
-Este módulo apresenta o **ClaudeGravity**, arquitetura que conecta o harness de desenvolvimento do **Claude Code** aos modelos de alta capacidade do **Google Antigravity (Google AI Pro)** utilizando o gateway inteligente **9Router**.
+Este módulo documenta a arquitetura histórica do **ClaudeGravity**. Use a verificação local de saúde para estudar o gateway com Docker. Para inferência em uma integração nova, siga a nota de compatibilidade e as rotas oficiais do provedor.
 
-Enquanto o mercado popularizou o conceito de *DeepClaude* (DeepSeek como cérebro de raciocínio dentro do harness do Claude Code), o **ClaudeGravity** desbloqueia o ecossistema Gemini (3.8, 3.7, 3.6 e Gemini Pro) com contexto de 1 milhão de tokens, aproveitando sua assinatura AI Pro sem cobrança de tokens na API do Google AI Studio.
-
-- Base fundamentada no [Artigo 0001 - Google Antigravity com Acesso Total Irrestrito e sem Interrupções](../0001_antigravity_acesso_total_irrestrito/) para destravar o motor Agent 2.0.
-- Execução isolada via **Docker Compose** (método recomendado para produção).
-- Alternativa de instalação **Nativa (CLI)**.
-- Roteamento nativo para **Gemini 3.8 Flash**, **Gemini 3.7 Flash**, **Gemini 3.6 Flash**, **Gemini 3.1 Pro**, **Claude Sonnet 4.6 (Thinking)** e **GPT-OSS 120B**.
-- Configuração de zero-interrupção com `--dangerously-skip-permissions` no Claude Code e AGY.
-- Integração irrestrita com servidores MCP e com o terminal, sem confirmação a cada passo.
-- Compressão automática de payloads de ferramentas com o **RTK Token Saver**, com filtros dedicados para `git diff`, `grep`, `tree` e saídas de build. A economia real depende do tipo de saída que o agente produz.
+- Execução local do 9Router em Docker Compose.
+- Tradução de protocolo, diagnóstico de versões e interpretação de respostas de erro.
+- Configurações e medições da época da integração, com IDs de catálogo do gateway.
+- Compressão de saídas de ferramentas via RTK. A economia depende do tipo de saída.
 
 ---
 
@@ -40,7 +39,7 @@ Enquanto o mercado popularizou o conceito de *DeepClaude* (DeepSeek como cérebr
 - **Outros Modelos via Antigravity:**
   - `ag/claude-sonnet-4-6` e `ag/claude-opus-4-6-thinking`
   - `ag/gpt-oss-120b-medium`
-- **Guardião de Auto-Renovação Contínua:** Container `router-sync` (imagem oficial `ghcr.io/pathbit/9rtksync:latest` do projeto [9RTKSync](https://github.com/pathbit/9RTKSync) · *9Router Universal Token & Connection Synchronizer*), executando com virtual environment dedicado (`/opt/venv`), mantendo as conexões do [9Router](https://github.com/decolua/9router) eternamente ativas e prevenindo erros 401 e 503.
+- **Guardião de Auto-Renovação Contínua:** Container `router-sync` (imagem oficial `ghcr.io/pathbit/9rtksync:latest` do projeto [9RTKSync](https://github.com/pathbit/9RTKSync) · *9Router Universal Token & Connection Synchronizer*), executando com virtual environment dedicado (`/opt/venv`), acompanhando a saúde das conexões autorizadas do [9Router](https://github.com/decolua/9router). Novas autenticações e indisponibilidades devem ser tratadas na origem.
 - **Ambiente:** Python 3.14.7+ (mínimo 3.10+), Node.js 18+ e Docker com o plugin Compose v2
 
 ---
@@ -252,7 +251,9 @@ npm install -g 9router
 
 O serviço abrirá a mesma porta `20128` localmente.
 
-#### 6. Acesso Remoto Seguro: Cloudflare Tunnel e Tailscale
+<a id="6-acesso-remoto-seguro-cloudflare-tunnel-e-tailscale"></a>
+
+#### 6. Acesso Remoto Seguro - Cloudflare Tunnel e Tailscale
 
 Por padrão, as portas estão presas em `127.0.0.1`. Para acessar o 9Router remotamente (de outro computador, notebook, celular ou compartilhar com o time):
 
@@ -261,7 +262,7 @@ Por padrão, as portas estão presas em `127.0.0.1`. Para acessar o 9Router remo
 > 2. `REQUIRE_API_KEY=true` (com `ANTHROPIC_API_KEY` gerada)
 > Sem essas duas diretivas ativas, qualquer um que alcançar a URL pública poderá consumir suas cotas do Antigravity.
 
-* **Opção 1 — Cloudflare Quick Tunnel (URL pública efêmera):**
+* **Opção 1 - Cloudflare Quick Tunnel (URL pública efêmera):**
   - Suba o perfil com:
     ```bash
     docker compose --profile tunel up -d
@@ -269,10 +270,10 @@ Por padrão, as portas estão presas em `127.0.0.1`. Para acessar o 9Router remo
     ```
   - Copie o endereço `https://...trycloudflare.com` exibido nos logs.
   - Alternativamente, clique no botão **Tunnel** na tela *API Endpoint* do painel do 9Router.
-* **Opção 2 — Cloudflare Tunnel Nomeado (Domínio Próprio):**
+* **Opção 2 - Cloudflare Tunnel Nomeado (Domínio Próprio):**
   - Defina `TUNNEL_TOKEN=<seu_token>` no arquivo `.env`.
   - Suba o container com `docker compose --profile tunel up -d`.
-* **Opção 3 — Tailscale (Rede Privada Mesh — Recomendado):**
+* **Opção 3 - Tailscale (Rede Privada Mesh - Recomendado):**
   - Não expõe nenhuma porta para a internet; apenas seus dispositivos autorizados na tailnet alcançam o 9Router.
   - Defina `TS_AUTHKEY` no `.env` e suba o perfil:
     ```bash
@@ -412,4 +413,4 @@ Na prática: use, copie, altere e redistribua à vontade, inclusive comercialmen
 
 ---
 
-Desenvolvido com ❤️ pela [Pathbit](https://pathbit.co/)
+Desenvolvido com ❤️ pela [Pathbit](https://www.pathbit.com.br/)

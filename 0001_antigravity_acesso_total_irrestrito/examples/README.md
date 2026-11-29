@@ -1,5 +1,7 @@
 # Ambiente Prático de Execução e Testes - Antigravity
 
+**Português (Brasil)** · [English](README.en.md) · [Español](README.es.md)
+
 Este diretório funciona como o espaço isolado de testes e validação prática do **Google Antigravity** e de agentes autônomos para o Artigo 0001.
 
 ---

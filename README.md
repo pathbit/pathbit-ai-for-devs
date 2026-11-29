@@ -1,8 +1,25 @@
 # 🚀 Pathbit AI for Devs
 
+[English](README.en.md) · [Español](README.es.md)
+
 Arquiteturas agênticas e engenharia de inteligência artificial para desenvolvedores, publicadas pela **Pathbit**.
 
 ---
+
+## Pré-requisitos
+
+Instale [Python 3.10 ou posterior](https://www.python.org/downloads/) e [Git](https://git-scm.com/install/) para o teste do início rápido. Para executar o Agregador, instale [Node.js 22 com npm](https://nodejs.org/en/download/archive/v22.23.1). Os demais requisitos ficam no guia de cada módulo.
+
+## Início rápido
+
+[Baixe o ZIP](https://github.com/pathbit/pathbit-ai-for-devs/archive/refs/heads/master.zip) ou clone o repositório. Na pasta que contém este README, verifique as cópias descartáveis, os patches e a configuração usados nos exercícios publicados.
+
+```sh
+python3 --version
+python3 tools/test_series_labs.py -v
+```
+
+A saída deve mostrar **quatro testes aprovados** e terminar em `OK`. No PowerShell, use `py -3` no lugar de `python3`. Depois, escolha o [Agregador no 0005](0005_sdd_do_vibe_coding_a_engenharia_deterministica/README.md) ou a [exportação de favoritos no 0006](0006_openspec_claude_code/README.md).
 
 ## 📚 Artigos Disponíveis
 
@@ -267,14 +284,18 @@ Com [Python 3.10 ou posterior](https://www.python.org/downloads/), Git e Make, a
 make test-articles
 ```
 
+O alvo executa os quatro testes do início rápido e deve terminar em `OK`.
+
 ### Suíte local do repositório
 
-Para executar também os testes do Agregador, use o [Node.js com npm](https://nodejs.org/en/download). A suíte foi verificada com Node.js 22. Use a mesma versão do Node na instalação e nos testes do módulo nativo de SQLite.
+Para executar também os testes do Agregador, use [Node.js 22 com npm](https://nodejs.org/en/download/archive/v22.23.1). Use a mesma versão do Node na instalação e nos testes do módulo nativo de SQLite.
 
 ```bash
 npm ci --prefix 0005_sdd_do_vibe_coding_a_engenharia_deterministica
-make test-unit test-app
+make test-app
 ```
+
+O resultado esperado é de **nove testes aprovados**. Use `make test-unit` para a suíte Python e as verificações editoriais com os três repositórios RTK em pastas vizinhas. Se estiverem em outro lugar, siga a [validação cruzada com os projetos RTK](#opção-5-validação-cruzada-com-os-projetos-rtk).
 
 ### Opção 1. Diagnóstico e integração em contêiner
 
@@ -370,10 +391,10 @@ A senha de teste muda quando o painel permite editá-la pela interface. Se a sen
 
 ## Contributing and Branch Protection
 
-1. Crie um fork e clone-o.
+1. [Crie um fork](https://docs.github.com/pt/pull-requests/how-tos/work-with-forks/fork-a-repo) e clone-o. Ative o hook de autoria com `git config --local core.hooksPath .githooks`.
 2. Crie uma pasta `XXXX_titulo_do_artigo` seguindo a estrutura de artigos.
 3. Adicione o artigo à lista deste README, execute `make valida-consistencia` e rode as verificações aplicáveis ao laboratório antes de solicitar revisão.
-4. Abra um pull request do seu fork para `master` e aguarde a revisão.
+4. Abra um pull request do seu fork para `master` com os comandos e resultados do laboratório alterado e aguarde a revisão.
 
 Para informar um erro ou sugerir um artigo, [abra uma issue](https://github.com/pathbit/pathbit-ai-for-devs/issues).
 

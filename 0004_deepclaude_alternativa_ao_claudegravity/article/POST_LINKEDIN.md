@@ -1,3 +1,5 @@
+**Português (Brasil)** · [English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+
 E se você quiser usar o Claude Code no terminal sem precisar de Docker, sem gateway local e sem conta no Google Antigravity?
 
 Apresentamos o DeepClaude: a arquitetura que desacopla o harness de desenvolvimento do Claude Code da Anthropic, conectando-o diretamente aos modelos analíticos da família DeepSeek.

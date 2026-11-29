@@ -1,4 +1,6 @@
-E se você pudesse usar a melhor interface de desenvolvimento em terminal do mundo (Claude Code CLI) alimentada pela infraestrutura massiva do Google Antigravity (Gemini 3.8 Flash com 1M de tokens) — sem pagar nenhum centavo a mais por tokens de API?
+**Português (Brasil)** · [English](POST_LINKEDIN.en.md) · [Español](POST_LINKEDIN.es.md)
+
+E se você pudesse usar a melhor interface de desenvolvimento em terminal do mundo (Claude Code CLI) alimentada pela infraestrutura massiva do Google Antigravity (Gemini 3.8 Flash com 1M de tokens) - sem pagar nenhum centavo a mais por tokens de API?
 
 Apresentamos o ClaudeGravity: a arquitetura de engenharia que conecta o harness do Claude Code diretamente à sua conta Google AI Pro através do gateway inteligente 9Router em container Docker.
 

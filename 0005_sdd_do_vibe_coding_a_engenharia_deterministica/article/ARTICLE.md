@@ -1,5 +1,7 @@
 # Do Vibe Coding à Engenharia Determinística usando Spec-Driven Development (SDD) no Claude Code
 
+**Português (Brasil)** · [English](ARTICLE.en.md) · [Español](ARTICLE.es.md)
+
 ![Capa do Artigo - SDD](../assets/00_cover_sdd.png)
 
 Nos quatro primeiros artigos desta série, construímos toda a infraestrutura computacional para operar inteligência artificial com autonomia no terminal. No [Artigo 0001](../../0001_antigravity_acesso_total_irrestrito/article/ARTICLE.md), liberamos o acesso irrestrito ao sistema com o motor Agent 2.0 no Google Antigravity. No [Artigo 0002](../../0002_claude_gravity_utilizando_9router/article/ARTICLE.md), criamos o ClaudeGravity para utilizar modelos Gemini no Claude Code via 9Router sem custos de API. No [Artigo 0003](../../0003_fallback_modelos_gratuitos_9router/article/ARTICLE.md), montamos a malha de fallback automático com provedores gratuitos. E no [Artigo 0004](../../0004_deepclaude_alternativa_ao_claudegravity/article/ARTICLE.md), conectamos modelos DeepSeek diretamente ao harness oficial da Anthropic.
@@ -11,6 +13,12 @@ Com essa malha técnica estabilizada, o desenvolvedor dispõe de uma máquina de
 A resposta mais comum no mercado tem sido o improviso (`_eu chamo de freestyle hehehe_`) conhecido como *vibe coding*. O desenvolvedor abre o terminal, digita um comando de uma frase em linguagem natural e espera que o modelo adivinhe as decisões de arquitetura e produto por telepatia. Em poucos segundos, o agente gera centenas de linhas de código funcional, os testes preliminares passam e a entrega sobe para homologação. Semanas mais tarde, a equipe descobre que o agente adotou premissas silenciosas que contrariam o modelo de negócio, forçando dias de depuração arqueológica para reconstruir qual alvo o modelo imaginou.
 
 Este artigo apresenta o **Spec Driven Development (SDD)**, a disciplina que substitui a loteria dos prompts soltos por especificações executáveis e verificáveis. Mostramos como inverter a relação tradicional entre documentação e código, colocando a especificação escrita como a fonte primária da verdade. Exploramos a anatomia técnica de uma especificação precisa, as armadilhas comuns de ambiguidade, o ciclo iterativo em seis fases, o funcionamento cognitivo da janela de contexto e como os recursos nativos do Claude Code removem o atrito operacional desse método em sistemas de produção.
+
+## Pré-requisitos obrigatórios
+
+[Node.js 22](https://nodejs.org/en/download)
+
+[Instalação e configuração do laboratório](../README.md)
 
 ## SDD torna a entrega verificável, não a geração determinística
 
@@ -31,7 +39,9 @@ revisão humana e evidências continuam sendo decisões de engenharia.
 
 ---
 
-## A economia invertida do software: Da ilusão do freestyle à engenharia determinística
+<a id="a-economia-invertida-do-software-da-ilusão-do-freestyle-à-engenharia-determinística"></a>
+
+## A economia invertida do software - Da ilusão do freestyle à engenharia determinística
 
 A ascensão dos agentes de inteligência artificial alterou radicalmente o custo de digitação de código, mas não alterou a economia das decisões de produto e arquitetura.
 
@@ -65,7 +75,9 @@ Por que o SDD faz sentido econômico hoje, quando métodos formais do passado er
 
 Com agentes autônomos, essa equação se inverteu por completo. Um engenheiro experiente investe dez minutos para estruturar trinta linhas de especificação cirúrgica com critérios de aceite binários. Em seguida, o agente consome esse documento e gera quinhentas linhas de código, schemas e testes unitários em menos de um minuto. A alavancagem de especificar é ordens de grandeza superior à alavancagem de digitar código.
 
-### O Paradoxo da Velocidade: A Ilusão do Minuto Zero vs. o Muro do Minuto 20
+<a id="o-paradoxo-da-velocidade-a-ilusão-do-minuto-zero-vs-o-muro-do-minuto-20"></a>
+
+### O Paradoxo da Velocidade - A Ilusão do Minuto Zero vs. o Muro do Minuto 20
 
 Um dos maiores equívocos de quem migra do *vibe coding* para o Spec-Driven Development é a expectativa ingênua de que o SDD será "mais rápido" logo no primeiro segundo de interação. Ele não é. E compreender essa dinâmica é a chave para não abandonar o método precocemente.
 
@@ -244,7 +256,9 @@ Para validar a qualidade de uma especificação antes de submetê-la ao Claude C
 
 Toda vez que você reler a sua especificação e pensar "aqui um desenvolvedor júnior precisaria me perguntar qual formato de data utilizar", você acabou de identificar uma decisão em aberto que o modelo completará por adivinhação estatística.
 
-### O Tamanho Ideal de uma Especificação: O Sweet Spot de 100 a 300 Linhas
+<a id="o-tamanho-ideal-de-uma-especificação-o-sweet-spot-de-100-a-300-linhas"></a>
+
+### O Tamanho Ideal de uma Especificação - O Sweet Spot de 100 a 300 Linhas
 
 Uma das dúvidas mais frequentes de equipes que adotam o SDD é: *"qual deve ser o tamanho de um arquivo de especificação?"*. A resposta técnica é direta: **o tamanho ideal de uma especificação executável fica entre 100 e 300 linhas de Markdown**.
 
@@ -268,11 +282,13 @@ O Spec Driven Development não é um evento estático de início de projeto, mas
 
 O fluxo de cada incremento atravessa seis fases encadeadas:
 
-### Fase 0 - Princípios globais: A Constituição Viva (`CLAUDE.md` e `AGENTS.md`)
+<a id="fase-0---princípios-globais-a-constituição-viva-claudemd-e-agentsmd"></a>
+
+### Fase 0 - Princípios globais - A Constituição Viva (`CLAUDE.md` e `AGENTS.md`)
 Definição dos padrões duradouros do repositório que se aplicam a todos os incrementos futuros: convenções de formatação, suítes de teste, políticas de branches, stack tecnológica e regras inegociáveis de governança.
 
 No ecossistema moderno de agentes de código, essa constituição se materializa em dois padrões complementares:
-- **`AGENTS.md` (Padrão Aberto da Indústria):** Documento agnóstico adotado pela comunidade para instruir qualquer agente de inteligência artificial que opere no repositório — seja o Claude Code, Codex, Devin, Cursor, Windsurf, Copilot, Cline ou Antigravity.
+- **`AGENTS.md` (Padrão Aberto da Indústria):** Documento agnóstico adotado pela comunidade para instruir qualquer agente de inteligência artificial que opere no repositório - seja o Claude Code, Codex, Devin, Cursor, Windsurf, Copilot, Cline ou Antigravity.
 - **`CLAUDE.md` (Harness Nativo do Claude Code):** Arquivo lido prioritariamente pela CLI do Claude Code na inicialização de cada sessão. Quando ambos os arquivos coexistem, o Claude Code carrega o `CLAUDE.md`, que pode apontar para o `AGENTS.md` e reforçar as regras locais imediatas.
 
 > **Regra Inegociável de Governança (Autoria Humana Sempre):** Tanto no `CLAUDE.md` quanto no `AGENTS.md`, uma das regras mais críticas é a proibição absoluta de assinaturas sintéticas de IA em mensagens de commit (como `Co-Authored-By: Claude...` ou `🤖 Generated with...`). Essa diretriz é vital porque plataformas como o GitHub montam a lista pública de *Contributors* a partir desses metadados de commit, podendo incluir contas de bots como colaboradoras oficiais do projeto e corromper o índice histórico. No SDD da Pathbit, todo commit carrega estritamente a identidade humana do engenheiro responsável.
@@ -353,7 +369,9 @@ Uma bateria inteira de testes verdes comprova que a aplicação opera estritamen
 
 ---
 
-## Governança de engenharia e SDD em equipe: Por que o SDD não é apenas para desenvolvedores
+<a id="governança-de-engenharia-e-sdd-em-equipe-por-que-o-sdd-não-é-apenas-para-desenvolvedores"></a>
+
+## Governança de engenharia e SDD em equipe - Por que o SDD não é apenas para desenvolvedores
 
 Quando múltiplos profissionais colaboram em um ecossistema acelerado por agentes autônomos de inteligência artificial, o SDD transcende a função de método de codificação individual e se torna o **sistema operacional de alinhamento de toda a organização de tecnologia e produto**.
 
@@ -482,11 +500,15 @@ Aponte também o que foi implementado e não estava na spec. Não sugira melhori
 
 O auditor recebe exclusivamente a especificação e o `git diff`. Como sua janela de contexto não contém o histórico de tentativa e erro do implementador, sua avaliação detecta pontos cegos com total neutralidade.
 
-### 5. Arsenal de Prompts de Alta Certeza: Evidências Visuais e Validação Cruzada
+<a id="5-arsenal-de-prompts-de-alta-certeza-evidências-visuais-e-validação-cruzada"></a>
+
+### 5. Arsenal de Prompts de Alta Certeza - Evidências Visuais e Validação Cruzada
 
 Para extrair o nível máximo de confiabilidade dos agentes e transformar a entrega em um processo determinístico, utilizamos prompts especializados de **alta certeza**. Esses prompts colocam o modelo em um funil de validação sem escapatórias:
 
-#### Prompt 1: Prova com Evidências Visuais em Navegador Real (Auditoria de Wireframes)
+<a id="prompt-1-prova-com-evidências-visuais-em-navegador-real-auditoria-de-wireframes"></a>
+
+#### Prompt 1 - Prova com Evidências Visuais em Navegador Real (Auditoria de Wireframes)
 O maior risco no desenvolvimento de frontend com IA é a "alucinação de interface": o agente declara que a tela está pronta e bonita apenas porque gerou classes CSS plausíveis, mas a página real apresenta elementos sobrepostos, contraste quebrado ou responsividade arruinada.
 
 Para blindar o visual da aplicação contra qualquer suposição, utilizamos este prompt de auditoria estrita:
@@ -501,7 +523,9 @@ PROVE COM EVIDENCIAS VISUAIS EM NAVEGADOR REAL VALIDANDO DE FORMA RESTRITA TODO 
 2. **Validação Restrita contra Wireframe:** O agente inspeciona visualmente cada componente contra o wireframe canônico em `./docs/design/wireframes/v1/*` (grid, header, barra de busca, cards, badges de fontes, estados vazios e modais).
 3. **Governança de Evidências em `tmp/`:** Todas as capturas de tela em alta resolução e o relatório comparativo são gravados exclusivamente em `./tmp/evidencias/specs/<spec>/`, preservando a árvore de código-fonte limpa e auditável.
 
-#### Prompt 2: Validação Cruzada de Critérios Binários de Aceite (Auditoria de Spec & Zero Viés)
+<a id="prompt-2-validação-cruzada-de-critérios-binários-de-aceite-auditoria-de-spec--zero-viés"></a>
+
+#### Prompt 2 - Validação Cruzada de Critérios Binários de Aceite (Auditoria de Spec & Zero Viés)
 Quando a implementação é finalizada, usamos um prompt para acionar uma sessão independente de revisão:
 
 ```text
@@ -511,7 +535,9 @@ INICIE UMA SESSÃO ISOLADA DE AUDITORIA (SEM VIÉS COGNITIVO DA SESSÃO PRINCIPA
 3. REGISTRE O RELATÓRIO DE AUDITORIA EM ./tmp/evidencias/specs/<spec>/auditoria_cruzada.md
 ```
 
-#### Prompt 3: Auditoria Cruzada Multidisciplinar das 6 Camadas
+<a id="prompt-3-auditoria-cruzada-multidisciplinar-das-6-camadas"></a>
+
+#### Prompt 3 - Auditoria Cruzada Multidisciplinar das 6 Camadas
 Para garantir que nenhuma disciplina foi esquecida ou tratada de forma superficial:
 
 ```text
@@ -525,14 +551,18 @@ EXECUTE UMA AUDITORIA CRUZADA MULTIDISCIPLINAR NAS 6 DISCIPLINAS DO SDD:
 SALVE O LAUDO DE CONFORMIDADE EM ./tmp/evidencias/specs/<spec>/relatorio_multidisciplinar.md
 ```
 
-#### Prompt 4: Blindagem de Governança e Autoria Humana no Git
+<a id="prompt-4-blindagem-de-governança-e-autoria-humana-no-git"></a>
+
+#### Prompt 4 - Blindagem de Governança e Autoria Humana no Git
 Para assegurar a integridade do repositório antes de qualquer push:
 
 ```text
 INSPECIONE O HISTÓRICO DO GIT (git log -n 5) E AUDITE SE TODOS OS COMMITS POSSUEM AUTORIA EXCLUSIVAMENTE HUMANA, SEM QUALQUER TRAILER SINTÉTICO ('Co-Authored-By: Claude', 'Signed-off-by: AI'). CONFIRME SE O .gitignore BLINDA O REPOSITÓRIO CONTRA METADADOS (.DS_Store), ARQUIVOS DE BANCO LOCAIS (.sqlite, .db) E CREDENCIAIS (.env).
 ```
 
-### 6. Memória Viva do Repositório: A Arquitetura em Três Níveis (`CLAUDE.md`, `AGENTS.md` e `docs/`)
+<a id="6-memória-viva-do-repositório-a-arquitetura-em-três-níveis-claudemd-agentsmd-e-docs"></a>
+
+### 6. Memória Viva do Repositório - A Arquitetura em Três Níveis (`CLAUDE.md`, `AGENTS.md` e `docs/`)
 Para evitar que o modelo sofra de "amnésia arquitetural" ao longo de semanas de desenvolvimento, o repositório adota uma arquitetura modular de memória viva:
 
 1. **`CLAUDE.md` Ultra-Enxuto (Harness do Claude Code):** Em vez de inchar o arquivo principal com centenas de linhas, o `CLAUDE.md` pode ser tão direto quanto importar `@AGENTS.md` ou declarar atalhos operacionais imediatos (`npm start`, `npm test`) e slash commands.
@@ -560,7 +590,9 @@ Essa separação registra a cronologia da intenção antes da escrita do código
 
 ---
 
-## Estudo de caso prático: A API de Agregação e Telemetria em seis ciclos determinísticos de SDD
+<a id="estudo-de-caso-prático-a-api-de-agregação-e-telemetria-em-seis-ciclos-determinísticos-de-sdd"></a>
+
+## Estudo de caso prático - A API de Agregação e Telemetria em seis ciclos determinísticos de SDD
 
 Para demonstrar a eficácia prática da metodologia em cenários reais de engenharia, o repositório oficial da Pathbit disponibiliza no diretório `examples/` uma API completa de ingestão, agregação e sumarização com IA, desenvolvida em Node.js com Express, persistência relacional SQLite em modo WAL e integração com modelos de linguagem.
 
@@ -601,9 +633,31 @@ Quando o custo de produzir código colapsa, a habilidade mais valiosa de um dese
 
 ---
 
+## Show-Me-The-Code
+
+### Opção 1. Execute pelo guia do laboratório
+
+[Guia do laboratório](../README.md)
+
+### Opção 2. Reproduza o caso com o material do laboratório
+
+[Exemplo isolado](../examples/README.md)
+
+### Como conferir o resultado
+
+A suíte usa os critérios das especificações como verificações executáveis. Ela confere a paginação, os filtros, o resumo em cache e a troca de favoritos. Leia um teste ao lado da especificação correspondente para ver como o critério vira evidência.
+
+[Código do teste](../tests/artigos.test.js)
+
+Na raiz do repositório, execute.
+
+```bash
+make test-app
+```
+
 ## Referências Bibliográficas
 
-- [Beck, Kent: Test-Driven Development by Example (Addison-Wesley)](https://www.oreilly.com/library/view/test-driven-development/0321146530/)
+- [Beck, Kent: Test-Driven Development by Example (Addison-Wesley)](https://www.informit.com/store/test-driven-development-by-example-9780321146533)
 - [Anthropic: Claude Code Official CLI Documentation and Best Practices](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview)
 - [Fowler, Martin: Specification by Example and Executable Specifications](https://martinfowler.com/bliki/SpecificationByExample.html)
 - [Karpathy, Andrej: Software 2.0 and the Evolution of Programming with Neural Networks](https://karpathy.medium.com/software-2-0-2e22f080b06b)
@@ -614,3 +668,9 @@ Quando o custo de produzir código colapsa, a habilidade mais valiosa de um dese
 Repositório oficial no GitHub no endereço https://github.com/pathbit/pathbit-ai-for-devs no módulo 0005_sdd_do_vibe_coding_a_engenharia_deterministica.
 
 #InteligenciaArtificial #SpecDrivenDevelopment #SDD #ClaudeCode #EngenhariaDeSoftware #VibeCoding #SoftwareArchitecture #Pathbit
+
+## Próximo artigo
+
+O [artigo 0006](../../0006_openspec_claude_code/article/ARTICLE.md) amplia o Agregador com a exportação CSV de favoritos e verifica o contrato HTTP em uma cópia descartável.
+
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)
