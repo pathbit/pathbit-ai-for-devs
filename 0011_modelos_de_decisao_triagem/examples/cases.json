@@ -1,0 +1,98 @@
+{
+  "stale-search": {
+    "input": {
+      "title": "Dashboard exibe a busca anterior",
+      "description": "A API de artigos retorna dois itens corretos para a segunda busca. O dashboard mantém os quatro itens da primeira busca."
+    },
+    "response": {
+      "choice": "frontend",
+      "probabilities": {
+        "frontend": 0.84,
+        "api": 0.1,
+        "feed-ingestion": 0.02,
+        "human-review": 0.04
+      }
+    },
+    "expected": {
+      "action": "frontend",
+      "reason": "choice_accepted"
+    }
+  },
+  "bad-filter": {
+    "input": {
+      "title": "Filtro errado na API",
+      "description": "A chamada HTTP direta retorna artigos de fontes diferentes da fonte solicitada. O navegador ainda não foi aberto."
+    },
+    "response": {
+      "choice": "api",
+      "probabilities": {
+        "frontend": 0.04,
+        "api": 0.9,
+        "feed-ingestion": 0.02,
+        "human-review": 0.04
+      }
+    },
+    "expected": {
+      "action": "api",
+      "reason": "choice_accepted"
+    }
+  },
+  "missing-items": {
+    "input": {
+      "title": "A coleta RSS termina com itens ausentes",
+      "description": "A fonte retornou três itens conhecidos. Após a importação, nenhum dos três aparece no armazenamento local."
+    },
+    "response": {
+      "choice": "feed-ingestion",
+      "probabilities": {
+        "frontend": 0.03,
+        "api": 0.08,
+        "feed-ingestion": 0.83,
+        "human-review": 0.06
+      }
+    },
+    "expected": {
+      "action": "feed-ingestion",
+      "reason": "choice_accepted"
+    }
+  },
+  "no-reproduction": {
+    "input": {
+      "title": "A busca falhou",
+      "description": "A lista ficou estranha às vezes. Sem consulta, resposta HTTP ou passos para repetir."
+    },
+    "response": {
+      "choice": "frontend",
+      "probabilities": {
+        "frontend": 0.4,
+        "api": 0.35,
+        "feed-ingestion": 0.04,
+        "human-review": 0.21
+      }
+    },
+    "expected": {
+      "action": "human-review",
+      "reason": "low_score_or_margin"
+    }
+  },
+  "conflicting-details": {
+    "input": {
+      "title": "Relato de busca com duas versões",
+      "description": "Um print sugere erro de interface e outro comentário cita erro HTTP, sem informar se é a mesma busca."
+    },
+    "response": {
+      "choice": "frontend",
+      "probabilities": {
+        "frontend": 0.8,
+        "api": 0.08,
+        "feed-ingestion": 0.04,
+        "human-review": 0.08
+      },
+      "abstain": true
+    },
+    "expected": {
+      "action": "human-review",
+      "reason": "model_abstained"
+    }
+  }
+}

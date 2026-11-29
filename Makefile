@@ -24,6 +24,7 @@ test-app:
 
 test-articles:
 	$(PYTHON) tools/test_series_labs.py -v
+	$(PYTHON) tools/test_decision_labs.py -v
 	$(PYTHON) tools/test_engineering_articles.py -v
 	$(PYTHON) tools/test_reliability_articles.py -v
 

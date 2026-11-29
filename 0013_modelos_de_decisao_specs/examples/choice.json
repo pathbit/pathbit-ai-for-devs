@@ -1,0 +1,10 @@
+{
+  "type": "choice",
+  "instructions": "Qual deve ser o primeiro passo de um agente de código para reduzir a incerteza deste pedido?",
+  "criteria": {
+    "draft-plan": "Há comportamento verificável e escopo suficiente para preparar um plano revisável.",
+    "clarify": "Uma regra de produto, um resultado esperado ou um limite de escopo precisa ser definido.",
+    "reproduce": "O pedido é corrigir uma regressão e ainda faltam passos reproduzíveis.",
+    "human-review": "A mudança envolve dados existentes ou decisão de impacto que precisa de revisão responsável."
+  }
+}

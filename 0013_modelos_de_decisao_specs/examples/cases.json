@@ -1,0 +1,97 @@
+{
+  "export-ready": {
+    "input": {
+      "kind": "feature",
+      "request": "Exportar os favoritos atuais em CSV para o usuário, preservando a ordenação exibida.",
+      "acceptance": [
+        "O CSV contém o cabeçalho title,url.",
+        "As linhas mantêm a ordem da lista de favoritos."
+      ],
+      "reproduced": false,
+      "data_migration": false
+    },
+    "response": {
+      "choice": "draft-plan",
+      "probabilities": {
+        "draft-plan": 0.88,
+        "clarify": 0.07,
+        "reproduce": 0.02,
+        "human-review": 0.03
+      }
+    },
+    "expected": {
+      "action": "draft-plan",
+      "reason": "choice_accepted"
+    }
+  },
+  "ambiguous-export": {
+    "input": {
+      "kind": "feature",
+      "request": "Exportar do jeito que o pessoal usa na planilha.",
+      "acceptance": [],
+      "reproduced": false,
+      "data_migration": false
+    },
+    "response": {
+      "choice": "draft-plan",
+      "probabilities": {
+        "draft-plan": 0.84,
+        "clarify": 0.11,
+        "reproduce": 0.02,
+        "human-review": 0.03
+      }
+    },
+    "expected": {
+      "action": "clarify",
+      "reason": "missing_acceptance"
+    }
+  },
+  "unconfirmed-bug": {
+    "input": {
+      "kind": "bug",
+      "request": "Favoritos somem após recarregar o dashboard.",
+      "acceptance": [
+        "O mesmo artigo permanece favoritado após recarregar."
+      ],
+      "reproduced": false,
+      "data_migration": false
+    },
+    "response": {
+      "choice": "draft-plan",
+      "probabilities": {
+        "draft-plan": 0.76,
+        "clarify": 0.1,
+        "reproduce": 0.12,
+        "human-review": 0.02
+      }
+    },
+    "expected": {
+      "action": "reproduce",
+      "reason": "missing_reproduction"
+    }
+  },
+  "storage-migration": {
+    "input": {
+      "kind": "feature",
+      "request": "Normalizar a estrutura dos favoritos que já existem.",
+      "acceptance": [
+        "Todos os favoritos das contas de teste permanecem acessíveis."
+      ],
+      "reproduced": false,
+      "data_migration": true
+    },
+    "response": {
+      "choice": "draft-plan",
+      "probabilities": {
+        "draft-plan": 0.9,
+        "clarify": 0.04,
+        "reproduce": 0.02,
+        "human-review": 0.04
+      }
+    },
+    "expected": {
+      "action": "human-review",
+      "reason": "data_migration"
+    }
+  }
+}

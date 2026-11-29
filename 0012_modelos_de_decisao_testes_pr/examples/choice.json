@@ -1,0 +1,10 @@
+{
+  "type": "choice",
+  "instructions": "Qual verificação adicional faria diferença para a mudança descrita neste pull request?",
+  "criteria": {
+    "api-tests": "O efeito atravessa o contrato HTTP, sua resposta, filtro ou validação.",
+    "browser-smoke": "O efeito aparece no fluxo real de busca e favoritos do dashboard.",
+    "full": "Há mudanças compartilhadas, de armazenamento ou dependências que podem atingir ambos os fluxos.",
+    "no-extra-checks": "A descrição não indica verificações adicionais ao mapa dos arquivos alterados."
+  }
+}

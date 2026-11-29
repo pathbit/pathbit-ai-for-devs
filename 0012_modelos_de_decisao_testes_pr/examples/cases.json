@@ -1,0 +1,95 @@
+{
+  "favorite-route": {
+    "input": {
+      "summary": "O endpoint de remoção de favoritos muda. Ao remover pelo dashboard, o artigo deve sair dos favoritos e o favorito de controle deve permanecer.",
+      "paths": [
+        "0005_sdd_do_vibe_coding_a_engenharia_deterministica/src/routes/favoritos.js"
+      ]
+    },
+    "response": {
+      "choice": "browser-smoke",
+      "probabilities": {
+        "api-tests": 0.09,
+        "browser-smoke": 0.85,
+        "full": 0.04,
+        "no-extra-checks": 0.02
+      }
+    },
+    "expected": {
+      "coverage": "targeted",
+      "checks": [
+        "api-tests",
+        "browser-smoke"
+      ]
+    }
+  },
+  "persisted-data": {
+    "input": {
+      "summary": "Ajuste interno na inicialização do SQLite.",
+      "paths": [
+        "0005_sdd_do_vibe_coding_a_engenharia_deterministica/src/db/index.js"
+      ]
+    },
+    "response": {
+      "choice": "no-extra-checks",
+      "probabilities": {
+        "api-tests": 0.02,
+        "browser-smoke": 0.03,
+        "full": 0.1,
+        "no-extra-checks": 0.85
+      }
+    },
+    "expected": {
+      "coverage": "full",
+      "checks": [
+        "api-tests",
+        "browser-smoke"
+      ]
+    }
+  },
+  "docs-only": {
+    "input": {
+      "summary": "Corrige um verbo da documentação do repositório.",
+      "paths": [
+        "README.md"
+      ]
+    },
+    "response": {
+      "choice": "no-extra-checks",
+      "probabilities": {
+        "api-tests": 0.01,
+        "browser-smoke": 0.02,
+        "full": 0.02,
+        "no-extra-checks": 0.95
+      }
+    },
+    "expected": {
+      "coverage": "targeted",
+      "checks": []
+    }
+  },
+  "ui-unsure": {
+    "input": {
+      "summary": "Ajusta os filtros, mas o efeito sobre o contrato HTTP ainda não está claro.",
+      "paths": [
+        "0005_sdd_do_vibe_coding_a_engenharia_deterministica/src/public/index.html"
+      ]
+    },
+    "response": {
+      "choice": "api-tests",
+      "probabilities": {
+        "api-tests": 0.44,
+        "browser-smoke": 0.24,
+        "full": 0.1,
+        "no-extra-checks": 0.22
+      }
+    },
+    "expected": {
+      "coverage": "full",
+      "checks": [
+        "api-tests",
+        "browser-smoke"
+      ]
+    }
+  }
+}

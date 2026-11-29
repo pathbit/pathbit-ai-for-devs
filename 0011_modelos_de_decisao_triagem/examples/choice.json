@@ -1,0 +1,10 @@
+{
+  "type": "choice",
+  "instructions": "Qual equipe deve verificar a primeira evidência concreta descrita no bug do Agregador?",
+  "criteria": {
+    "frontend": "A API devolve os dados esperados e o dashboard renderiza errado ou retém estado de uma busca.",
+    "api": "A requisição HTTP reproduz um erro de status, filtro ou formato, independentemente do navegador.",
+    "feed-ingestion": "Os itens esperados estão ausentes do armazenamento após importar uma fonte RSS.",
+    "human-review": "O relato não identifica a camada ou apresenta evidências incompatíveis."
+  }
+}

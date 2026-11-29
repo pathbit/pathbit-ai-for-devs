@@ -19,9 +19,13 @@ python3 tools/test_series_labs.py -v
 
 Expect **four passing tests** and a final `OK`. In PowerShell, use `py -3` in place of `python3`. Continue with the [News Aggregator in 0005](0005_sdd_do_vibe_coding_a_engenharia_deterministica/README.en.md) or the [favorite-export exercise in 0006 (PT-BR)](0006_openspec_claude_code/README.md).
 
+## Decision models in software development
+
+Run `python3 tools/decision_labs.py pr --case favorite-route` from the repository root. The plan lists `api-tests` and `browser-smoke`. [Start with the PR guide](0012_modelos_de_decisao_testes_pr/README.en.md)
+
 ## Articles
 
-Modules 0001–0005 have English guides. Modules 0006–0010 link to their current Portuguese material.
+Modules 0001–0005 have English guides. Modules 0006–0010 link to their current Portuguese material. The decision-model series in 0011–0013 has English articles and guides.
 
 ### 0001 · Google Antigravity permissions for coding projects
 
@@ -82,6 +86,24 @@ Compare model routes with a local probe before selecting an authorized gateway o
 Check search, persistence after reload, and favorite removal in a disposable app.
 
 [Read article (PT-BR)](0010_playwright_mcp_agregador/article/ARTICLE.md) · [Module guide (PT-BR)](0010_playwright_mcp_agregador/README.md) · [Practical example (PT-BR)](0010_playwright_mcp_agregador/examples/README.md)
+
+### 0011 · Bug triage with Laya and Jev
+
+Use an Aggregator bug report to suggest the first team to investigate and route missing evidence to human review.
+
+[Read article](0011_modelos_de_decisao_triagem/article/ARTICLE.en.md) · [Module guide](0011_modelos_de_decisao_triagem/README.en.md) · [Practical examples](0011_modelos_de_decisao_triagem/examples/cases.json)
+
+### 0012 · Which tests should this pull request run?
+
+Combine the required checks for changed Git paths with a suggestion for additional coverage.
+
+[Read article](0012_modelos_de_decisao_testes_pr/article/ARTICLE.en.md) · [Module guide](0012_modelos_de_decisao_testes_pr/README.en.md) · [Practical examples](0012_modelos_de_decisao_testes_pr/examples/cases.json)
+
+### 0013 · Plan, reproduce, or ask?
+
+Use the specification to decide whether a coding agent should draft a plan, reproduce a bug, or ask for missing information.
+
+[Read article](0013_modelos_de_decisao_specs/article/ARTICLE.en.md) · [Module guide](0013_modelos_de_decisao_specs/README.en.md) · [Practical examples](0013_modelos_de_decisao_specs/examples/cases.json)
 
 ## Documentation
 

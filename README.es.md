@@ -19,9 +19,13 @@ python3 tools/test_series_labs.py -v
 
 La salida debe mostrar **cuatro pruebas aprobadas** y terminar en `OK`. En PowerShell, usa `py -3` en lugar de `python3`. Continúa con el [Agregador del 0005](0005_sdd_do_vibe_coding_a_engenharia_deterministica/README.es.md) o el [ejercicio de exportación del 0006 (PT-BR)](0006_openspec_claude_code/README.md).
 
+## Modelos de decisión en el desarrollo de software
+
+Ejecuta `python3 tools/decision_labs.py pr --case favorite-route` desde la raíz del repositorio. El plan enumera `api-tests` y `browser-smoke`. [Empieza por la guía del PR](0012_modelos_de_decisao_testes_pr/README.es.md)
+
 ## Artículos
 
-Los módulos 0001–0005 tienen guías en español. Los módulos 0006–0010 enlazan al material actual en portugués.
+Los módulos 0001–0005 tienen guías en español. Los módulos 0006–0010 enlazan al material actual en portugués. La serie de modelos de decisión 0011–0013 tiene artículos y guías en español.
 
 ### 0001 · Permisos de Google Antigravity para proyectos de código
 
@@ -82,6 +86,24 @@ Compara rutas de modelos con una sonda local antes de elegir un gateway autoriza
 Comprueba la búsqueda, la persistencia tras recargar y la eliminación de favoritos en una aplicación desechable.
 
 [Leer artículo (PT-BR)](0010_playwright_mcp_agregador/article/ARTICLE.md) · [Guía del módulo (PT-BR)](0010_playwright_mcp_agregador/README.md) · [Ejemplo práctico (PT-BR)](0010_playwright_mcp_agregador/examples/README.md)
+
+### 0011 · Clasificación de bugs con Laya y Jev
+
+Usa un informe del Agregador para sugerir qué equipo debe investigar y deriva las evidencias insuficientes a revisión.
+
+[Leer artículo](0011_modelos_de_decisao_triagem/article/ARTICLE.es.md) · [Guía del módulo](0011_modelos_de_decisao_triagem/README.es.md) · [Ejemplos prácticos](0011_modelos_de_decisao_triagem/examples/cases.json)
+
+### 0012 · ¿Qué pruebas debe ejecutar este pull request?
+
+Combina las pruebas obligatorias según las rutas de Git con una sugerencia de cobertura adicional.
+
+[Leer artículo](0012_modelos_de_decisao_testes_pr/article/ARTICLE.es.md) · [Guía del módulo](0012_modelos_de_decisao_testes_pr/README.es.md) · [Ejemplos prácticos](0012_modelos_de_decisao_testes_pr/examples/cases.json)
+
+### 0013 · ¿Planificar, reproducir o preguntar?
+
+Usa la especificación para decidir si el agente debe proponer un plan, reproducir un bug o pedir la información que falta.
+
+[Leer artículo](0013_modelos_de_decisao_specs/article/ARTICLE.es.md) · [Guía del módulo](0013_modelos_de_decisao_specs/README.es.md) · [Ejemplos prácticos](0013_modelos_de_decisao_specs/examples/cases.json)
 
 ## Documentación
 

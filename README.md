@@ -21,6 +21,16 @@ python3 tools/test_series_labs.py -v
 
 A saída deve mostrar **quatro testes aprovados** e terminar em `OK`. No PowerShell, use `py -3` no lugar de `python3`. Depois, escolha o [Agregador no 0005](0005_sdd_do_vibe_coding_a_engenharia_deterministica/README.md) ou a [exportação de favoritos no 0006](0006_openspec_claude_code/README.md).
 
+## Modelos de decisão no desenvolvimento
+
+Comece com um PR do Agregador. A rota de favoritos exige teste de API, e a descrição do comportamento sugere também o navegador.
+
+```sh
+python3 tools/decision_labs.py pr --case favorite-route
+```
+
+A prévia lista `api-tests` e `browser-smoke`. A mesma trilha cobre [triagem de bugs](0011_modelos_de_decisao_triagem/README.md) e [decisões antes de implementar](0013_modelos_de_decisao_specs/README.md).
+
 ## Laboratórios complementares
 
 O catálogo reúne exercícios locais de contratos, revisão, fixtures e confiabilidade. [Português (Brasil)](laboratorios/README.md)
@@ -127,6 +137,36 @@ Conecta **Playwright MCP** ao **Claude Code** e percorre o dashboard do 0005 em 
 
 ---
 
+### [0011 - Triagem de bugs com Laya e Jev](./0011_modelos_de_decisao_triagem/)
+
+**Ano:** 2026 | **Categoria:** Engenharia de IA / Modelos de decisão
+
+Use o relato de um bug no Agregador para sugerir a primeira fila de investigação e encaminhe evidências insuficientes para revisão.
+
+[📖 Ler Artigo](0011_modelos_de_decisao_triagem/article/ARTICLE.md) | [🔧 Executar Localmente](0011_modelos_de_decisao_triagem/README.md) | [🧪 Exemplos Práticos](0011_modelos_de_decisao_triagem/examples/cases.json)
+
+---
+
+### [0012 - Quais testes rodar neste pull request?](./0012_modelos_de_decisao_testes_pr/)
+
+**Ano:** 2026 | **Categoria:** Engenharia de IA / Modelos de decisão
+
+Combine os testes obrigatórios definidos pelos caminhos alterados no Git com uma sugestão de cobertura adicional.
+
+[📖 Ler Artigo](0012_modelos_de_decisao_testes_pr/article/ARTICLE.md) | [🔧 Executar Localmente](0012_modelos_de_decisao_testes_pr/README.md) | [🧪 Exemplos Práticos](0012_modelos_de_decisao_testes_pr/examples/cases.json)
+
+---
+
+### [0013 - Planejar, reproduzir ou perguntar?](./0013_modelos_de_decisao_specs/)
+
+**Ano:** 2026 | **Categoria:** Engenharia de IA / Modelos de decisão
+
+Use a especificação para escolher se o agente deve preparar um plano, reproduzir um bug ou pedir o que falta.
+
+[📖 Ler Artigo](0013_modelos_de_decisao_specs/article/ARTICLE.md) | [🔧 Executar Localmente](0013_modelos_de_decisao_specs/README.md) | [🧪 Exemplos Práticos](0013_modelos_de_decisao_specs/examples/cases.json)
+
+---
+
 ## 📖 Documentação
 
 Índice geral em **[docs/_DOCS.md](./docs/_DOCS.md)**.
@@ -219,7 +259,10 @@ pathbit-ai-for-devs/
 ├── 0007_skills_claude_code/  # Artigo 0007
 ├── 0008_claude_code_worktrees/  # Artigo 0008
 ├── 0009_opencode_9router_ollama/  # Artigo 0009
-└── 0010_playwright_mcp_agregador/  # Artigo 0010
+├── 0010_playwright_mcp_agregador/  # Artigo 0010
+├── 0011_modelos_de_decisao_triagem/  # Artigo 0011
+├── 0012_modelos_de_decisao_testes_pr/  # Artigo 0012
+└── 0013_modelos_de_decisao_specs/  # Artigo 0013
 ```
 
 ---
@@ -288,7 +331,7 @@ Com [Python 3.10 ou posterior](https://www.python.org/downloads/), Git e Make, a
 make test-articles
 ```
 
-O alvo executa os quatro testes do início rápido e deve terminar em `OK`.
+O alvo inclui os quatro testes do início rápido e as verificações dos demais laboratórios. Cada suíte deve terminar em `OK`.
 
 ### Suíte local do repositório
 
