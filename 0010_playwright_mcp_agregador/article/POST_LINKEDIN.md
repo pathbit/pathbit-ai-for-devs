@@ -1,5 +1,7 @@
 # Seu agente clicou na estrela. O artigo ainda está lá amanhã?
 
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0010_playwright_mcp_agregador/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0010_playwright_mcp_agregador/article/POST_LINKEDIN.es.md)
+
 Um clique no botão de favoritos pode atualizar a estrela antes de você saber se a gravação deu certo. Por isso, na continuação da série Pathbit AI for Devs, voltamos ao Agregador de Notícias construído com SDD e fizemos a mesma verificação que uma pessoa faria.
 
 1. Buscar uma notícia e conferir que a grade trouxe o cartão certo.

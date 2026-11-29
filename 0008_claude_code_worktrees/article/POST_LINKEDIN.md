@@ -1,5 +1,7 @@
 # Dois terminais no mesmo diretório ainda editam o mesmo checkout.
 
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0008_claude_code_worktrees/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0008_claude_code_worktrees/article/POST_LINKEDIN.es.md)
+
 Eu tinha duas tarefas no Agregador. Adicionar `GET /health` e trocar o título do painel. Cabiam numa revisão pequena, mas duas sessões do Claude Code na mesma pasta poderiam misturar as mudanças e até preparar o mesmo commit.
 
 No laboratório do módulo 0008, parti de um SHA conhecido.

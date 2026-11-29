@@ -1,5 +1,7 @@
 # Da sonda local para o 9Router e o Ollama reais
 
+**Português (Brasil)** · [English](README.en.md) · [Español](README.es.md)
+
 Comece pela [sonda](../README.md) e confira os recibos antes de trocar os destinos. Use a chave da sua instância, com escopo apropriado. Digite no terminal e guarde no ambiente da sessão. O exemplo não versiona credenciais.
 
 ## Gateway

@@ -58,6 +58,6 @@ python3 tools/test_engineering_articles.py FixtureTests -v
 
 ## Acompanhe o próximo passo
 
-Com entradas estáveis, a próxima falha tem dados que podem ser repetidos. Continue com [diagnóstico de CI por relatórios JUnit](../../0009_diagnostico_ci_com_junit/article/ARTICLE.md).
+As mesmas entradas podem ser executadas novamente depois de uma falha. Para verificar como uma mudança aparece para o usuário, siga o [laboratório de Playwright MCP no Agregador](../../../0010_playwright_mcp_agregador/article/ARTICLE.md).
 
 Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

@@ -1,5 +1,7 @@
 # Playwright MCP e o teste que o seu agente precisa ver para acreditar
 
+**Português (Brasil)** · [English](ARTICLE.en.md) · [Español](ARTICLE.es.md)
+
 ![Capa do artigo sobre Playwright MCP no Agregador](../assets/00_capa.png)
 
 No [artigo 0005](../../0005_sdd_do_vibe_coding_a_engenharia_deterministica/article/ARTICLE.md), colocamos o Agregador de Notícias de pé com seis especificações. Uma delas descreve uma operação simples de explicar para qualquer pessoa. Você salva uma notícia, abre a lista de favoritos amanhã e encontra a notícia lá. Do ponto de vista do código, isso passa por uma estrela no HTML, um evento no JavaScript, uma chamada HTTP, uma alteração no SQLite e outra leitura quando a tela é aberta de novo. Qual dessas coisas o seu agente verificou quando disse que Favoritos funciona?

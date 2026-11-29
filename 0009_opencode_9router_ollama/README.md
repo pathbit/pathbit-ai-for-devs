@@ -1,5 +1,7 @@
 # OpenCode com 9Router e Ollama
 
+**Português (Brasil)** · [English](README.en.md) · [Español](README.es.md)
+
 Aproveite o gateway dos primeiros artigos e adicione uma saída local ao cliente OpenCode. Comprove a rota e o identificador de cada sessão com uma sonda compatível com OpenAI.
 
 ## Início rápido

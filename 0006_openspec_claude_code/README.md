@@ -1,5 +1,7 @@
 # OpenSpec e Claude Code no Agregador
 
+**Português (Brasil)** · [English](README.en.md) · [Español](README.es.md)
+
 Acrescente a exportação CSV ao aplicativo do artigo 0005. Separe a especificação vigente da mudança, implemente em uma cópia e arquive o requisito depois de conferir a resposta HTTP.
 
 ## Início rápido

@@ -1,5 +1,7 @@
 # Pediram um CSV. Qual contrato você preservaria antes de abrir o Claude Code?
 
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0006_openspec_claude_code/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0006_openspec_claude_code/article/ARTICLE_LINKEDIN.es.md)
+
 ![O caminho da especificação ao arquivamento](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0006_openspec_claude_code/assets/01_fluxo_specs.png)
 
 A primeira versão do Agregador já lista favoritos. O painel pede JSON para montar seus cartões e usa as ações existentes para marcar e desmarcar artigos. Quando surgiu a ideia de baixar essa lista para uma planilha, o pedido tinha três palavras que qualquer desenvolvedor entenderia: “exportar favoritos em CSV”.

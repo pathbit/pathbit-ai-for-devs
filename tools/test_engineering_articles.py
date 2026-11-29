@@ -13,7 +13,6 @@ import unittest
 ROOT = Path(__file__).resolve().parent.parent
 SCOPE = ROOT / "laboratorios" / "0007_revisao_git_com_escopo"
 FIXTURES = ROOT / "laboratorios" / "0008_fixtures_reproduziveis"
-CI = ROOT / "laboratorios" / "0009_diagnostico_ci_com_junit"
 CONTEXT = ROOT / "laboratorios" / "0010_contexto_minimo"
 LOGS = ROOT / "laboratorios" / "0011_logs_sem_dados_sensiveis"
 REPLAY = ROOT / "laboratorios" / "0012_replay_de_ferramentas"
@@ -173,53 +172,6 @@ class FixtureTests(LabTests):
                 result = self.fixture(self.write("invalid.json", json.dumps(specification)))
                 self.assertEqual(result.returncode, 2)
                 self.assertEqual(result.stdout, b"")
-
-
-class CiReportsTests(LabTests):
-    def report(self, directory, *jobs):
-        return run_python(CI / "src/diagnose_reports.py", "--reports", directory, "--jobs", *jobs)
-
-    def test_report_passes_only_with_both_jobs(self):
-        result = self.assert_report(self.report(CI / "examples/passed", "api", "storage"), 0)
-        self.assertEqual(result["status"], "passed")
-        self.assertEqual([job["counts"]["passed"] for job in result["reports"]], [2, 1])
-
-    def test_failure_keeps_priority_and_missing_report_is_visible(self):
-        result = self.assert_report(self.report(CI / "examples/failed", "api", "storage"), 1)
-        self.assertEqual(result["status"], "failed")
-        self.assertEqual([job["reason"] for job in result["reports"]], ["test-failures", "missing-report"])
-
-    def test_skipped_and_missing_reports_are_inconclusive(self):
-        result = self.assert_report(self.report(CI / "examples/incomplete", "api", "storage"), 2)
-        self.assertEqual(result["status"], "inconclusive")
-        self.assertEqual([job["reason"] for job in result["reports"]], ["missing-report", "skipped-tests"])
-
-    def test_inconsistent_totals_empty_and_malformed_xml(self):
-        self.write("inconsistent.xml", '<testsuite tests="7"><testcase name="one"/></testsuite>')
-        self.write("empty.xml", '<testsuite tests="0"/>')
-        self.write("malformed.xml", '<testsuite><testcase/>')
-        result = self.assert_report(self.report(self.directory, "inconsistent", "empty", "malformed"), 2)
-        self.assertEqual([job["reason"] for job in result["reports"]], [
-            "invalid-report", "empty-report", "invalid-report",
-        ])
-
-    def test_runner_error_is_counted_and_private_message_is_omitted(self):
-        self.write("api.xml", '<testsuite errors="1"><testcase><error message="sample private note"/></testcase></testsuite>')
-        result = self.report(self.directory, "api")
-        self.assertNotIn(b"sample private note", result.stdout)
-        report = self.assert_report(result, 1)
-        self.assertEqual(report["reports"][0]["counts"]["errors"], 1)
-
-    def test_dtd_and_large_reports_are_inconclusive(self):
-        self.write("doctype.xml", '<!DOCTYPE testsuite><testsuite/>')
-        self.write("large.xml", " " * (1024 * 1024 + 1))
-        result = self.assert_report(self.report(self.directory, "doctype", "large"), 2)
-        self.assertEqual([job["reason"] for job in result["reports"]], ["invalid-report", "invalid-report"])
-
-    def test_unrecognized_test_outcome_cannot_approve_report(self):
-        self.write("api.xml", '<testsuite tests="1"><testcase><flakyFailure/></testcase></testsuite>')
-        report = self.assert_report(self.report(self.directory, "api"), 2)
-        self.assertEqual(report["reports"][0]["reason"], "invalid-report")
 
 
 class ContextPacketTests(LabTests):

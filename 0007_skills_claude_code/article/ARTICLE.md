@@ -1,5 +1,7 @@
 # Skills de projeto no Claude Code: como ensinar o agente a investigar o Agregador antes de editar código
 
+**Português (Brasil)** · [English](ARTICLE.en.md) · [Español](ARTICLE.es.md)
+
 ![Capa do artigo sobre Skills de projeto](../assets/00_capa.png)
 
 No [artigo 0005](../../0005_sdd_do_vibe_coding_a_engenharia_deterministica/article/ARTICLE.md), o Agregador cresce em ciclos de especificação. No [0006](../../0006_openspec_claude_code/article/ARTICLE.md), uma alteração passa por proposta, delta e prova HTTP. A prática resolve como versionar uma decisão, mas deixa outra pergunta no terminal: **como fazer duas pessoas iniciarem análises diferentes com a mesma disciplina de leitura?**

@@ -4,7 +4,7 @@
 
 ![Índice, pasta de trabalho e arquivos novos convergem para uma decisão pela política de caminhos](../assets/00_cover_revisao_git.png)
 
-O [gate de aceite do artigo 0006](../../0006_gate_de_release_de_contratos/article/ARTICLE.md) mede o comportamento que a aplicação entrega. Antes de executá-lo em um patch feito por um agente, eu quero responder outra pergunta. Os arquivos alterados correspondem ao combinado? Um pequeno ajuste na busca pode ter testes verdes e ainda incluir alterações em um workflow de publicação ou em código gerado.
+Ao revisar uma mudança feita por um agente, comece pelo diff. Os arquivos alterados correspondem ao combinado? Um pequeno ajuste na busca pode passar nos testes e ainda incluir alterações em um workflow de publicação ou em código gerado.
 
 ## Pré-requisitos
 

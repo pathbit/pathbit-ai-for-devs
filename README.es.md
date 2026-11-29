@@ -17,7 +17,7 @@ python3 --version
 python3 tools/test_series_labs.py -v
 ```
 
-La salida debe mostrar **cuatro pruebas aprobadas** y terminar en `OK`. En PowerShell, usa `py -3` en lugar de `python3`. Continúa con el [Agregador del 0005](0005_sdd_do_vibe_coding_a_engenharia_deterministica/README.es.md) o el [ejercicio de exportación del 0006 (PT-BR)](0006_openspec_claude_code/README.md).
+La salida debe mostrar **cuatro pruebas aprobadas** y terminar en `OK`. En PowerShell, usa `py -3` en lugar de `python3`. Continúa con el [Agregador del 0005](0005_sdd_do_vibe_coding_a_engenharia_deterministica/README.es.md) o el [ejercicio de exportación del 0006](0006_openspec_claude_code/README.es.md).
 
 ## Modelos de decisión en el desarrollo de software
 
@@ -25,7 +25,7 @@ Ejecuta `python3 tools/decision_labs.py pr --case favorite-route` desde la raíz
 
 ## Artículos
 
-Los módulos 0001–0005 tienen guías en español. Los módulos 0006–0010 enlazan al material actual en portugués. La serie de modelos de decisión 0011–0013 tiene artículos y guías en español.
+Los módulos 0001–0013 tienen artículos y guías en español. Los laboratorios 0006–0010 usan los mismos archivos y comandos en todos los idiomas.
 
 ### 0001 · Permisos de Google Antigravity para proyectos de código
 
@@ -61,31 +61,31 @@ Define criterios de aceptación, revisa un plan y ejecuta el Agregador de Notici
 
 Separa el contrato vigente de la propuesta de cambio y comprueba la exportación CSV de favoritos.
 
-[Leer artículo (PT-BR)](0006_openspec_claude_code/article/ARTICLE.md) · [Guía del módulo (PT-BR)](0006_openspec_claude_code/README.md) · [Ejemplo práctico (PT-BR)](0006_openspec_claude_code/examples/README.md)
+[Leer artículo](0006_openspec_claude_code/article/ARTICLE.es.md) · [Guía del módulo](0006_openspec_claude_code/README.es.md) · [Ejemplo práctico](0006_openspec_claude_code/examples/README.es.md)
 
 ### 0007 · Skills de proyecto en Claude Code
 
 Planifica con una skill reutilizable y reproduce los cuatro recuentos de búsqueda y filtrado por origen.
 
-[Leer artículo (PT-BR)](0007_skills_claude_code/article/ARTICLE.md) · [Guía del módulo (PT-BR)](0007_skills_claude_code/README.md) · [Ejemplo práctico (PT-BR)](0007_skills_claude_code/examples/README.md)
+[Leer artículo](0007_skills_claude_code/article/ARTICLE.es.md) · [Guía del módulo](0007_skills_claude_code/README.es.md) · [Ejemplo práctico](0007_skills_claude_code/examples/README.es.md)
 
 ### 0008 · Claude Code y Git worktrees
 
 Desarrolla dos cambios en worktrees independientes y compruébalos juntos en una tercera copia de trabajo.
 
-[Leer artículo (PT-BR)](0008_claude_code_worktrees/article/ARTICLE.md) · [Guía del módulo (PT-BR)](0008_claude_code_worktrees/README.md) · [Ejemplo práctico (PT-BR)](0008_claude_code_worktrees/examples/README.md)
+[Leer artículo](0008_claude_code_worktrees/article/ARTICLE.es.md) · [Guía del módulo](0008_claude_code_worktrees/README.es.md) · [Ejemplo práctico](0008_claude_code_worktrees/examples/README.es.md)
 
 ### 0009 · OpenCode con 9Router y Ollama
 
 Compara rutas de modelos con una sonda local antes de elegir un gateway autorizado o una ejecución local.
 
-[Leer artículo (PT-BR)](0009_opencode_9router_ollama/article/ARTICLE.md) · [Guía del módulo (PT-BR)](0009_opencode_9router_ollama/README.md) · [Ejemplo práctico (PT-BR)](0009_opencode_9router_ollama/examples/README.md)
+[Leer artículo](0009_opencode_9router_ollama/article/ARTICLE.es.md) · [Guía del módulo](0009_opencode_9router_ollama/README.es.md) · [Ejemplo práctico](0009_opencode_9router_ollama/examples/README.es.md)
 
 ### 0010 · Playwright MCP en el panel del Agregador
 
 Comprueba la búsqueda, la persistencia tras recargar y la eliminación de favoritos en una aplicación desechable.
 
-[Leer artículo (PT-BR)](0010_playwright_mcp_agregador/article/ARTICLE.md) · [Guía del módulo (PT-BR)](0010_playwright_mcp_agregador/README.md) · [Ejemplo práctico (PT-BR)](0010_playwright_mcp_agregador/examples/README.md)
+[Leer artículo](0010_playwright_mcp_agregador/article/ARTICLE.es.md) · [Guía del módulo](0010_playwright_mcp_agregador/README.es.md) · [Ejemplo práctico](0010_playwright_mcp_agregador/examples/README.es.md)
 
 ### 0011 · Clasificación de bugs con Laya y Jev
 

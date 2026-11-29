@@ -4,7 +4,7 @@
 
 ![Index, working tree and new files converge into a decision based on path policy](../assets/en/00_cover_revisao_git.png)
 
-The [acceptance gate in article 0006](../../0006_gate_de_release_de_contratos/article/ARTICLE.md) measures the behavior the application delivers. Before running it on an agent-produced patch, I want to answer a different question. Do the changed files match what we agreed on? A small search fix can pass its tests and still include edits to a release workflow or generated code.
+When reviewing an agent's change, start with the diff. Do the changed files match what you agreed on? A small search fix can pass its tests and still include edits to a release workflow or generated code.
 
 ## Requirements
 

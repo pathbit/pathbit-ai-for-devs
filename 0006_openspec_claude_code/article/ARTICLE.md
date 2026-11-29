@@ -1,5 +1,7 @@
 # OpenSpec e Claude Code no projeto existente: do contrato dos favoritos à exportação CSV
 
+**Português (Brasil)** · [English](ARTICLE.en.md) · [Español](ARTICLE.es.md)
+
 ![Capa do artigo OpenSpec no Agregador](../assets/00_capa.png)
 
 O [artigo 0005](../../0005_sdd_do_vibe_coding_a_engenharia_deterministica/article/ARTICLE.md) termina com um Agregador de Notícias em funcionamento. Seis ciclos de especificação deixaram para trás rotas, decisões de arquitetura e critérios verificáveis. É nesse momento que começa um problema diferente do primeiro dia de um projeto: como acrescentar uma funcionalidade sem fazer o agente redescobrir o produto a cada conversa?

@@ -58,6 +58,6 @@ python3 tools/test_engineering_articles.py FixtureTests -v
 
 ## Sigue al próximo paso
 
-Las entradas estables te dan datos que puedes volver a usar después de un fallo. Continúa con [diagnóstico de CI mediante informes JUnit](../../0009_diagnostico_ci_com_junit/article/ARTICLE.es.md).
+Puedes volver a usar las mismas entradas después de un fallo. Para comprobar cómo se comporta el cambio para el usuario, sigue el [laboratorio de Playwright MCP en el Agregador](../../../0010_playwright_mcp_agregador/article/ARTICLE.es.md).
 
 Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

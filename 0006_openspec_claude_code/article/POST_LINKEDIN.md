@@ -1,5 +1,7 @@
 # Pediram “exportar favoritos”. Três palavras que renderam seis decisões.
 
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0006_openspec_claude_code/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0006_openspec_claude_code/article/POST_LINKEDIN.es.md)
+
 O Agregador da série já lista favoritos em JSON. A novidade era baixar a lista como CSV. Antes de abrir o Claude Code, fiquei com algumas perguntas bem concretas.
 
 - Se o painel usa JSON, o download entra em qual rota?

@@ -1,5 +1,7 @@
 # Duas tarefas no mesmo Agregador
 
+**Português (Brasil)** · [English](prompts.en.md) · [Español](prompts.es.md)
+
 ## Worktree API
 
 > Planeje e implemente GET /health no src/server.js. Deve responder status 200, JSON {"status":"ok"} e preservar GET / e GET /artigos. Compare com os testes existentes. Limite o diff à rota e aos testes do contrato. Rode npm test.

@@ -4,7 +4,7 @@
 
 ![El índice, el árbol de trabajo y los archivos nuevos convergen en una decisión basada en una política de rutas](../assets/es/00_cover_revisao_git.png)
 
-El [control de aceptación del artículo 0006](../../0006_gate_de_release_de_contratos/article/ARTICLE.md) mide el comportamiento que entrega la aplicación. Antes de ejecutarlo sobre un cambio de un agente, quiero responder otra pregunta. ¿Los archivos modificados corresponden al acuerdo? Una pequeña corrección de búsqueda puede superar las pruebas e incluir cambios en un workflow de publicación o en código generado.
+Al revisar un cambio de un agente, empieza por el diff. ¿Los archivos modificados corresponden al acuerdo? Una pequeña corrección de búsqueda puede superar las pruebas e incluir cambios en un workflow de publicación o en código generado.
 
 ## Requisitos
 

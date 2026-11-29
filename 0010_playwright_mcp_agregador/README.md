@@ -1,5 +1,7 @@
 # Playwright MCP no dashboard do Agregador
 
+**Português (Brasil)** · [English](README.en.md) · [Español](README.es.md)
+
 Conecte o servidor MCP ao Claude Code e reproduza busca, favoritos, persistência após recarregar e remoção na interface do artigo 0005.
 
 ## Início rápido

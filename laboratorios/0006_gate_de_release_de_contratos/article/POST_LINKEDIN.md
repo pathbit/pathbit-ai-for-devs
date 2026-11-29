@@ -1,17 +1,7 @@
-# Post LinkedIn sobre critérios de aceite executáveis
+# OpenSpec e Claude Code no Agregador
 
-**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/POST_LINKEDIN.es.md)
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0006_openspec_claude_code/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0006_openspec_claude_code/article/POST_LINKEDIN.es.md)
 
-O servidor devolveu HTTP 200 duas vezes. O segundo pedido importou alguma notícia em duplicidade?
+Esta página foi substituída. Use o [post para LinkedIn](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0006_openspec_claude_code/article/POST_LINKEDIN.md) para seguir o passo a passo atualizado.
 
-No artigo 0006 da série Pathbit AI for Devs, usamos o Agregador de Notícias do módulo anterior para transformar critérios de aceite em um gate de release. O laboratório inicia Express e SQLite, importa o mesmo feed duas vezes e verifica os efeitos pela API.
-
-- A primeira chamada cria dois artigos.
-- A segunda cria zero.
-- O digest confirma que o banco ficou com dois registros.
-
-O gate cobre nove contratos, incluindo busca, resumo e favoritos. Alteramos uma cópia descartável da aplicação para ignorar o filtro de favoritos. Oito contratos passaram e a entrega ficou bloqueada pelo único que falhou.
-
-O [laboratório completo](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/ARTICLE.md) inclui o código e o passo a passo para gerar a evidência em JSON. Que critério de aceite seu pipeline já consegue comprovar com a aplicação rodando?
-
-#EngenhariaDeSoftware #SpecDrivenDevelopment #TestesDeSoftware #IntegraçãoContínua #Pathbit
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

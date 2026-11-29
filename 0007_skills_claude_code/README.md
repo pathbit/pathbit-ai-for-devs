@@ -1,5 +1,7 @@
 # Skills de projeto no Claude Code
 
+**Português (Brasil)** · [English](README.en.md) · [Español](README.es.md)
+
 Versione um fluxo de descoberta de rotas, proposta e critérios de aceite. Rode a mesma Skill para uma função nova e para outra que o dashboard já oferece.
 
 ## Início rápido

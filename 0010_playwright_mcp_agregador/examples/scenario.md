@@ -1,5 +1,7 @@
 # Fluxo de favoritos no dashboard
 
+**Português (Brasil)** · [English](scenario.en.md) · [Español](scenario.es.md)
+
 1. Abra apenas a URL local do laboratório e confira o título do dashboard.
 2. Busque `MCP no Agregador` e espere que a lista reflita a busca. Confira que `Roteamento no OpenCode` deixou de aparecer na grade de cartões, separada do digest.
 3. Clique em `Favoritar` no cartão de `MCP no Agregador`. Registre a confirmação `Adicionado aos favoritos`.

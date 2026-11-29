@@ -58,6 +58,6 @@ python3 tools/test_engineering_articles.py FixtureTests -v
 
 ## Continue with the next step
 
-Stable inputs give you data you can replay after a failure. Continue with [CI diagnostics using JUnit reports](../../0009_diagnostico_ci_com_junit/article/ARTICLE.en.md).
+You can replay the same inputs after a failure. To see how a change behaves for the user, follow the [Playwright MCP lab in the News Aggregator](../../../0010_playwright_mcp_agregador/article/ARTICLE.en.md).
 
 Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

@@ -1,5 +1,7 @@
 # O OpenCode respondeu. Como você conferiria qual servidor recebeu o pedido?
 
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0009_opencode_9router_ollama/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0009_opencode_9router_ollama/article/ARTICLE_LINKEDIN.es.md)
+
 ![Fluxo entre a seleção de modelo no OpenCode e a confirmação no servidor](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0009_opencode_9router_ollama/assets/01_roteamento_modelos.png)
 
 Configurei duas saídas no mesmo cliente. Uma representava um combo do 9Router, a outra um Ollama local. Se eu perguntasse ao modelo “qual modelo é você?”, receberia uma frase. Eu precisava saber por qual endpoint passou a requisição antes de decidir se podia anexar um arquivo do projeto.

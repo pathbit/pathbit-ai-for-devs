@@ -1,5 +1,7 @@
 # Onde o OpenCode enviou seu pedido? O texto da resposta não resolve essa dúvida.
 
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0009_opencode_9router_ollama/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0009_opencode_9router_ollama/article/POST_LINKEDIN.es.md)
+
 No módulo 0009 configurei dois destinos no mesmo cliente: um combo do 9Router e um modelo local do Ollama. Antes de ligar os serviços reais, fiz o cliente conversar com uma sonda local.
 
 A sonda confere duas informações de cada chamada: o caminho HTTP e a tag no campo `model`. A primeira sessão devolveu `PATHBIT_ROUTER_OK`. A segunda devolveu `PATHBIT_LOCAL_OK`. O log do servidor confirmou os dois caminhos.

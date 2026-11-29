@@ -1,5 +1,7 @@
 # Claude Code e Git Worktrees — Duas frentes no mesmo repositório, uma integração verificável
 
+**Português (Brasil)** · [English](ARTICLE.en.md) · [Español](ARTICLE.es.md)
+
 ![Capa do artigo sobre Claude Code e Git Worktrees](../assets/00_capa.png)
 
 ← [0007 · Skills do Claude Code](../../0007_skills_claude_code/article/ARTICLE.md) · [Índice da série](../../README.md) · [0009 · OpenCode com 9Router e Ollama](../../0009_opencode_9router_ollama/article/ARTICLE.md) →

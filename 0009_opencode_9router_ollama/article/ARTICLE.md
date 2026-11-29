@@ -1,5 +1,7 @@
 # OpenCode com 9Router e Ollama — Como saber para onde seu pedido foi
 
+**Português (Brasil)** · [English](ARTICLE.en.md) · [Español](ARTICLE.es.md)
+
 ![Capa do artigo sobre seleção de modelos no OpenCode](../assets/00_capa.png)
 
 ← [0008 · Claude Code e Git Worktrees](../../0008_claude_code_worktrees/article/ARTICLE.md) · [Índice da série](../../README.md) · [0010 · Playwright MCP no Agregador](../../0010_playwright_mcp_agregador/article/ARTICLE.md) →

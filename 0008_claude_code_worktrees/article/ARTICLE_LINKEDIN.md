@@ -1,5 +1,7 @@
 # Dois agentes, o mesmo repositório e três diretórios
 
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0008_claude_code_worktrees/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0008_claude_code_worktrees/article/ARTICLE_LINKEDIN.es.md)
+
 ![Diagrama das duas frentes a partir da mesma base e da integração dos resultados](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0008_claude_code_worktrees/assets/01_topologia_worktrees.png)
 
 Uma tarefa no Agregador pedia um endpoint de saúde. Outra, o novo título do painel. Abrir dois terminais funciona para navegar por arquivos. Para editar em duas sessões do Claude Code, os terminais precisam de uma fronteira melhor. Na mesma pasta, cada sessão vê os arquivos em que a outra está trabalhando. Até o índice que prepara o próximo commit é compartilhado.

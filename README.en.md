@@ -17,7 +17,7 @@ python3 --version
 python3 tools/test_series_labs.py -v
 ```
 
-Expect **four passing tests** and a final `OK`. In PowerShell, use `py -3` in place of `python3`. Continue with the [News Aggregator in 0005](0005_sdd_do_vibe_coding_a_engenharia_deterministica/README.en.md) or the [favorite-export exercise in 0006 (PT-BR)](0006_openspec_claude_code/README.md).
+Expect **four passing tests** and a final `OK`. In PowerShell, use `py -3` in place of `python3`. Continue with the [News Aggregator in 0005](0005_sdd_do_vibe_coding_a_engenharia_deterministica/README.en.md) or the [favorite-export exercise in 0006](0006_openspec_claude_code/README.en.md).
 
 ## Decision models in software development
 
@@ -25,7 +25,7 @@ Run `python3 tools/decision_labs.py pr --case favorite-route` from the repositor
 
 ## Articles
 
-Modules 0001–0005 have English guides. Modules 0006–0010 link to their current Portuguese material. The decision-model series in 0011–0013 has English articles and guides.
+Modules 0001–0013 have English articles and guides. The 0006–0010 labs use the same files and commands across languages.
 
 ### 0001 · Google Antigravity permissions for coding projects
 
@@ -61,31 +61,31 @@ Create acceptance criteria, review a plan, and run the News Aggregator through s
 
 Separate the current contract from a proposed change and verify favorite export as CSV.
 
-[Read article (PT-BR)](0006_openspec_claude_code/article/ARTICLE.md) · [Module guide (PT-BR)](0006_openspec_claude_code/README.md) · [Practical example (PT-BR)](0006_openspec_claude_code/examples/README.md)
+[Read article](0006_openspec_claude_code/article/ARTICLE.en.md) · [Module guide](0006_openspec_claude_code/README.en.md) · [Practical example](0006_openspec_claude_code/examples/README.en.md)
 
 ### 0007 · Project skills for Claude Code
 
 Plan with a reusable skill and reproduce the four search and source-filter counts.
 
-[Read article (PT-BR)](0007_skills_claude_code/article/ARTICLE.md) · [Module guide (PT-BR)](0007_skills_claude_code/README.md) · [Practical example (PT-BR)](0007_skills_claude_code/examples/README.md)
+[Read article](0007_skills_claude_code/article/ARTICLE.en.md) · [Module guide](0007_skills_claude_code/README.en.md) · [Practical example](0007_skills_claude_code/examples/README.en.md)
 
 ### 0008 · Claude Code and Git worktrees
 
 Develop two changes on separate worktrees and verify both together in a third checkout.
 
-[Read article (PT-BR)](0008_claude_code_worktrees/article/ARTICLE.md) · [Module guide (PT-BR)](0008_claude_code_worktrees/README.md) · [Practical example (PT-BR)](0008_claude_code_worktrees/examples/README.md)
+[Read article](0008_claude_code_worktrees/article/ARTICLE.en.md) · [Module guide](0008_claude_code_worktrees/README.en.md) · [Practical example](0008_claude_code_worktrees/examples/README.en.md)
 
 ### 0009 · OpenCode with 9Router and Ollama
 
 Compare model routes with a local probe before selecting an authorized gateway or local runtime.
 
-[Read article (PT-BR)](0009_opencode_9router_ollama/article/ARTICLE.md) · [Module guide (PT-BR)](0009_opencode_9router_ollama/README.md) · [Practical example (PT-BR)](0009_opencode_9router_ollama/examples/README.md)
+[Read article](0009_opencode_9router_ollama/article/ARTICLE.en.md) · [Module guide](0009_opencode_9router_ollama/README.en.md) · [Practical example](0009_opencode_9router_ollama/examples/README.en.md)
 
 ### 0010 · Playwright MCP on the News Aggregator dashboard
 
 Check search, persistence after reload, and favorite removal in a disposable app.
 
-[Read article (PT-BR)](0010_playwright_mcp_agregador/article/ARTICLE.md) · [Module guide (PT-BR)](0010_playwright_mcp_agregador/README.md) · [Practical example (PT-BR)](0010_playwright_mcp_agregador/examples/README.md)
+[Read article](0010_playwright_mcp_agregador/article/ARTICLE.en.md) · [Module guide](0010_playwright_mcp_agregador/README.en.md) · [Practical example](0010_playwright_mcp_agregador/examples/README.en.md)
 
 ### 0011 · Bug triage with Laya and Jev
 

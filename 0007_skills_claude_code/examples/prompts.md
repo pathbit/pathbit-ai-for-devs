@@ -1,5 +1,7 @@
 # Exercícios no Agregador
 
+**Português (Brasil)** · [English](prompts.en.md) · [Español](prompts.es.md)
+
 ## Mostrar quantos artigos aparecem no resultado
 
 > /planejar-mudanca Mostrar no dashboard quantos artigos aparecem depois que a pessoa filtra por categoria. Diferencie a quantidade retornada do total armazenado.

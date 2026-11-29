@@ -1,9 +1,7 @@
-# Publicación de LinkedIn sobre decide una entrega con contratos HTTP ejecutables
+# OpenSpec y Claude Code en el Agregador
 
-[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/POST_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/POST_LINKEDIN.en.md) · **Español**
+[Português (Brasil)](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0006_openspec_claude_code/article/POST_LINKEDIN.md) · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0006_openspec_claude_code/article/POST_LINKEDIN.en.md) · **Español**
 
-Dos respuestas HTTP 200 dejan una pregunta abierta. ¿La segunda importación RSS guardó un duplicado? La verificación del artículo 0006 comprueba ambas respuestas y su resumen con Express, SQLite y un feed local. Ejecuta nueve contratos y permite guardar la evidencia en JSON.
+Esta página se ha trasladado. Consulta la [publicación para LinkedIn](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0006_openspec_claude_code/article/POST_LINKEDIN.es.md) para seguir los pasos actuales.
 
-Lee el artículo completo y encuentra el ejercicio en https://github.com/pathbit/pathbit-ai-for-devs/blob/master/laboratorios/0006_gate_de_release_de_contratos/article/ARTICLE.es.md
-
-#PruebasDeSoftware #IntegraciónContinua #Pathbit
+Developed with ❤️ by [Pathbit](https://www.pathbit.com.br/)

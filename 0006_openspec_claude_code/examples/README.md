@@ -1,5 +1,7 @@
 # Exercício de exportação de favoritos no Agregador
 
+**Português (Brasil)** · [English](README.en.md) · [Español](README.es.md)
+
 O [guia do módulo](../README.md) prepara dois pontos de partida. Use a change pronta para repetir o contrato. Em outra cópia, crie a sua proposta para comparar escopo e critérios.
 
 ## Abra os artefatos antes da implementação

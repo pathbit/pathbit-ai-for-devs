@@ -1,5 +1,7 @@
 # “Adicione um contador ao filtro” parece claro até ligar a paginação.
 
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0007_skills_claude_code/article/POST_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0007_skills_claude_code/article/POST_LINKEDIN.es.md)
+
 No Agregador da série, achei três números plausíveis: itens da página, total que combina com os filtros ativos e total da categoria inteira. Em uma base pequena os valores podem coincidir. Assim fica fácil entregar algo que parece certo na demonstração e se comporta mal com dados reais.
 
 Para o módulo 0007 eu montei uma Skill do Claude Code que orienta o planejamento desse tipo de mudança. Ela pede um pedido delimitado, um inventário do código existente, as decisões pendentes e um cenário de aceitação em que as opções dão resultados diferentes.

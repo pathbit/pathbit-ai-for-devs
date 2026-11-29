@@ -1,5 +1,7 @@
 # Claude Code e Git Worktrees
 
+**Português (Brasil)** · [English](README.en.md) · [Español](README.es.md)
+
 Isole duas alterações do Agregador em branches e pastas diferentes. Integre os resultados no mesmo checkout e exercite os contratos reais da aplicação.
 
 ## Início rápido

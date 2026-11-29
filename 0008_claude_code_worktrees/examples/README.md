@@ -1,5 +1,7 @@
 # Duas branches do Agregador e um checkout de integração
 
+**Português (Brasil)** · [English](README.en.md) · [Español](README.es.md)
+
 Siga o [início rápido](../README.md) até criar o commit de base da aplicação. Execute em Bash ou zsh no checkout de base da cópia. `$repo` aponta para o repositório da série e `$base` para o commit inicial do laboratório.
 
 ## Crie as duas worktrees

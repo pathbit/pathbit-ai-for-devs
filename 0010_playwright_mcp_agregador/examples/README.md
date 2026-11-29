@@ -1,5 +1,7 @@
 # Roteiro observável de busca e favoritos
 
+**Português (Brasil)** · [English](README.en.md) · [Español](README.es.md)
+
 Suba o dashboard pelo [guia](../README.md). Copie [`.mcp.json`](.mcp.json) na raiz da aplicação descartável para o cliente Claude Code. O mesmo arquivo alimenta o [verificador direto](verify_dashboard.py).
 
 ## Execute o fluxo

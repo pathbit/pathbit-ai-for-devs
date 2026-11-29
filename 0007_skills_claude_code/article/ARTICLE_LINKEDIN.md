@@ -1,5 +1,7 @@
 # A Skill que eu queria no Claude Code começava com uma pergunta sobre contagem
 
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0007_skills_claude_code/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0007_skills_claude_code/article/ARTICLE_LINKEDIN.es.md)
+
 ![Diagrama da Skill de planejamento e suas fontes de contexto](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0007_skills_claude_code/assets/01_contexto_skill.png)
 
 Um pedido chegou no Agregador: “Coloque um contador perto do filtro de categorias”. No quadro de tarefas parece simples. Um número ao lado de um seletor. No código, o número pode vir da página atual, do total de artigos que atendem aos filtros ativos ou do total da categoria ignorando busca e fonte.

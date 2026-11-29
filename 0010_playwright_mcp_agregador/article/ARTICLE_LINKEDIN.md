@@ -1,5 +1,7 @@
 # A estrela mudou. Seu agente provou que o favorito ficou salvo?
 
+**Português (Brasil)** · [English](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0010_playwright_mcp_agregador/article/ARTICLE_LINKEDIN.en.md) · [Español](https://github.com/pathbit/pathbit-ai-for-devs/blob/master/0010_playwright_mcp_agregador/article/ARTICLE_LINKEDIN.es.md)
+
 ![Playwright MCP acompanha busca, favoritos e recarga no Agregador](https://raw.githubusercontent.com/pathbit/pathbit-ai-for-devs/master/0010_playwright_mcp_agregador/assets/00_capa.png)
 
 Peça a um agente que verifique uma funcionalidade de favoritos e ele pode devolver um relatório impecável: abriu a tela, clicou na estrela, tirou uma captura. A imagem mostra a estrela marcada. Explica o que aparece na tela naquele momento. Agora feche a página, abra de novo e encontre exatamente o artigo que deveria estar guardado. Essa é a parte da história que o clique, por si só, deixa em aberto.

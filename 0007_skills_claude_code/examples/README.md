@@ -1,5 +1,7 @@
 # Fluxo reutilizável para planejar mudanças
 
+**Português (Brasil)** · [English](README.en.md) · [Español](README.es.md)
+
 Instale [a Skill](.claude/skills/planejar-mudanca/SKILL.md) no projeto conforme o [guia](../README.md). Leia o [mapa de rotas](.claude/skills/planejar-mudanca/references/aggregator-map.md) e o [modelo de proposta](.claude/skills/planejar-mudanca/templates/proposal.md) antes de usar o comando.
 
 ## Compare duas decisões de planejamento
