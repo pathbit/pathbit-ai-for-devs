@@ -114,35 +114,7 @@ O laboratório exercitou a rota do Agregador com cinco artigos de demonstração
 
 > **Figura 2.** O terminal reduz cada resposta ao tamanho do array e aos títulos. Um limite alto foi suficiente para esta base de cinco artigos. Para uma coleção maior, o tamanho de uma resposta paginada continua representando aquela página.
 
-Você pode repetir a prova sem depender da resposta de um modelo. Reutilize o comando de preparo deste artigo, rode `npm ci` e, a partir da cópia do Agregador antes de iniciar o servidor, faça a seguinte semeadura.
-
-```bash
-node --input-type=module <<'JS'
-process.env.DATABASE_PATH = './data/lab.sqlite';
-const { db, inicializarSchema } = await import('./src/db/index.js');
-inicializarSchema();
-
-const insert = db.prepare(
-  'INSERT INTO artigo (titulo, link, fonte, data_publicacao, categoria) VALUES (?, ?, ?, ?, ?)'
-);
-const titles = ['Node e SQLite', 'Git para projetos', 'Node com Express', 'Node no Linux', 'CSS com grids'];
-for (const [index, title] of titles.entries()) {
-  const id = index + 1;
-  const source = id === 4 ? 'Fonte B' : 'Fonte A';
-  const category = id === 5 ? 'Interface' : 'Engenharia';
-  insert.run(title, `https://example.org/article-${id}`, source, `2026-11-27T0${id}:00:00Z`, category);
-}
-db.close();
-JS
-HOST=127.0.0.1 PORT=19807 DATABASE_PATH="$PWD/data/lab.sqlite" npm start
-```
-
-Em outro terminal, consulte cada combinação da tabela. O leitor JSON mostra o tamanho da resposta e os títulos. Use uma cópia recém-criada ao repetir a semeadura, pois a URL identifica unicamente o artigo.
-
-```bash
-curl -fsS 'http://127.0.0.1:19807/artigos?categoria=Engenharia&busca=Node&limit=2' |
-  python3 -c 'import json, sys; rows=json.load(sys.stdin); print(len(rows), [a["titulo"] for a in rows])'
-```
+Repita as consultas com a base didática e o verificador do repositório. O roteiro prepara uma cópia descartável, semeia os mesmos cinco artigos e confere os quatro resultados com a API. [Exercício de contagem passo a passo](../examples/README.md#reproduza-as-quatro-contagens).
 
 Na revisão, peça ao agente que associe a especificação do contador a uma dessas consultas e explique como uma mudança de filtro atualiza o número. Para a contagem da página, a entrega pode ficar no ciclo de renderização. Para o total de correspondências, dá para propor uma nova operação de contagem ou uma representação que publique itens e metadados. A segunda escolha muda a interface que clientes podem consumir. Alguém que já faz `for (const artigo of dados)` sobre a resposta vai precisar adaptar a leitura se o servidor passar a responder um objeto. Esse efeito pertence à proposta da mudança, junto com o teste de compatibilidade.
 

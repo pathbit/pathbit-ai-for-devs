@@ -29,6 +29,8 @@ claude --permission-mode plan
 
 Use o [roteiro com dois pedidos](examples/prompts.md). Confira a rota, os arquivos citados e os critérios de aceite. Compare com o código e confirme que `git status --short` permanece limpo depois de sair. Para realizar a mudança, coloque a proposta aprovada no fluxo de especificação adotado pelo projeto.
 
+Para conferir a diferença entre tamanho da página, correspondências da busca e total da categoria, execute o [exercício das quatro consultas](examples/README.md#reproduza-as-quatro-contagens). Esse passo usa apenas a API local e os dados de demonstração.
+
 ## Material do módulo
 
 - [Artigo completo](article/ARTICLE.md)
