@@ -1393,3 +1393,13 @@ tools/.prova_no_fio/
 /.github/copilot/
 /.github/hooks/
 /.github/copilot-instructions.md
+
+# Artefatos locais de testes e de agentes
+**/.[Aa][Gg][Ee][Nn][Tt]-[Tt][Ee][Ss][Tt][Ss]/
+**/[Tt][Ee][Ss][Tt][Rr][Ee][Ss][Uu][Ll][Tt][Ss]/
+**/[Tt][Ee][Ss][Tt]-[Rr][Ee][Ss][Uu][Ll][Tt][Ss]/
+**/.[Pp][Ll][Aa][Yy][Ww][Rr][Ii][Gg][Hh][Tt]*
+**/[Pp][Ll][Aa][Yy][Ww][Rr][Ii][Gg][Hh][Tt]*/
+**/[Bb][Ll][Oo][Bb]-[Rr][Ee][Pp][Oo][Rr][Tt]/
+**/[Tt][Mm][Pp]/
+**/[Tt][Ee][Mm][Pp]/

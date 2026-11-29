@@ -5,6 +5,7 @@ import { loadCatalog as loadTools, toolActions } from '../preparar-ferramentas/S
 import { validateCatalog as validateExternalCatalog } from '../gerenciar-skills-externas/SCRIPT.mjs';
 import { requireNode } from './runtime.mjs';
 import { isGeneratedOutput } from './gitignore.mjs';
+import { gitPathsOverlap } from './git-environment.mjs';
 import { parseScriptConfig } from './script-config.mjs';
 
 const kinds = { skills: 'SKILL.md', agents: 'AGENT.md', commands: 'COMMAND.md', rules: 'RULE.md', templates: 'TEMPLATE.md' };
@@ -86,7 +87,7 @@ function ruleScope(meta, path) {
   return { trigger: meta.trigger, ...(globs ? { globs } : {}) };
 }
 
-function localLinks(text, path, scan) {
+function localLinks(text, path, checkReference) {
   const clean = text.replace(/^(```|~~~)[^\n]*\n[\s\S]*?^\1\s*$/gm, '');
   const raw = [...clean.matchAll(/\]\((<[^>]+>|[^\s)]+)(?:\s+["'][^\n]*?["'])?\)/g)].map(match => match[1]);
   raw.push(...[...clean.matchAll(/^\s*\[[^\]]+\]:\s*(<[^>]+>|\S+)/gm)].map(match => match[1]));
@@ -99,7 +100,7 @@ function localLinks(text, path, scan) {
     if (!location) continue;
     if (location.startsWith('/') || location.includes('\\')) fail(`Link deve ser relativo em ${path}: ${href}`);
     const target = posix.normalize(posix.join(posix.dirname(path), location)).replace(/\/+$/, '');
-    if (!generated.has(target)) scan.safe(target, true);
+    if (!generated.has(target)) checkReference(target);
     references.push(target);
   }
   return sorted(references);
@@ -110,9 +111,24 @@ function registry(paths) {
   return '{\n  "entries": [\n' + values.map((path, index) => `    {"path": ${JSON.stringify(path)}}${index < values.length - 1 ? ',' : ''}\n`).join('') + '  ]\n}\n';
 }
 
-export function buildCatalog(root, { captureRuleInputs = false } = {}) {
+export function assertCatalogReference(root, path) {
+  scanner(root).safe(path, true);
+}
+
+export function hasCatalogReference(root, references, path) {
+  const depth = path.split('/').length;
+  return [...references].some(reference =>
+    reference.split('/').length === depth && gitPathsOverlap(reference, path, { root }));
+}
+
+export function buildCatalog(root, { captureRuleInputs = false, checkProjectReference } = {}) {
   requireNode(); root = realpathSync(resolve(root));
   const scan = scanner(root);
+  const checkReference = path => {
+    if (checkProjectReference && path !== '.pbai4devs' && !path.startsWith('.pbai4devs/')) {
+      checkProjectReference(path);
+    } else scan.safe(path, true);
+  };
   const ruleInputs = captureRuleInputs ? new Map() : null;
   const catalog = { schemaVersion: 1, skills: [], agents: [], commands: [], rules: [], templates: [], tools: [], scripts: [], externalSkills: [] };
   for (const [kind, principal] of Object.entries(kinds)) {
@@ -129,7 +145,7 @@ export function buildCatalog(root, { captureRuleInputs = false } = {}) {
       if (!meta.description) fail(`Descricao ausente: ${path}`);
       const entry = { id: folder.slice(`.pbai4devs/${kind}/`.length), name: meta.name || posix.basename(folder), description: meta.description, path, assets: files.filter(file => file !== path && file.startsWith(folder + '/')) };
       if (kind === 'rules') Object.assign(entry, ruleScope(meta, path));
-      if (kind === 'commands') entry.references = localLinks(text, path, scan);
+      if (kind === 'commands') entry.references = localLinks(text, path, checkReference);
       catalog[kind].push(entry);
     }
   }

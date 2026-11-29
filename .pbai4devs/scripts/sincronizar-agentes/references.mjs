@@ -3,6 +3,7 @@ import { fail, normalize } from './shared.mjs';
 
 export const marker = '<!-- gerado: sincronizar-agentes -->';
 export const tomlMarker = '# gerado: sincronizar-agentes';
+export const legacyCopilotPrompt = path => /^\.github\/prompts\/.+\.prompt\.md$/i.test(path);
 
 export function header(text) {
   const lines = normalize(text).split('\n');

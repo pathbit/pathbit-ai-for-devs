@@ -26,3 +26,21 @@ use `agentdevkit agents <lista>`; sincronizar não ativa todos os clientes.
 
 Saída: apontamentos atualizados ou divergências encontradas. Templates,
 scripts, ferramentas, estado, testes, documentos e guias ficam fora dos espelhos.
+
+## Migrar comandos do Copilot
+
+O formato legado `formato|.github|commands|prompt` gera skills de comando
+acionadas manualmente em `.github/skills/<nome>/SKILL.md`. Em um manifesto
+mantido pelo projeto, substitua esse formato por
+`formato|.github|commands|command-skill`.
+
+Se a sincronização recusar um mapeamento explícito `nativo|.github/prompts/...`,
+confira a que comando ele aponta. Mantenha a fonte do comando em
+`.pbai4devs/commands/`, use o formato `command-skill` e retire do manifesto
+somente a linha de mapeamento substituída.
+
+Antes de aplicar, confira `preserved` na saída de `sync --dry-run --json`.
+Prompts próprios ou editados permanecem no projeto e podem manter visível o
+aviso de migração do VS Code. Confira os caminhos indicados antes de movê-los.
+Após aplicar, execute `sync --check` e invoque o comando no Copilot com o
+projeto aberto.

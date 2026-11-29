@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { closeSync, existsSync, fchmodSync, fstatSync, ftruncateSync, lstatSync, openSync, readFileSync, renameSync, writeSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { win32 } from 'node:path';
-import { linuxPythonXattrs } from './xattr-probe.mjs';
+import { linuxPythonXattrs, macProvenanceAttribute } from './xattr-probe.mjs';
 
 const nativePlatform = process.platform;
 export const nativeMetadataCopySupported = nativePlatform === 'darwin' || nativePlatform === 'linux';
@@ -315,11 +315,10 @@ function nativeMetadata(path) {
 function matchesNativeMetadata(expected, path) {
   if (expected === null) return true;
   const actual = nativeMetadata(path);
-  const provenance = 'com.apple.provenance';
   // macOS can assign provenance to a new file even when its source has none.
   // Keep any provenance already present on the source subject to exact verification.
-  if (nativePlatform === 'darwin' && !expected.attrs.some(([name]) => name === provenance)) {
-    actual.attrs = actual.attrs.filter(([name]) => name !== provenance);
+  if (nativePlatform === 'darwin' && !expected.attrs.some(([name]) => name === macProvenanceAttribute)) {
+    actual.attrs = actual.attrs.filter(([name]) => name !== macProvenanceAttribute);
   }
   return JSON.stringify(expected) === JSON.stringify(actual);
 }

@@ -1,19 +1,24 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
+export const macProvenanceAttribute = 'com.apple.provenance';
+
 // Names and subprocess diagnostics never leave this function.
-export function classifyXattr(result) {
+export function classifyXattr(result, { allowSystemProvenance = false } = {}) {
   if (!result || result.error || result.signal || result.status !== 0 || !Buffer.isBuffer(result.stdout) || !Buffer.isBuffer(result.stderr) || result.stderr.length) return 'unknown';
+  // macOS may attach this attribute itself when a file is created. Only the
+  // exact single-attribute listing qualifies; all other attributes still count.
+  if (allowSystemProvenance && result.stdout.equals(Buffer.from(macProvenanceAttribute + '\n'))) return 'empty';
   return result.stdout.length ? 'present' : 'empty';
 }
-export function inspectMacXattr(path) {
+export function inspectMacXattr(path, options) {
   try {
     const result = spawnSync('/usr/bin/xattr', ['-s', '--', path], { env: { PATH: '/usr/bin:/bin', LANG: 'C', LC_ALL: 'C' }, timeout: 5000, maxBuffer: 65536, encoding: 'buffer', shell: false, windowsHide: true });
-    return classifyXattr(result);
+    return classifyXattr(result, options);
   } catch { return 'unknown'; }
 }
 
-export function inspectMacXattrBlocker(path, preservesMetadata) {
-  const status = inspectMacXattr(path);
+export function inspectMacXattrBlocker(path, preservesMetadata, options) {
+  const status = inspectMacXattr(path, options);
   if (status === 'empty' || status === 'present' && preservesMetadata) return null;
   return status === 'present' ? 'xattr-present' : 'xattr-unverified';
 }

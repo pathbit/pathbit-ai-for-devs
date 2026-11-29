@@ -26,9 +26,9 @@ executor; depois do alvo, são argumentos do script. `--plan` não executa o
 alvo. Documente essa distinção sem proibir opções válidas; não generalize o
 canal de erros além do que foi verificado. Preserve argumentos e documentos.
 
-Quando aplicável, confira o prompt nativo gerado em `.github/prompts/`: ele
-contém apenas metadados, H1 e o link para a origem. O manifesto é gerado; não o
-edite à mão. Não prometa importação ou execução automática pelo Markdown.
+No Copilot, confira a skill de comando em `.github/skills/<nome>/SKILL.md`.
+Ela contém metadados, título e o link para a origem. O kit gera o manifesto.
+Não prometa importação ou execução automática pelo Markdown.
 
 Atualize índice/guia, siga as regras de estrutura e qualidade e finalize com
 `sincronizar-agentes`, inclusive após renomear ou remover comandos. Confira os

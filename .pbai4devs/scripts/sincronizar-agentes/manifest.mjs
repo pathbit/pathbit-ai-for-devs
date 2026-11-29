@@ -4,7 +4,7 @@ import { clientResourcePath, resourcePath } from '../lib/resource-path.mjs';
 import { planClaudeRule } from '../lib/claude-rule-scope.mjs';
 import { adapterManifestHeader } from '../lib/adapter-manifest.mjs';
 import { auxiliary, fail, read, stat, reserved, principals, sorted } from './shared.mjs';
-import { header } from './references.mjs';
+import { header, legacyCopilotPrompt } from './references.mjs';
 
 const layouts = new Set(['agrupado', 'plano', 'arquivo', 'mdc', 'instrucoes', 'prompt', 'command-skill', 'agente', 'nenhum']);
 export const migrateClients = 'Revise os clientes legados com agentdevkit update --dry-run e selecione clientes ativos com --agents.';
@@ -46,7 +46,9 @@ export function parseManifest(rows, configText, { absolute, safe, preserveBounda
       if (metadata === 'command-skill' && (target !== '.github' || source !== 'commands')) fail(`Command skills require the Copilot command layout: ${row}`);
       const key = `${target}/${source}`;
       if (formats.has(key)) fail(`Formato duplicado: ${key}`);
-      formats.set(key, metadata);
+      // Older project manifests still use the prompt format. Treat it as
+      // the current layout so direct sync cannot reintroduce legacy prompts.
+      formats.set(key, target === '.github' && metadata === 'prompt' ? 'command-skill' : metadata);
     } else if (type === 'descoberta') {
       if (fields.length !== 3 || target !== '.agents' || source !== 'antigravity' || discoveries.has(target)) fail(`Descoberta invalida: ${row}`);
       discoveries.add(target);
@@ -58,6 +60,9 @@ export function parseManifest(rows, configText, { absolute, safe, preserveBounda
       ignoreRoot(target);
     } else if (type === 'documento') legacy.push(index);
     else if (type === 'nativo') {
+      if (legacyCopilotPrompt(target)) {
+        fail('Copilot legacy prompt mappings require review. Use a command source under .pbai4devs/commands with formato|.github|commands|command-skill.');
+      }
       safe(source);
       if (metadata) {
         safe(metadata);
@@ -166,6 +171,7 @@ export function resolveNativeTargets({ agents, formats, fallbacks, natives }, bu
         continue;
       }
       const target = `${agent}/${path}`;
+      if (legacyCopilotPrompt(target)) fail('Use formato|.github|commands|command-skill for Copilot commands.');
       if (format === 'command-skill') {
         const routed = commandSkillTarget(target, source);
         commandSkillTargets.push(routed);

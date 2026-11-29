@@ -61,6 +61,23 @@ def artigos():
     return sorted(RAIZ.glob("0*/article/ARTICLE.md"))
 
 
+def markdown_sources():
+    ignored_directories = {".git", "node_modules", "tmp", ".agent-tests"}
+    private_kit_storage = RAIZ / ".pbai4devs" / ".local"
+    documents = []
+    for directory, subdirectories, filenames in os.walk(RAIZ):
+        base = pathlib.Path(directory)
+        subdirectories[:] = [
+            name for name in subdirectories
+            if name not in ignored_directories and base / name != private_kit_storage
+        ]
+        documents.extend(
+            base / name for name in filenames
+            if name.endswith(".md") and not (base / name).is_symlink()
+        )
+    return sorted(documents)
+
+
 def valida_json_transcrito():
     print("\n== JSON transcrito nos artigos x arquivos .example")
     for artigo in artigos():
@@ -121,9 +138,7 @@ def valida_convencao_de_nomes():
         re.compile(r"open\(['\"]\.claude/settings\.json"),
     ]
     encontrados = 0
-    for doc in sorted(RAIZ.rglob("*.md")):
-        if ".git" in doc.parts or "node_modules" in doc.parts or "tmp" in doc.relative_to(RAIZ).parts:
-            continue
+    for doc in markdown_sources():
         for linha_num, linha in enumerate(doc.read_text(encoding="utf-8").split("\n"), 1):
             if any(p.search(linha) for p in comandos):
                 falha(f"{doc.relative_to(RAIZ)}:{linha_num}: comando usa .claude/settings.json (use settings.local.json)")
@@ -302,9 +317,7 @@ def valida_autoria_dos_commits():
 def valida_links_internos():
     print("\n== Links relativos entre documentos")
     quebrados = 0
-    for doc in sorted(RAIZ.rglob("*.md")):
-        if ".git" in doc.parts or "node_modules" in doc.parts or "tmp" in doc.relative_to(RAIZ).parts:
-            continue
+    for doc in markdown_sources():
         texto = doc.read_text(encoding="utf-8")
         for alvo in re.findall(r"\]\((\.\.?/[^)#]+)(?:#[^)]*)?\)", texto):
             destino = (doc.parent / alvo).resolve()

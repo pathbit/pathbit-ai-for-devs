@@ -1,6 +1,7 @@
 import { inspectLinuxXattr, inspectMacAcl, inspectMacXattrBlocker } from '../lib/xattr-probe.mjs';
 import { fileOwnerIssue } from '../lib/file-owner.mjs';
 import { checkWindowsFileChanges, inspectMacWriteProtection, nativeMetadataCopySupported } from '../lib/native-metadata.mjs';
+import { legacyCopilotPrompt } from './references.mjs';
 import { sorted, stat } from './shared.mjs';
 
 // A replacement or removal would break a pre-existing hardlink relationship.
@@ -50,7 +51,9 @@ export function assertWritableMetadata(logicalOperations, safe, output) {
           const code = acl === 'present' ? 'E_PROTECTED_METADATA' : 'E_METADATA_UNSUPPORTED';
           throw Object.assign(new Error(`${code}: ${path}`), { code, path });
         }
-        const blocker = inspectMacXattrBlocker(safe(path), action === 'write' && nativeMetadataCopySupported);
+        const blocker = inspectMacXattrBlocker(safe(path), action === 'write' && nativeMetadataCopySupported, {
+          allowSystemProvenance: action === 'remove' && legacyCopilotPrompt(path),
+        });
         if (blocker) {
           const code = blocker === 'xattr-present' ? 'E_PROTECTED_METADATA' : 'E_METADATA_UNSUPPORTED';
           throw Object.assign(new Error(`${code}: ${path}`), { code, path });
@@ -78,7 +81,10 @@ export function inspectSyncMetadata(logicalOperations, safe, output) {
       const safeUpdate = action === 'write' && nativeMetadataCopySupported
         && acl === 'present' && inspectMacWriteProtection(safe(path)) === 'clear';
       if (acl !== 'empty' && !safeUpdate) aclBlockers.push({ path, code: acl === 'present' ? 'acl-present' : 'acl-unverified' });
-      if (inspectMacXattrBlocker(safe(path), action === 'write' && nativeMetadataCopySupported)) xattrBlockers.push(path);
+      const blocker = inspectMacXattrBlocker(safe(path), action === 'write' && nativeMetadataCopySupported, {
+        allowSystemProvenance: action === 'remove' && legacyCopilotPrompt(path),
+      });
+      if (blocker) xattrBlockers.push(path);
     }
     if (process.platform === 'linux') {
       const status = inspectLinuxXattr(safe(path));

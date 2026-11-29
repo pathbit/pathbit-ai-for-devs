@@ -350,17 +350,31 @@ test("preserves human legacy lines without proof of ownership", t => {
   write(root, 'docs/produto/prd/demo/PRD.md', '# Produto real\n');
   write(root, 'manual/guia com espaço/DOC.md', '# Documento real\n');
   write(root, '.claude/manual/DOC.md', pointer('../../manual/guia%20com%20espa%C3%A7o/DOC.md'));
-  write(root, '.github/prompts/missing.prompt.md', pointer());
-  write(root, '.pbai4devs/espelhos.conf', read(root, '.pbai4devs/espelhos.conf') + 'documento|manual\n' + 'nativo|.github/prompts/missing.prompt.md|.pbai4devs/commands/missing/COMMAND.md\n');
+  write(root, '.claude/commands/missing.md', pointer());
+  write(root, '.pbai4devs/espelhos.conf', read(root, '.pbai4devs/espelhos.conf') + 'documento|manual\n' + 'nativo|.claude/commands/missing.md|.pbai4devs/commands/missing/COMMAND.md\n');
   const config = read(root, '.pbai4devs/espelhos.conf');
   assertCheckReadonly(root);
   assert.throws(() => run(root, { force: true }), /Conteudo proprio preservado/);
   assert.equal(read(root, '.pbai4devs/espelhos.conf'), config);
   assert.equal(existsSync(join(root, '.claude/manual/DOC.md')), true);
-  assert.equal(existsSync(join(root, '.github/prompts/missing.prompt.md')), true);
+  assert.equal(existsSync(join(root, '.claude/commands/missing.md')), true);
   assert.ok(existsSync(join(root, 'docs/produto/prd/demo/PRD.md')));
   assert.ok(existsSync(join(root, 'manual/guia com espaço/DOC.md')));
   assertCheckReadonly(root);
+});
+
+test('explicit legacy Copilot prompt mappings require review without modifying the project', t => {
+  const root = fixture(t, true);
+  write(root, '.pbai4devs/commands/check/COMMAND.md', '---\ndescription: Check the project.\n---\n\n# Check\n');
+  write(root, '.github/prompts/check.prompt.md', '# Project prompt\n');
+  write(root, '.pbai4devs/espelhos.conf', [
+    'agente|.github|agrupado',
+    'nativo|.github/prompts/check.prompt.md|.pbai4devs/commands/check/COMMAND.md',
+  ].join('\n') + '\n');
+  const diagnostic = /Copilot legacy prompt mappings require review.*formato\|\.github\|commands\|command-skill/;
+  rejected(root, { check: true }, diagnostic);
+  rejected(root, {}, diagnostic);
+  rejected(root, { force: true }, diagnostic);
 });
 
 test("clean legate configuration provenly managed and registers new hash", t => {
@@ -787,7 +801,11 @@ test("formats by type preserve groups and generate only the chosen native format
   assert.ok(existsSync(join(root, '.claude/skills/demo/SKILL.md')));
   assert.ok(existsSync(join(root, '.claude/commands/projeto/check.md')));
   assert.ok(existsSync(join(root, '.github/agents/review/security.agent.md')));
-  assert.ok(existsSync(join(root, '.github/prompts/projeto/check.prompt.md')));
+  const commandSkill = read(root, '.github/skills/check/SKILL.md');
+  assert.match(commandSkill, /^name: (?:"check"|check)$/m);
+  assert.match(commandSkill, /^disable-model-invocation: true$/m);
+  assert.match(commandSkill, /\.pbai4devs\/commands\/projeto\/check\/COMMAND\.md/);
+  assert.equal(existsSync(join(root, '.github/prompts/projeto/check.prompt.md')), false);
   assert.ok(existsSync(join(root, '.github/instructions/projeto/style.instructions.md')));
   assert.match(read(root, '.cursor/rules/projeto/style.mdc'), /globs: "\*\*\/\*\.js"/);
   assert.equal(existsSync(join(root, '.github/commands/projeto/check/COMMAND.md')), false);
