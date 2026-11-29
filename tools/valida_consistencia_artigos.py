@@ -190,7 +190,7 @@ def valida_settings_de_todos_os_modulos():
         token = env.get("ANTHROPIC_AUTH_TOKEN", "")
         e_placeholder = any(p in token.lower() for p in ("sua-chave", "sua_chave", "your-key", "coloque", "aqui", "example", "xxx"))
         if token.startswith("sk-") and len(token) >= 24 and not e_placeholder:
-            falha(f"{rel}: template versionado contém o que parece ser uma credencial real ({token[:12]}...)")
+            falha(f"{rel}: template versionado contém o que parece ser uma credencial real")
             encontrados += 1
 
     if not encontrados:
@@ -246,20 +246,32 @@ def valida_autoria_dos_commits():
             falha(f"commit {sha} ({assunto[:48]}) tem assinatura de IA: {linha[:60]}")
             sujos += 1
     if not sujos:
-        ok(f"{total} commits, todos com autoria exclusivamente humana")
+        ok(f"{total} commits verificados, sem marcas de atribuição a agentes nas mensagens")
 
-    # A origem da reincidência não fica em repositório nenhum: `includeCoAuthoredBy`
-    # tem `true` como padrão, e os settings de projeto só protegem o próprio projeto.
-    global_settings = pathlib.Path.home() / ".claude" / "settings.json"
+    config_dir = os.environ.get("CLAUDE_CONFIG_DIR")
+    global_settings = (pathlib.Path(config_dir) if config_dir else pathlib.Path.home() / ".claude") / "settings.json"
     try:
-        valor = json.loads(global_settings.read_text(encoding="utf-8")).get("includeCoAuthoredBy")
-    except Exception:
-        valor = None
-    if valor is False:
-        ok("~/.claude/settings.json tem includeCoAuthoredBy=false (vale para todos os repos)")
+        settings = json.loads(global_settings.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        settings = {}
+    if not isinstance(settings, dict):
+        settings = {}
+    attribution = settings.get("attribution", {})
+    if attribution is False or (
+        isinstance(attribution, dict)
+        and attribution.get("commit") == attribution.get("pr") == ""
+        and attribution.get("sessionUrl") is False
+    ):
+        ok("configuração de usuário do Claude Code suprime a atribuição automática")
+    elif (
+        settings.get("includeCoAuthoredBy") is False
+        and isinstance(attribution, dict)
+        and "commit" not in attribution
+        and "pr" not in attribution
+    ):
+        aviso("Claude Code usa includeCoAuthoredBy=false por compatibilidade. Consulte attribution em AGENTS.md")
     else:
-        aviso("~/.claude/settings.json não define includeCoAuthoredBy=false -- o padrão é true "
-              "e o trailer volta em qualquer repo sem settings próprio")
+        aviso("a configuração de usuário do Claude Code pode incluir atribuição automática. Consulte AGENTS.md")
 
     # As regras precisam existir por escrito para qualquer agente, não só para a
     # ferramenta que por acaso estiver em uso.

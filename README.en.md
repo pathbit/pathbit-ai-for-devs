@@ -98,6 +98,10 @@ make test-app
 
 The News Aggregator suite should report **nine passing tests**. `make test-unit` also runs editorial checks, using the three RTKSync repositories when available. Use the [Portuguese test guide](README.md#-execução-de-testes) for the provider integrations and their provisioned test environments.
 
+## Supplementary labs
+
+The catalog links to local exercises on contracts, review, fixtures, and reliability. [Open the catalog](laboratorios/README.en.md)
+
 ## Contributing and Branch Protection
 
 1. [Create a fork on GitHub](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo) and clone it.

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "tool": "lookup_product",
+      "arguments": {"sku": "BOOK"},
+      "result": {"warehouse": "lab-west"}
+    },
+    {
+      "tool": "count_available",
+      "arguments": {"sku": "BOOK", "warehouse": "lab-west"},
+      "result": {"available": 7}
+    }
+  ]
+}

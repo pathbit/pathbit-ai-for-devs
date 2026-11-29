@@ -21,6 +21,10 @@ python3 tools/test_series_labs.py -v
 
 A saída deve mostrar **quatro testes aprovados** e terminar em `OK`. No PowerShell, use `py -3` no lugar de `python3`. Depois, escolha o [Agregador no 0005](0005_sdd_do_vibe_coding_a_engenharia_deterministica/README.md) ou a [exportação de favoritos no 0006](0006_openspec_claude_code/README.md).
 
+## Laboratórios complementares
+
+O catálogo reúne exercícios locais de contratos, revisão, fixtures e confiabilidade. [Português (Brasil)](laboratorios/README.md)
+
 ## 📚 Artigos Disponíveis
 
 ### [0001 - Google Antigravity com Acesso Total Irrestrito e sem Interrupções](./0001_antigravity_acesso_total_irrestrito/)

@@ -24,6 +24,14 @@
 # troca pela tela tem de ser RECUSADA, e e isso que se verifica.
 
 set -uo pipefail
+
+for variavel in NOVE_USER NOVE_PASS NOVE_NOVA OMNI_USER OMNI_PASS OMNI_NOVA; do
+  if [ -z "${!variavel:-}" ]; then
+    printf 'Defina %s para a bancada de teste antes de executar make valida-paineis.\n' "$variavel" >&2
+    exit 2
+  fi
+done
+
 FALHAS=0
 TOTAL=0
 CORPO=$(mktemp)

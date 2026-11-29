@@ -1,0 +1,11 @@
+{
+  "task": "Replace duplicate billing entries",
+  "acceptance_criteria": [
+    "The list keeps one row per invoice",
+    "The filter still accepts região"
+  ],
+  "implementation_note": "Deduplicate after applying the filter and keep the original display order",
+  "reference": "docs/billing.md",
+  "private_note": "SYNTHETIC_INTERNAL_NOTE_EXCLUDED",
+  "raw_conversation": ["SYNTHETIC_FULL_CHAT_EXCLUDED"]
+}

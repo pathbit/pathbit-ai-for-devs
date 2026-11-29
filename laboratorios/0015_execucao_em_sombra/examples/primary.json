@@ -1,0 +1,6 @@
+[
+  {"id":"policy","action":"answer"},
+  {"id":"requires-review","action":"abstain"},
+  {"id":"inventory","action":"propose","target":"inventory-review"},
+  {"id":"pending","action":"abstain"}
+]

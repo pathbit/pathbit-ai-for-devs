@@ -145,7 +145,7 @@ def validar(caminho, cfg, exige_token_real=False):
         if token in PLACEHOLDERS:
             erro(f"{nome}: ANTHROPIC_AUTH_TOKEN ainda é o valor de template -- coloque sua chave real")
         else:
-            ok(f"token real configurado ({token[:12]}...)")
+            ok("token real configurado")
     elif token not in PLACEHOLDERS:
         erro(f"{nome}: é um template versionado e contém uma credencial real -- nunca comite isso")
     else:

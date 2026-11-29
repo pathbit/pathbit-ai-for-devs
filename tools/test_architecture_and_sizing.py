@@ -8,10 +8,14 @@ Valida regras deterministicas sem dependencia de containers ou redes externas:
 """
 
 import importlib.util
+import io
+import json
 import os
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -25,6 +29,48 @@ def load_module(name: str, rel_path: str):
 
 
 class TestArchitectureAndSizing(unittest.TestCase):
+    def test_gateway_health_requires_auth_status_and_never_asks_for_a_key(self):
+        with patch.dict(os.environ, {"ANTHROPIC_BASE_URL": "http://127.0.0.1:20128"}, clear=True):
+            gateway = load_module("gateway_probe", "0002_claude_gravity_utilizando_9router/src/test_gateway.py")
+        for body, code in [({"requireLogin": True}, 0), ({"requireLogin": "true"}, 1)]:
+            with self.subTest(body=body):
+                response = io.BytesIO(json.dumps(body).encode())
+                response.status = 200
+                with (
+                    patch.object(sys, "argv", ["test_gateway.py", "--somente-saude"]),
+                    patch.object(gateway.urllib.request, "urlopen", return_value=response) as urlopen,
+                    patch.object(gateway, "require_api_key") as key,
+                    self.assertRaises(SystemExit) as result,
+                ):
+                    gateway.main()
+                self.assertEqual(result.exception.code, code)
+                self.assertEqual(urlopen.call_args.args[0].full_url, "http://127.0.0.1:20128/api/auth/status")
+                key.assert_not_called()
+
+    def test_fallback_probe_keeps_a_rate_limited_level_visible(self):
+        arsenal = load_module("arsenal_probe", "0003_fallback_modelos_gratuitos_9router/src/test_arsenal.py")
+        limited = HTTPError(
+            "http://127.0.0.1/v1/messages", 429, "Too Many Requests", {},
+            io.BytesIO(b'{"error":{"message":"fixture limit"}}'),
+        )
+        reply = io.BytesIO(
+            b'data: {"type":"content_block_delta","delta":{"text":"PONG"}}\n\n'
+            b'data: [DONE]\n\n'
+        )
+        with limited, patch.object(arsenal.urllib.request, "urlopen", side_effect=[limited, reply]) as urlopen:
+            broken = arsenal.test_cascade("fixture", ["test/primary", "test/backup"], "http://127.0.0.1", "fixture")
+        sent = [json.loads(call.args[0].data)["model"] for call in urlopen.call_args_list]
+        self.assertEqual(sent, ["test/primary", "test/backup"])
+        self.assertEqual(broken, [(1, "test/primary", "HTTP 429: fixture limit")])
+
+    def test_deepclaude_rejects_a_duplicate_version_in_the_base_url(self):
+        verifier = load_module("deepclaude_invalid", "0004_deepclaude_alternativa_ao_claudegravity/src/verify_deepclaude.py")
+        template = ROOT / "0004_deepclaude_alternativa_ao_claudegravity/examples/.claude/settings.local.json.deepseek.example"
+        settings = verifier.carregar(template)
+        settings["env"]["ANTHROPIC_BASE_URL"] += "/v1"
+        verifier.validar(template, settings)
+        self.assertTrue(any("termina em /v1" in error for error in verifier.falhas))
+
     def test_sizing_br_formatting(self):
         sizing = load_module("sizing_mod", "0002_claude_gravity_utilizando_9router/src/sizing.py")
         self.assertEqual(sizing.br(1234.56, decimals=2), "1.234,56")

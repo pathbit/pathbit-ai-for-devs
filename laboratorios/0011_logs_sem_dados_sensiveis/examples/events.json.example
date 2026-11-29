@@ -1,0 +1,22 @@
+[
+  {
+    "operation": "lookup",
+    "outcome": "ok",
+    "duration_ms": 18,
+    "headers": {"authorization": "SYNTHETIC_AUTH_PROOF"},
+    "input": {"email": "student@example.invalid"},
+    "result": {"text": "SYNTHETIC_RAW_TOOL_RESPONSE"}
+  },
+  {
+    "operation": "summarize",
+    "outcome": "failed",
+    "duration_ms": 42,
+    "exception_message": "SYNTHETIC_EXCEPTION_PAYLOAD"
+  },
+  {
+    "operation": "SYNTHETIC_UNEXPECTED_LABEL",
+    "outcome": "skipped",
+    "duration_ms": true,
+    "prompt": "SYNTHETIC_PROMPT_PAYLOAD"
+  }
+]

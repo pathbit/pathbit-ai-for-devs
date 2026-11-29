@@ -98,6 +98,10 @@ make test-app
 
 La suite del Agregador debe mostrar **nueve pruebas aprobadas**. `make test-unit` también ejecuta verificaciones editoriales y usa los tres repositorios RTKSync cuando están disponibles. Consulta la [guía de pruebas en portugués](README.md#-execução-de-testes) para las integraciones con proveedores y su entorno de pruebas.
 
+## Laboratorios complementarios
+
+El catálogo reúne ejercicios locales de contratos, revisión, fixtures y fiabilidad. [Abrir el catálogo](laboratorios/README.es.md)
+
 ## Contributing and Branch Protection
 
 1. [Crea un fork en GitHub](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo) y clónalo.
