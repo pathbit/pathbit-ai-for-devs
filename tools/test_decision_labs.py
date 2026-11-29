@@ -65,6 +65,30 @@ class DecisionLabsTests(unittest.TestCase):
         self.assertEqual(body["questions"], {"decision": choice})
         self.assertEqual(request.get_header("Authorization"), "Bearer fixture-key")
 
+    def test_ollama_uses_a_local_endpoint_and_a_choice_enum(self):
+        opener = Mock()
+        opener.open.return_value = io.StringIO(json.dumps({
+            "done_reason": "stop", "message": {"content": '{"choice":"api"}'},
+        }))
+        question = {"instructions": "Which layer?", "criteria": {"api": "HTTP", "ui": "Browser"}}
+        with patch.object(labs, "build_opener", return_value=opener):
+            self.assertEqual(labs.ollama_choice("A fictional bug", question), "api")
+        request = opener.open.call_args.args[0]
+        body = json.loads(request.data)
+        self.assertEqual(request.full_url, "http://127.0.0.1:11434/api/chat")
+        self.assertEqual(body["format"]["properties"]["choice"]["enum"], ["api", "ui"])
+        self.assertNotIn("probabilities", body["format"]["properties"])
+
+    def test_ollama_issue_remains_advisory(self):
+        args = ["decision_labs.py", "issue", "--case", "stale-search", "--backend", "ollama", "--require-inference"]
+        with patch.object(sys, "argv", args), patch.object(
+            labs, "ollama_choice", return_value="frontend"
+        ), redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(labs.main(), 0)
+        row = json.loads(output.getvalue())
+        self.assertEqual((row["proposal"], row["action"], row["reason"]),
+                         ("frontend", "human-review", "unscored_local_choice"))
+
     def test_backend_failure_keeps_the_safe_next_step(self):
         for task, case, key, expected in (
             ("issue", "stale-search", "action", "human-review"),
@@ -72,12 +96,14 @@ class DecisionLabsTests(unittest.TestCase):
             ("spec", "ambiguous-export", "action", "clarify"),
         ):
             with self.subTest(task=task):
-                args = ["decision_labs.py", task, "--case", case, "--backend", "laya"]
+                args = ["decision_labs.py", task, "--case", case, "--backend", "laya", "--require-inference"]
                 with patch.object(sys, "argv", args), patch.object(
                     labs, "infer", side_effect=TimeoutError("timed out")
                 ), redirect_stdout(io.StringIO()) as output:
-                    self.assertEqual(labs.main(), 0)
-                self.assertEqual(json.loads(output.getvalue())[key], expected)
+                    self.assertEqual(labs.main(), 1)
+                row = json.loads(output.getvalue())
+                self.assertEqual(row[key], expected)
+                self.assertEqual(row["inference_error"], "TimeoutError")
 
     def test_rules_cannot_lose_required_checks(self):
         cases = (

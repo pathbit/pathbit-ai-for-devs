@@ -19,11 +19,13 @@ The four actions are `clarify`, `draft-plan`, `reproduce`, and `human-review`, i
 
 ## Live models
 
-Follow the [Laya and Jev setup in 0011](../0011_modelos_de_decisao_triagem/README.en.md).
+Follow the [Laya, Ollama, and Jev setup in 0011](../0011_modelos_de_decisao_triagem/README.en.md).
 
 ```bash
-.venv/bin/python tools/decision_labs.py spec --case ambiguous-export --backend laya
-python3 tools/decision_labs.py spec --case ambiguous-export --backend jev
+export LAYA_REVISION=ad9acb9735027bc4eabc1dfb2a15d58bfec0c772
+.venv/bin/python tools/decision_labs.py spec --case ambiguous-export --backend laya --require-inference
+python3 tools/decision_labs.py spec --case ambiguous-export --backend ollama --require-inference
+python3 tools/decision_labs.py spec --case ambiguous-export --backend jev --require-inference
 ```
 
 ## Module materials

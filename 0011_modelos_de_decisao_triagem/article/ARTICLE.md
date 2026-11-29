@@ -21,6 +21,8 @@ O contrato do exemplo fica em [`choice.json`](../examples/choice.json). A aplica
 
 ## Show-Me-The-Code
 
+### 1. Confira o exemplo controlado
+
 Da raiz do repositório, rode com Python 3.10 ou posterior.
 
 ```bash
@@ -32,18 +34,42 @@ No primeiro caso, `proposal` e `action` são `frontend`. No segundo, a candidata
 
 O primeiro caso já contém o comparativo entre API e tela. Para ir além do rótulo, confira o corpo da resposta antes de abrir o debugger do navegador. No caso sem reprodução, peça uma busca exata, o resultado esperado e o observado. O [roteiro do 0010](../../0010_playwright_mcp_agregador/examples/scenario.md) mostra como coletar parte dessa evidência em uma cópia do Agregador.
 
-## Troque a resposta controlada por um modelo
+### 2. Execute com Laya na sua máquina
+
+Use [uv](https://docs.astral.sh/uv/getting-started/installation/) e Python 3.10 ou posterior. A primeira execução baixa os pesos multilíngues. Os comandos usam Bash ou Zsh. Se já houver uma `.venv` compatível, pule a criação.
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install 'laya==0.5.6'
-.venv/bin/python tools/decision_labs.py issue --backend laya --case stale-search
-python3 tools/decision_labs.py issue --backend jev --case stale-search
+uv venv --python "$(command -v python3)" .venv
+uv pip install --python .venv/bin/python 'laya==0.5.6'
+export LAYA_REVISION=ad9acb9735027bc4eabc1dfb2a15d58bfec0c772
+.venv/bin/python tools/decision_labs.py issue --case stale-search --backend laya --require-inference
 ```
 
-O Laya baixa pesos na primeira rodada e usa o checkpoint multilíngue. Para Jev, configure `TYPESAFE_API_KEY` no ambiente. Use dados sintéticos para as primeiras chamadas e só envie títulos e descrições que a equipe autoriza compartilhar com o provedor. Compare `proposal`, `action` e `reason` ao trocar de backend. A rodada real pode divergir do exemplo controlado.
+Confira se a saída traz `backend: laya` e uma `proposal` da lista. Compare `proposal`, `action` e `reason`. Uma saída `human-review` com proposta válida é uma decisão que passou pela política.
 
 Na execução local com Laya 0.5.6, `stale-search` propôs `frontend`, mas ficou em `human-review` pela política de pontuação. O caso `no-reproduction` propôs `api` e também foi para revisão. São resultados da amostra fictícia. Eles dão dois exemplos de como ler a diferença entre a proposta e a ação.
+
+### 3. Execute com Ollama e Qwen
+
+Instale o [Ollama](https://docs.ollama.com/quickstart). Abra o app ou rode `ollama serve` em outro terminal se o serviço ainda não estiver ativo. Na raiz do repositório, baixe o modelo e rode a triagem.
+
+```bash
+ollama pull qwen2.5:1.5b
+ollama list
+python3 tools/decision_labs.py issue --case stale-search --backend ollama --require-inference
+```
+
+Confira `backend: ollama`, uma `proposal` da lista e `reason: unscored_local_choice`. A ação fica em `human-review` porque Qwen gera uma escolha restrita por esquema e o adaptador dispensa pontuações. `--require-inference` devolve código 1 quando a chamada falha. Se aparecer `inference_error`, confirme que o serviço atende em `127.0.0.1:11434` e que `ollama list` inclui `qwen2.5:1.5b`. [Saída estruturada no Ollama](https://docs.ollama.com/capabilities/structured-outputs)
+
+Na rodada local com Qwen 2.5 1.5B, `stale-search` propôs `human-review`. O Laya sugeriu `frontend` para o mesmo relato.
+
+### 4. Jev pela API hospedada
+
+Use esta opção se a sua conta TypeSafe tiver acesso ao modelo `jev-1.14.0` e `TYPESAFE_API_KEY` estiver disponível no ambiente do terminal. Comece com o caso fictício. O código de saída 2 indica que a chave está ausente. Código 1 com `inference_error` significa que a chamada ou o contrato falhou.
+
+```bash
+python3 tools/decision_labs.py issue --case stale-search --backend jev --require-inference
+```
 
 ## Experimente em paralelo com a triagem humana
 

@@ -21,6 +21,8 @@ A lista usa a união do que o mapa exige com a sugestão validada. Uma proposta 
 
 ## Show-Me-The-Code
 
+### 1. Confira o plano de testes
+
 Rode na raiz do repositório com Python 3.10 ou posterior.
 
 ```bash
@@ -35,9 +37,46 @@ python3 tools/decision_labs.py pr --case persisted-data
 | `favorite-route` com resposta controlada | `proposal` e `checks` | O modelo do exercício sugere `browser-smoke` e o plano inclui as duas verificações. |
 | `persisted-data` com resposta controlada | `proposal`, `coverage` e `reason` | A proposta é `no-extra-checks`. O caminho compartilhado exige `full`. |
 
-O JSON inclui os argumentos dos comandos para inspeção. A prévia termina antes da execução. Para conferir os testes reais do plano, rode `make test-app` com Node.js 22 e as dependências do Agregador instaladas. Para o navegador, siga o [início rápido do 0010](../../0010_playwright_mcp_agregador/README.md) com a base descartável inicializada. O percurso valida a busca, a permanência após recarregar e a remoção sem afetar o favorito de controle.
+### 2. Rode a API e o navegador
 
-## Monte o plano de um diff real
+Use Node.js 22, npm e Chrome. Na raiz do repositório, instale as dependências e rode a suíte. O resumo deve indicar nove testes aprovados.
+
+```bash
+node --version
+npm ci --prefix 0005_sdd_do_vibe_coding_a_engenharia_deterministica
+npm --prefix 0005_sdd_do_vibe_coding_a_engenharia_deterministica test
+```
+
+Para o navegador, abra dois terminais na raiz do repositório. No **terminal A**, crie uma cópia descartável, prepare os dados e deixe o servidor rodando.
+
+```bash
+repo="$PWD"
+lab="$(mktemp -d)"
+python3 tools/prepare_aggregator_lab.py "$lab/app"
+cd "$lab/app"
+npm ci
+export HOST=127.0.0.1 PORT=19810 DATABASE_PATH="$PWD/data/lab.sqlite"
+node "$repo/tools/seed_aggregator_lab.mjs"
+npm start
+```
+
+Com o servidor rodando, rode no **terminal B**. A saída deve registrar busca, inclusão, persistência depois de recarregar e remoção com preservação do favorito de controle. Encerre o terminal A com Ctrl+C. Para repetir, prepare outra cópia.
+
+```bash
+python3 0010_playwright_mcp_agregador/examples/verify_dashboard.py
+```
+
+### 3. Compare os dois modelos locais
+
+Instale Laya ou prepare Ollama conforme o guia do [0011](../../0011_modelos_de_decisao_triagem/README.md). Na nossa rodada, Laya acrescentou `browser-smoke`. Qwen propôs `no-extra-checks` e a API permaneceu no plano. Confira `required` e `checks`.
+
+```bash
+export LAYA_REVISION=ad9acb9735027bc4eabc1dfb2a15d58bfec0c772
+.venv/bin/python tools/decision_labs.py pr --case favorite-route --backend laya --require-inference
+python3 tools/decision_labs.py pr --case favorite-route --backend ollama --require-inference
+```
+
+### 4. Monte o plano de um diff real
 
 Com a branch do PR em checkout e a referência da base atualizada, passe o ancestral comum e o commit da branch. Use o nome da branch de destino do seu PR no lugar de `origin/master` quando for diferente.
 
@@ -50,8 +89,6 @@ python3 tools/decision_labs.py pr --base "$base" --head HEAD \
 O exercício lê nomes de arquivo de dois commits com `git diff`. A saída usa separação por byte nulo para preservar espaços. A detecção de renome é desativada para que um arquivo movido entre áreas apareça nos dois caminhos. Se a base estiver ausente em um clone raso, obtenha os commits necessários antes de comparar. Mudanças soltas no diretório de trabalho ficam fora dessa comparação. [Documentação do git diff](https://git-scm.com/docs/git-diff)
 
 Na rodada de um diff real, o padrão usa apenas regras. Com `--backend laya`, o modelo recebe o resumo e os caminhos, depois pode sugerir um teste adicional. O Jev usa a mesma entrada via serviço hospedado. Para um primeiro ensaio, siga a [instalação do 0011](../../0011_modelos_de_decisao_triagem/README.md) e use `--case favorite-route --backend laya`.
-
-Em uma execução do caso fictício `favorite-route`, Laya 0.5.6 acrescentou `browser-smoke` ao `api-tests` exigido pelo mapa. O laboratório também percorreu o dashboard com Playwright MCP em uma base descartável. Essa última etapa verifica o comportamento do Agregador.
 
 ## Compare o plano com o que o CI encontrou
 

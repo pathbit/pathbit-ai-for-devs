@@ -17,6 +17,8 @@ A `no-extra-checks` proposal preserves the required checks. If you select a mode
 
 ## Show-Me-The-Code
 
+### 1. Check the test plan
+
 Run from the repository root with Python 3.10 or later.
 
 ```bash
@@ -27,9 +29,46 @@ python3 tools/decision_labs.py pr --case persisted-data
 
 The first plan requires `api-tests`. The second replays a `browser-smoke` choice and lists both checks. The third replays `no-extra-checks`. The database path still requires `full`. These cases test the policy with controlled answers.
 
-The output previews the command arguments. Run `make test-app` with Node.js 22 and the [Aggregator dependencies](../../0005_sdd_do_vibe_coding_a_engenharia_deterministica/README.en.md) to check the API. For the browser, follow the [0010 setup in Portuguese](../../0010_playwright_mcp_agregador/README.md) and seed the disposable database. The scenario exercises search, persistence after reload, and removal while keeping a control favorite.
+### 2. Run the API and browser checks
 
-## Try a real Git diff
+Use Node.js 22, npm, and Chrome. From the repository root, install dependencies and run the suite. The summary should report nine passing tests.
+
+```bash
+node --version
+npm ci --prefix 0005_sdd_do_vibe_coding_a_engenharia_deterministica
+npm --prefix 0005_sdd_do_vibe_coding_a_engenharia_deterministica test
+```
+
+For the browser, open two terminals at the repository root. In **terminal A**, create a disposable copy, seed the test data, and leave the server running.
+
+```bash
+repo="$PWD"
+lab="$(mktemp -d)"
+python3 tools/prepare_aggregator_lab.py "$lab/app"
+cd "$lab/app"
+npm ci
+export HOST=127.0.0.1 PORT=19810 DATABASE_PATH="$PWD/data/lab.sqlite"
+node "$repo/tools/seed_aggregator_lab.mjs"
+npm start
+```
+
+With the server running, run this in **terminal B**. The test should report search, adding a favorite, persistence after reload, and removal preserving the control favorite. Press Ctrl+C in terminal A when done. Start with a new copy to repeat the test.
+
+```bash
+python3 0010_playwright_mcp_agregador/examples/verify_dashboard.py
+```
+
+### 3. Compare the two local models
+
+Set up Laya or Ollama using the [0011](../../0011_modelos_de_decisao_triagem/README.en.md) guide. In our run, Laya added `browser-smoke`. Qwen proposed `no-extra-checks`, and the API suite stayed in the plan. Check `required` and `checks`.
+
+```bash
+export LAYA_REVISION=ad9acb9735027bc4eabc1dfb2a15d58bfec0c772
+.venv/bin/python tools/decision_labs.py pr --case favorite-route --backend laya --require-inference
+python3 tools/decision_labs.py pr --case favorite-route --backend ollama --require-inference
+```
+
+### 4. Try a real Git diff
 
 Check out the PR branch and bring the target branch reference up to date. Replace `origin/master` with your PR's target if it differs.
 
@@ -42,8 +81,6 @@ python3 tools/decision_labs.py pr --base "$base" --head HEAD \
 The CLI reads NUL-delimited filenames between the specified commits. Rename detection is disabled so a move between areas contributes both paths. Shallow clones need the relevant commits. Uncommitted changes are outside the comparison. [git diff manual](https://git-scm.com/docs/git-diff)
 
 A real diff uses path rules by default. With the [0011 setup](../../0011_modelos_de_decisao_triagem/README.en.md), try `--case favorite-route --backend laya` or add a model to the real-diff command. Laya reads the summary and filenames locally. Jev uses the same fields through its hosted API. Use synthetic or approved material for hosted requests.
-
-In one run of the fictional `favorite-route` case, Laya 0.5.6 added `browser-smoke` to the required `api-tests`. The lab also ran the Playwright MCP browser scenario on a disposable database to verify the Aggregator's behavior.
 
 Keep your current CI checks active while comparing suggestions. If CI catches a failure outside the proposed plan, inspect the missing path mapping and the PR description. Convert known dependencies into rules as you learn them. Continue with [0013, which decides the next step before implementation](../../0013_modelos_de_decisao_specs/article/ARTICLE.en.md).
 

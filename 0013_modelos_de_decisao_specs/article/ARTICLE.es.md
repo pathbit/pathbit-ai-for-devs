@@ -17,6 +17,8 @@ Junto con el pedido, indica si es una funcionalidad o un bug, si se ha reproduci
 
 ## Show-Me-The-Code
 
+### 1. Compara los cuatro casos controlados
+
 Desde la raíz del repositorio, usa Python 3.10 o posterior.
 
 ```bash
@@ -35,9 +37,35 @@ python3 tools/decision_labs.py spec --case storage-migration
 
 Los cuatro casos reproducen la misma elección controlada con una puntuación suficiente. Cambia la evidencia. `export-ready` usa la cabecera `title,url` y conserva el orden visible. Esos criterios pertenecen al ejemplo ficticio. Si trabajas sobre el Agregador de la serie, consulta la [especificación del 0006 en portugués](../../0006_openspec_claude_code/README.md).
 
-Sigue la [configuración del 0011](../../0011_modelos_de_decisao_triagem/README.es.md) y agrega `--backend laya` para ejecutar inferencia real. También puedes seleccionar `--backend jev` con la clave configurada. Las comprobaciones de la aplicación rigen el siguiente paso aunque cambie la propuesta. [API Choice](https://docs.typesafe.ai/primitives/choice)
+### 2. Prueba la misma petición con un modelo real
+
+Tras configurar los modelos en [0011](../../0011_modelos_de_decisao_triagem/README.es.md), ejecuta uno o ambos comandos. La salida debe mostrar una `proposal` permitida, ningún `inference_error` y `action: clarify`.
+
+```bash
+export LAYA_REVISION=ad9acb9735027bc4eabc1dfb2a15d58bfec0c772
+.venv/bin/python tools/decision_labs.py spec --case ambiguous-export --backend laya --require-inference
+python3 tools/decision_labs.py spec --case ambiguous-export --backend ollama --require-inference
+```
 
 En una ejecución real de `ambiguous-export`, Laya 0.5.6 propuso `reproduce`. La aplicación mantuvo `clarify` por falta de criterios de aceptación. La misma regla explica el resultado controlado.
+
+### 3. Ejecuta con una entrada editable
+
+El comando crea una copia editable del objeto `input`. La copia original conserva `action: clarify`. Si añades un criterio que se pueda probar, comprueba la nueva propuesta y revisa el siguiente paso.
+
+```bash
+lab="$(mktemp -d)"
+python3 - "$lab/request.json" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+fixtures = Path("0013_modelos_de_decisao_specs/examples/cases.json")
+request = json.loads(fixtures.read_text(encoding="utf-8"))["ambiguous-export"]["input"]
+Path(sys.argv[1]).write_text(json.dumps(request, ensure_ascii=False), encoding="utf-8")
+PY
+.venv/bin/python tools/decision_labs.py spec --input "$lab/request.json" --backend laya --require-inference
+```
 
 ## Convierte la acción en una tarea revisable
 

@@ -19,11 +19,13 @@ Para executar os testes indicados pelo plano, use a preparação do [Agregador](
 
 ## Modelos reais
 
-Siga a [instalação de Laya e Jev no 0011](../0011_modelos_de_decisao_triagem/README.md).
+Siga a [instalação de Laya, Ollama e Jev no 0011](../0011_modelos_de_decisao_triagem/README.md).
 
 ```bash
-.venv/bin/python tools/decision_labs.py pr --case favorite-route --backend laya
-python3 tools/decision_labs.py pr --case favorite-route --backend jev
+export LAYA_REVISION=ad9acb9735027bc4eabc1dfb2a15d58bfec0c772
+.venv/bin/python tools/decision_labs.py pr --case favorite-route --backend laya --require-inference
+python3 tools/decision_labs.py pr --case favorite-route --backend ollama --require-inference
+python3 tools/decision_labs.py pr --case favorite-route --backend jev --require-inference
 ```
 
 ## Material do módulo
