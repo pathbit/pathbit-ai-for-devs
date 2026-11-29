@@ -26,3 +26,5 @@ Consulte as instruções de configuração e correção de mensagens em [AGENTS.
 ## Convenções
 
 Português em artigos, documentação, comentários e mensagens de commit. *Conventional Commits*, com o corpo explicando **por que** a mudança existe. Nenhuma credencial real versionada: só arquivos `.example`.
+
+Leia também as [instruções compartilhadas dos agentes](.pbai4devs/INSTRUCTIONS.md).

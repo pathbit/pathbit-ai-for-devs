@@ -1378,3 +1378,18 @@ temp/
 
 # Artefatos temporarios da prova no fio (settings com a URL da sonda)
 tools/.prova_no_fio/
+
+# Arquivos de agentes gerados localmente
+/.agents/
+/.codex/
+/.claude/
+
+# Recursos locais do Copilot
+/.github/skills/
+/.github/agents/
+/.github/instructions/
+/.github/prompts/
+/.github/rules/
+/.github/copilot/
+/.github/hooks/
+/.github/copilot-instructions.md

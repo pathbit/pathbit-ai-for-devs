@@ -124,6 +124,19 @@ The News Aggregator suite should report **nine passing tests**. `make test-unit`
 
 The catalog links to local exercises on contracts, review, fixtures, and reliability. [Open the catalog](laboratorios/README.en.md)
 
+## Coding agent setup
+
+Use Node.js 24 or later with npm to recreate the agent setup after cloning the repository. [Download Node.js](https://nodejs.org/en/download).
+
+```console
+node .pbai4devs/scripts/sincronizar-agentes/SCRIPT.mjs
+node .pbai4devs/scripts/sincronizar-agentes/SCRIPT.mjs --check
+```
+
+The selection is stored in `.pbai4devs/project.json`. The second command checks whether the local agent files are up to date.
+
+---
+
 ## Contributing and Branch Protection
 
 1. [Create a fork on GitHub](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo) and clone it.

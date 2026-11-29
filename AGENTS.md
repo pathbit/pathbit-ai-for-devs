@@ -89,3 +89,5 @@ Se o commit ainda está local, o responsável humano corrige a mensagem antes da
 - **Segredos:** nunca commite credencial real. Só arquivos `.example` são versionados; a cópia ativa fica no `.gitignore`. O validador recusa um token real dentro de um template.
 - **Artigos:** o bloco `json` de configuração publicado em um `ARTICLE.md` deve ser **idêntico** ao arquivo `.example` correspondente — `make valida-consistencia` verifica isso.
 - **Validação didática:** preserve a voz do artigo e explique o problema, o mecanismo e seus limites. Na seção `Show-Me-The-Code`, dê ao leitor um teste reproduzível com entrada, ação, resultado esperado e o que esse resultado permite concluir. Use casos controlados para asserções determinísticas e identifique as verificações que dependem de modelos ou serviços. Mantenha os mesmos comandos e resultados nos três idiomas.
+
+Leia também as [instruções compartilhadas dos agentes](.pbai4devs/INSTRUCTIONS.md).

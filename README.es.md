@@ -124,6 +124,19 @@ La suite del Agregador debe mostrar **nueve pruebas aprobadas**. `make test-unit
 
 El catálogo reúne ejercicios locales de contratos, revisión, fixtures y fiabilidad. [Abrir el catálogo](laboratorios/README.es.md)
 
+## Configuración de los agentes de código
+
+Usa Node.js 24 o posterior con npm para recrear la configuración de agentes después de clonar el repositorio. [Descargar Node.js](https://nodejs.org/en/download).
+
+```console
+node .pbai4devs/scripts/sincronizar-agentes/SCRIPT.mjs
+node .pbai4devs/scripts/sincronizar-agentes/SCRIPT.mjs --check
+```
+
+La selección se guarda en `.pbai4devs/project.json`. El segundo comando comprueba si los archivos locales de los agentes están actualizados.
+
+---
+
 ## Contributing and Branch Protection
 
 1. [Crea un fork en GitHub](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo) y clónalo.
