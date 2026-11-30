@@ -89,12 +89,15 @@ jetski*
 oauth*
 credentials.json
 
-# Claude Code configurations (version only .example files)
+# Claude Code configurations and the examples referenced by the articles
 **/.claude/settings.json
 **/.claude/settings.local.json
 /.claude/
 /examples/
-!**/.claude/*.example
+!/0002_claude_gravity_utilizando_9router/examples/.claude/settings.local.json.example
+!/0003_fallback_modelos_gratuitos_9router/examples/.claude/settings.local.json.example
+!/0004_deepclaude_alternativa_ao_claudegravity/examples/.claude/settings.local.json.deepseek.example
+!/0004_deepclaude_alternativa_ao_claudegravity/examples/.claude/settings.local.json.orcarouter.example
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
@@ -973,7 +976,6 @@ GitHub.sublime-settings
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
-!.vscode/*.code-snippets
 
 # Local History for Visual Studio Code
 .history/
@@ -1370,7 +1372,6 @@ temp/
 **/temp/
 
 ### Not Ignored ###
-!**/.vscode/
 !**/highlights/
 
 # Estado interno de hooks (mimosa) - nao pertence ao repositorio
