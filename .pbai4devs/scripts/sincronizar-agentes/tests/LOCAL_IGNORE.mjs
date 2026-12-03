@@ -670,6 +670,58 @@ test("Interior globstars in directory exceptions preserve ordinary build paths",
   assert.equal(readFileSync(join(root, '.gitignore'), 'utf8'), ignore);
 });
 
+test('Nested build exceptions preserve project directories and detect reopened artifacts', t => {
+  const root = fixture(t); git(root, ['init', '-q']);
+  const patterns = [
+    '**/.[Pp][Ll][Aa][Yy][Ww][Rr][Ii][Gg][Hh][Tt]*',
+    '**/[Pp][Ll][Aa][Yy][Ww][Rr][Ii][Gg][Hh][Tt]*/',
+  ];
+  const nuget = '!**/[Pp]ackages/build/';
+  const cache = '!?*.[Cc]ache/';
+  const example = '0001_logging/.gitignore';
+  const clientIgnore = '0001_logging/.claude/.gitignore';
+  const privateRule = cache;
+  const rules = `**/[Pp]ackages/*\n${nuget}\n*.[Cc]ache\n${cache}\n`;
+  put(root, '.gitignore', `${patterns.join('\n')}\n`);
+  put(root, example, rules);
+  put(root, clientIgnore, `${privateRule}\n`);
+  put(root, '0001_logging/Packages/build/project.targets', 'source\n');
+  const artifact = '0001_logging/deep/.playwright-e2e.cache/report.txt';
+  put(root, artifact, 'artifact\n');
+  const check = code => checkLocalIgnore(planLocalIgnore(root)).pending.filter(item => item.code === code).map(item => item.path);
+  const blocking = check('ignore-ambiguous');
+  assert.ok(blocking.includes(`${clientIgnore}: ${privateRule}`));
+  if (process.platform !== 'win32') assert.ok(!blocking.includes(`${example}: ${nuget}`));
+  assert.ok(check('artifact-ignore-ambiguous').includes(`${example}: ${cache}`));
+  assert.equal(spawnSync('git', ['-C', root, 'check-ignore', '--no-index', '-q', artifact]).status, 1);
+  put(root, example, `${rules}${patterns.join('\n')}\n`);
+  assert.deepEqual(check('artifact-ignore-ambiguous'), []);
+  assert.equal(spawnSync('git', ['-C', root, 'check-ignore', '--no-index', '-q', artifact]).status, 0);
+  assert.equal(spawnSync('git', ['-C', root, 'check-ignore', '--no-index', '-q', '0001_logging/Packages/build/project.targets']).status, 1);
+});
+
+test('Ignore diagnostics follow the selected worktree and still inspect ordinary siblings', t => {
+  const root = fixture(t); git(root, ['init', '-q']);
+  git(root, ['-c', 'user.name=Test User', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=disabled-hooks', 'commit', '-q', '--allow-empty', '-m', 'test: worktree fixture']);
+  const linked = join(root, 'projects/linked');
+  git(root, ['worktree', 'add', '-q', '--detach', linked]);
+  const unrelated = 'projects/ordinary/.gitignore';
+  const rule = '!.playwright-*/';
+  put(root, '.gitignore', '/projects/\n');
+  put(root, unrelated, `${rule}\n`);
+  put(root, 'projects/ordinary/.git', 'gitdir: nonexistent\n');
+  put(linked, '.gitignore', `${rule}\n`);
+  const warnings = target => checkLocalIgnore(planLocalIgnore(target)).pending
+    .filter(item => item.code === 'ignore-ambiguous').map(item => item.path);
+  assert.deepEqual(warnings(root), [`${unrelated}: ${rule}`]);
+  assert.deepEqual(warnings(linked), [`.gitignore: ${rule}`]);
+
+  // Git for Windows creates a hidden marker that cannot be truncated.
+  renameSync(join(linked, '.git'), join(linked, 'original-git-marker'));
+  put(linked, '.git', 'gitdir: nonexistent\n');
+  assert.deepEqual(warnings(root).sort(), [`projects/linked/.gitignore: ${rule}`, `${unrelated}: ${rule}`]);
+});
+
 test("Generic denials do not suppress relevant denials or visible credentials", t => {
   for (const [file, rule] of [['.gitignore', '!/.claude/*.json'], ['.gitignore', '!/.claude/*.md'], ['.claude/.gitignore', '!*.md'], ['.gitignore', '!/.playwright-report/*.md']]) {
     const root = fixture(t); git(root, ['init', '-q']); put(root, file, `${rule}\n`);

@@ -311,6 +311,13 @@ function literalGlobName(value) {
   return ordinaryGitComponent(name) ? name : null;
 }
 
+function hasOrdinaryDirectoryScope(scope, root, clientRoots, artifacts) {
+  const privateRoots = [...clientRoots, '.pbai4devs'];
+  return scope.split('/').every(name => ordinaryGitComponent(name)
+    && !privateRoots.some(client => gitPathsOverlap(client, name, { root }))
+    && !isGeneratedOutput(name, true) && !isGeneratedOutput(name) && !artifactPath(name, artifacts, true));
+}
+
 function directoryExceptionIssue(rule, finalRules, clientRoots, artifacts) {
   if (!rule.endsWith('/')) return 'ignore-ambiguous';
   const parts = rule.slice(0, -1).split('/');
@@ -342,13 +349,40 @@ function directoryExceptionIssue(rule, finalRules, clientRoots, artifacts) {
   return covered ? null : 'artifact-ignore-ambiguous';
 }
 
+function registeredDescendantWorktrees(root, location) {
+  const result = gitCommand(location.top, ['worktree', 'list', '--porcelain', '-z']);
+  const worktrees = new Set();
+  if (result.error || result.signal || result.status !== 0) return worktrees;
+  for (const record of result.stdout.split('\0\0')) {
+    const [entry, ...details] = record.split('\0');
+    if (!entry.startsWith('worktree ') || details.some(line => line === 'prunable' || line.startsWith('prunable '))) continue;
+    const path = entry.slice('worktree '.length), local = relative(root, path);
+    if (!local || isAbsolute(local) || local === '..' || local.startsWith(`..${sep}`)) continue;
+    // A stale registration must not hide a directory later reused at this path.
+    if (!localStat(join(path, '.git'))?.isFile()) continue;
+    const probe = gitCommand(path, ['rev-parse', '--path-format=absolute', '--show-toplevel', '--git-common-dir']);
+    if (probe.error || probe.signal || probe.status !== 0) continue;
+    const [reportedTop, commonDir, ...extra] = gitOutputLines(probe.stdout);
+    if (!reportedTop || !commonDir || extra.length) continue;
+    try {
+      const registered = canonicalGitPath(path);
+      if (canonicalGitPath(reportedTop) === registered
+        && canonicalGitPath(commonDir) === dirname(dirname(location.exclude))) worktrees.add(registered);
+    } catch (error) {
+      if (!['ENOENT', 'ENOTDIR'].includes(error.code)) throw error;
+    }
+  }
+  return worktrees;
+}
+
 // Wildcard negations may expose files that do not exist yet. Inspect client
 // ignores directly, even when an old rule currently hides the entire client.
 function ambiguousExceptions(root, location, clientRoots, artifacts) {
   const files = [];
+  const worktrees = registeredDescendantWorktrees(root, location);
   const visit = directory => {
     const item = localStat(directory);
-    if (!item?.isDirectory() || item.isSymbolicLink()) return;
+    if (!item?.isDirectory() || item.isSymbolicLink() || worktrees.has(directory)) return;
     for (const entry of readdirSync(directory, { withFileTypes: true })) {
       const path = join(directory, entry.name);
       if (entry.isSymbolicLink()) continue;
@@ -395,7 +429,9 @@ function ambiguousExceptions(root, location, clientRoots, artifacts) {
         continue;
       }
       if (genericFileException(rule, file, root, clientRoots, artifacts)) continue;
-      const code = file === rootIgnore ? directoryExceptionIssue(rule, finalRules, clientRoots, artifacts) : 'ignore-ambiguous';
+      const directoryScope = portable(relative(root, dirname(file)));
+      const ordinaryScope = file === rootIgnore || hasOrdinaryDirectoryScope(directoryScope, root, clientRoots, artifacts);
+      const code = ordinaryScope ? directoryExceptionIssue(rule, finalRules, clientRoots, artifacts) : 'ignore-ambiguous';
       if (code) conflicts.push({ code, path: `${portable(relative(root, file))}: ${line}` });
     }
   }

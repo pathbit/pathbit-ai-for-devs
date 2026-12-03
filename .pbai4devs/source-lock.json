@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.44",
+  "version": "0.0.45",
   "files": {
     ".pbai4devs/COMPATIBILIDADE.md": "fd7d66ba967a396ad1f3afcf58521d8fb73f355e103245ff181a9939850259fc",
     ".pbai4devs/INSTRUCTIONS.md": "ecc43c6f4f88ed5641429997a91d69e99d998672f6ef97f3274991d9de581221",
@@ -174,7 +174,7 @@
     ".pbai4devs/scripts/lib/extended.mjs": "70e1035413f39a2d8146a482664c9b0d5a29102dc45b0e0d0f1eec9177918b0b",
     ".pbai4devs/scripts/lib/file-owner.mjs": "97fcb221632d3fbc7a5a0a951d306e71313442d28ee99b73bfa82d484c5369b1",
     ".pbai4devs/scripts/lib/git-environment.mjs": "4bd072b6fbadf179f849b9ee8f3edc16209ff6c53883010730b36c0892f8e876",
-    ".pbai4devs/scripts/lib/gitignore.mjs": "bfba09571a2f921a619a00527f6345160fbc688c81723dd3743f8caa2cedf62e",
+    ".pbai4devs/scripts/lib/gitignore.mjs": "561e6f1ffbb589c26d3782c63be6a322a80a1eca984c1e8e792ffd9abe878e34",
     ".pbai4devs/scripts/lib/legacy-exclude-write.mjs": "8185ff8c67bb05fc5a1dd2e154f94e913479b59e9deb5911ee44c535f3bccbba",
     ".pbai4devs/scripts/lib/legacy-exclude.mjs": "5f1ffbf6c96b5bf17deb76633366b3f81d3258532ef075554197da2e1668eb25",
     ".pbai4devs/scripts/lib/legacy021.mjs": "6704b19e3b544e794e00453e77614738b187537b541a767481b60525d4c262a3",
@@ -242,7 +242,7 @@
     ".pbai4devs/scripts/sincronizar-agentes/tests/CATALOG_OWNERSHIP.mjs": "f9f17246499c1a4f6ddab2187d6fe8fb866f155d61d9960f2e5213f6af643ccb",
     ".pbai4devs/scripts/sincronizar-agentes/tests/COEXISTENCE.mjs": "62276cd71c42d59aac5e3536d2fca4a3876789fe1c9993673b3c5841fe9a0b62",
     ".pbai4devs/scripts/sincronizar-agentes/tests/HUMAN_OWNERSHIP.mjs": "332ee3734bb0f56ec8696e596f51493fdcdc6cae93d87687b9b811ad9c88511e",
-    ".pbai4devs/scripts/sincronizar-agentes/tests/LOCAL_IGNORE.mjs": "cf8dd434ac6081e0b79e2e905301351a05d22ec3fdc1844e16f0f5a27a3cad1d",
+    ".pbai4devs/scripts/sincronizar-agentes/tests/LOCAL_IGNORE.mjs": "5005849aff7c5b2bfaef310d4ee075dc41fcffd4f7c0d31afc886a595e494a6b",
     ".pbai4devs/scripts/sincronizar-agentes/tests/MANAGED_CONTENT.mjs": "493c5c8e30bb37211edad8b76c33fb43ade9135683fd4dcd6ad7c0a40d4e7c3b",
     ".pbai4devs/scripts/sincronizar-agentes/tests/PRESERVATION.mjs": "ff8dc53bf7187bed6e9baeed09ac9651e45ddb2c22c5c525d53db569f4b21adf",
     ".pbai4devs/scripts/sincronizar-agentes/tests/TEST.mjs": "68c92535a1cc0638429fe471160e39ef94b2e20a1d61e8eb35d04b5320ac2001",

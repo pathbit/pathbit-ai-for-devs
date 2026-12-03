@@ -755,6 +755,8 @@ downloads/
 eggs/
 .eggs/
 lib/
+# Keep the shared AgentDevKit source library versioned.
+!/.pbai4devs/scripts/lib/
 lib64/
 parts/
 sdist/
